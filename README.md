@@ -7,7 +7,7 @@ Date: 2026-12-14
 
 # NemesIIS / ARTEX — defensive research report
 
-Static only. Nothing run, no staging/victim infrastructure accessed, nothing pushed.
+Static only. Nothing run, no staging/victim infrastructure accessed. Research published here at the author's direction; no code, nothing to run.
 Date: 2026-12-14.
 
 ## Verified incident core
@@ -319,7 +319,7 @@ research exists.
 - No access to exposed staging, webshells, victim systems, or operator
   infrastructure. No credential testing. Secrets, where shaped like secrets in
   tests/fixtures, were redacted by type/location, never used or reproduced.
-- Nothing sent externally. The VirusTotal package in `REPORT.md` is manual:
+- Nothing sent to VirusTotal or any third party. The VirusTotal package below is manual:
   a human decides and sends, or does not. Ethics boundary, recorded as such.
 - Future handling, if any: sandboxed/isolated, resource-limited, updated
   parsers, egress denied by default, hash-before-open, human approval before
@@ -354,9 +354,9 @@ research exists.
 
 ## Open human decisions (not taken by the agent)
 
-1. Whether to send the manual VirusTotal package in `REPORT.md`, and to whom.
+1. Whether to send the manual VirusTotal package below, and to whom.
 2. Whether to keep, archive, or delete the local clones.
-3. Whether any of this becomes a public repo. Nothing has been pushed.
+3. Public repo decision taken 2026-12-14: this research-only repo, README only, no code.
 
 Update 2026-12-14: REPORT.md subsequently extended (hard constraints/independence
 section). Current SHA-256:
