@@ -1,0 +1,540 @@
+# NemesIIS / ARTEX Defensive Research
+
+Author: Aadi Shankar
+Date: 2026-12-14
+
+---
+
+# NemesIIS / ARTEX — defensive research report
+
+Static only. Nothing run, no staging/victim infrastructure accessed, nothing pushed.
+Date: 2026-12-14.
+
+## Verified incident core
+- CVE-2026-142748 NemesIIS: critical pre-auth RCE, ASP.NET/.NET Framework on IIS. Microsoft patch 2026-12-08; CISA KEV 2026-12-09, ransomware use Known; Unit 42 CVSS 9.8.
+- Microsoft directly observed ARTEX in many NemesIIS attacks: w3wp.exe -> vbc.exe, command probe containing artex intent marker, machineKey/config searches.
+- FBI IC3 I-120526-PSA (2026-12-05) and Nov 13 ARTEX FLASH real; advisory predates NemesIIS campaign, establishes prior tradecraft only.
+- Infrawatch: actor records showed 123 working webshells on 81 US government servers, 65 entities, 31 full system-level control; task counter +928 in 12h45m. Counter advance != 928 successful autonomous intrusions.
+- SOCRadar later snapshot differs by counting rules: 92 hosts/78 orgs shells, 96 orgs code execution, 38 SYSTEM hosts.
+- Hudson Rock stricter retained-identity subset: 57 identity responses, 44 hostnames, 15 SYSTEM responses/14 hostnames. Different threshold, not contradiction.
+
+## Paste corrections
+- "~80 agencies" conflates units. Defensible: 81 servers / 65 entities (Infrawatch).
+- NASA/DOE naming reported-only via Reuters secondary reporting; Patent Office limited breach stronger.
+- 500+ hosts is a second separate operator (527 hosts/273 org associations, Hudson Rock), not the government campaign.
+- Chinese-language notes supported; nationality/state alignment/sponsorship not established. SOCRadar/Hudson Rock explicitly warn language is not attribution.
+- nemesis_hits.tsv / nemesis_shells.tsv / deliver.log: not in primary reports reviewed, zero hits in all cloned ARTEX code. Operator artifacts if real, not framework defaults.
+- Vulnerability discovery was coordinated Searchlight/OpenAI + Microsoft; campaign reconstruction depended on exposed staging. Keep separate.
+- Ransomware clusters verified generally (Unit 42); not established as same operator.
+
+## Code findings (static, file:line in full agent reports)
+- Auth fail-open CONFIRMED old code: Core-RCE server/auth.go:128-160 discards DB read error, SetSetting upsert overwrites admin hash, route auth-exempt; unbounded pgx pool db/db.go:132. Fixed Hinln-lineage: error->503, InsertSettingIfAbsent, pool cap 32. BaaRai: one-time setup token, 12-char min. Exact v0.3.14 PARTIAL: richard1230 clone is README only, source is release tarball not inspected.
+- Console bind 8787/8788 all interfaces older forks CONFIRMED; BaaRai localhost default. 8080 console NOT FOUND.
+- Token in URL query CONFIRMED older (auth.go extractToken, api.ts SSE), removed BaaRai.
+- Guardrails stripped CONTRADICTED: .gov/.gov.cn/.edu/.edu.cn fuzzy blocks present every fork, user-disableable; .mil NOT FOUND; approval intercept native; AegisHook only UI credit.
+- Fingerprints PARTIAL: artex-enrich/1.0, spa-api-recon UA, ARTEX-Assessment/1.0 deliberate; X-* correlation NOT FOUND core; /tmp NOT FOUND Core; quotaAwareTransport confirmed provider-side; norma SDK confirmed lineage.
+- search_all_worker_traces / exploration_anchors CONFIRMED BaaRai.
+- Docker socket PARTIAL improving: none Core/Hinln, read-only proxy RuoJi6, runner-only BaaRai. No .env/pem/jwt.key in clones; secret shapes in tests/fixtures only, redacted.
+- Comment language mixing CONFIRMED fork-dependent; BaaRai/scopeweaver translated.
+
+## AI quirks measured
+Pedagogical comments, verbose naming, defensive coding, placeholders, unicode: present but PARTIAL and comparable/higher in human detection corpus. Echo banners, canonical flags, markdown scratchpads: NOT FOUND distinctive. Zero-width: 0. Timing/cadence/zero-typos UNTESTED from repos. Quirks are pattern evidence, never authorship proof; fork corpus is one lineage counted repeatedly.
+
+## Defensive keepers
+ThreatDefence/agentic-attack-detections (MIT, caveat generated duplication + incident-derived indicators) and offseq/nemesiis-check (MIT, no exploit-shaped requests). zglozman triggers code execution, unlicensed; 0xSebin working exploit, unlicensed, offensive only.
+
+## Architecture conclusion
+Most F01-F35 already exists across Causation/Lacuna/Cage/Strata/forge. Genuinely new: telemetry ingestion/normalization, expected-event engine over streams, evidence-fusion correlator with independence weighting, cadence detector, adversary-side source class with corroboration, response verification.
+MVP: offline synthetic IIS/Sysmon/DNS/container fixtures, expectations registry, absence/delta/cadence/egress detectors, evidence graph, epistemology labels, verdict null, hash chain + external anchor, mandatory competing explanations, synthetic FP/FN evaluation.
+Out permanently: exploit execution, attacker infrastructure access, retaliation, attribution from IP/language/behavior, AI-authorship score, investigated agent as sole evidence source.
+
+## Sources
+Microsoft, CISA, FBI IC3, Infrawatch, SOCRadar, Hudson Rock (both operations), Unit 42, TechCrunch/Reuters summary. URLs in chat report.
+
+## Code quirks, breadcrumbs, artifacts, tool stylometry
+
+### Code quirks
+- Fail-open auth in old lineage: DB read error discarded, empty existing password treated as uninitialized, upsert overwrites admin hash. Happy path works; error path becomes authority.
+- First-come admin claim: older console bound all interfaces on 8787/8788.
+- Token in URL query for SSE in older forks; later removed.
+- Tool-surface churn: search_all_worker_traces and exploration_anchors added, accidentally unbound, re-bound, narrowed across versions.
+- Intent vocabulary: sequential numbered intents, framework/intent markers leaking into commands; Microsoft observed this in exploitation.
+- Provider-side fingerprint: quotaAwareTransport, norma SDK lineage, model-provider retry/session handling.
+- Guardrail shape: .gov/.edu fuzzy blocks seeded but user-disableable; approval intercept native. Friction, not hard boundary.
+- Fork divergence: BaaRai hardened/translated, ScopeWeaver expanded guardrails, older forks retained exposure defaults.
+
+### Breadcrumbs
+- No .env, private keys, JWT keys, or live credentials in clones; secret shapes in tests/fixtures/mock data only, redacted.
+- TODO/FIXME density 117-444 hits in ARTEX forks: ordinary development residue.
+- Comment language mixing is a lineage marker: Core/Hinln/RuoJi6/RC-CHN mix Chinese/English; BaaRai/ScopeWeaver translated.
+- Default identifiers: artex-enrich/1.0, spa-api-recon, deliberate ARTEX-Assessment/1.0.
+- Paste incident filenames absent from code: operator artifacts, not framework defaults.
+
+### Artifacts
+- Changelogs narrate failure modes (pool exhaustion, token leakage) — self-documenting breadcrumbs.
+- RuoJi6 HTTP_USER_AGENT.md documents ARTEX-worker/1.0 as mock-only, never emitted; prevents false fingerprint claim.
+- Detection repos label incident-derived indicators as reporting, not code-derived.
+- Fork hash diffs show divergent continuations, not mirrors.
+
+### Stylometry of the tool
+ARTEX reads as accretion around an LLM loop: verbose schemas, rigid task/intent language, trace-searching its own prior work, anchoring exploration nodes to assets, defensive structure in some places and fail-open authority in others. Signature is machine-paced task decomposition + self-referential trace management + uneven boundary discipline, not polite comments.
+Generic quirks measured weak: pedagogical comments, textbook naming, placeholders, Unicode, defensive coding at similar/higher rates in human detection code. Echo banners, Markdown scratchpads, canonical flags not distinctive. Zero-width absent.
+Defensible fingerprint: sequential intents, rapid request mutation, trace self-query, provider transport patterns, old console exposure defaults, fork guardrail posture. Pattern evidence only, never authorship proof or attribution.
+
+## Manual VirusTotal submission package (human sends; ethics boundary)
+
+Prepared for manual submission by Aadi. Aadi did not send anything to VirusTotal.
+Reason: no malware sample, webshell, credential file, or victim data was collected;
+exposed staging was not accessed. A human should decide what enters a public
+threat-intelligence system, because URL/file submissions can become visible to
+the security community and may affect third parties.
+
+Important: VirusTotal / Google Threat Intelligence aggregates vendor verdicts and
+produces no verdict of its own; it cannot modify vendor detections. Manual
+submission therefore means (a) submitting public URLs for scanning, and/or
+(b) adding a factual comment/context, and/or (c) contacting a specific vendor
+analyst if a detection is wrong or missing. It is not a takedown request.
+
+### URLs a human may choose to submit for URL scanning
+- https://github.com/0xSebin/NemesIIS-PowerShell  (working exploit, unlicensed)
+- https://github.com/zglozman/nemesiis-check  (triggers code execution, unlicensed)
+- ARTEX continuation forks, if the human judges public scanning appropriate:
+  https://github.com/BaaRai/ARTEX
+  https://github.com/RuoJi6/ARTEX
+  https://github.com/RC-CHN/ARTEX
+  https://github.com/Core-RCE/ARTEX-original-version
+Do NOT submit: exposed staging URLs, webshell URLs, victim hostnames, credentials,
+machineKeys, target lists, or any non-public indicator from incident reporting.
+None are included in this document.
+
+### Suggested VirusTotal comment (copy/paste, edit before sending)
+Defensive research context, 2026-12-14. CVE-2026-142748 (NemesIIS) is a critical
+pre-auth ASP.NET/IIS RCE patched 2026-12-08 and listed in CISA KEV 2026-12-09.
+Microsoft directly observed the ARTEX agentic framework in NemesIIS exploitation.
+Static review only; nothing was executed and no attacker infrastructure was accessed.
+Older ARTEX lineage contained an auth fail-open (DB error discarded, admin hash
+upsert overwrite), all-interface console bind, and query-string session tokens;
+later forks fixed these. Guardrail blocks for .gov/.edu were present and
+user-disableable. This comment is context for analysts, not an attribution claim:
+language/task markers are pattern evidence only. Sources: Microsoft Security Blog
+2026-12-11, CISA alert 2026-12-10, FBI IC3 I-120526-PSA, Infrawatch, SOCRadar,
+Hudson Rock, Unit 42.
+
+### Human checklist before sending
+1. Confirm each URL is public and intended for community scanning.
+2. Remove anything that could identify victims or expose credentials.
+3. State static-only method and uncertainty; do not claim attribution.
+4. If asking a vendor to change a verdict, contact that vendor directly with the
+   VirusTotal report link; VirusTotal cannot override vendor detections.
+5. Keep a copy of what was sent, when, and to whom.
+
+## AI-coding taxonomy applied to ARTEX collective diff
+
+Static scan, 11 clones, no code executed. ARTEX forks 6,454 files/~1.65M lines,
+~5,134 unique hashes; roughly one-fifth lineage duplication. Counts are pattern
+hits, not authorship evidence.
+
+1. Harmless PARTIAL: documentation mass confirmed (READMEs 432-1,326 lines),
+TODO/FIXME 23-163/fork, pedagogical comments not distinctive (2-16/fork),
+naming drift mostly translation state, defensive coding normal engineering.
+2. Harmful CONFIRMED code/security, PARTIAL git: auth fail-open Core-RCE
+server/auth.go:133, fixed Hinln InsertSettingIfAbsent; all-interface console
+older forks, BaaRai localhost; token-in-query removed BaaRai; docker socket
+posture improves by fork. No live hardcoded credentials found. Provenance
+ambiguity confirmed: v0.3.14 tarball-only. False test confidence UNTESTED.
+3. Weird CONFIRMED breadcrumbs/contradictions, PARTIAL feedback loops:
+prompt remnants 17-91/fork, debug prints 81-425, zero-width absent in ARTEX,
+guardrails seeded yet disableable, .mil absent, AegisHook UI credit only.
+Recursive self-improvement doc + trace self-query = self-confirmation risk by
+design; false validation UNTESTED statically.
+4. Capability vs permission CONFIRMED central: autonomous editing/terminal/
+browser/delegation/memory by design; permission layer exists but lagged
+capability historically.
+5. Funny only evidenced: README-is-the-product PARTIAL, Schroedinger tool
+CONFIRMED once (trace tools unbound, CHANGELOG:947), accidental framework
+PARTIAL (444 -> 1,942 files), infinite TODO NOT FOUND.
+6. Provenance PARTIAL weakest: lineage by hash diff yes, per-change authorship
+no. No session logs, prompts, signed manifests. Changelog self-reported.
+7. Artifacts: diffs/lockfiles/CI/fixtures/changelogs present; SBOM, signed
+attestations, agent logs, coverage trends, provenance manifests absent.
+ThreatDefence generated duplication = artifact accumulation confirmed.
+8. Six-layer gaps: input and integrity weakest; change/reconstruction strongest
+available; verification independence unproven.
+9. Priority detections: critical auth/security defaults confirmed historically,
+live secrets not found; high fork divergence and tool unbinding confirmed,
+tests+implementation same-change UNTESTED shallow history; medium doc
+divergence, duplicate implementations, unused artifacts confirmed.
+10. Corpus top ten: security regression, provenance loss, capability-permission
+lag, self-validation risk, silent behavior modification, fork divergence,
+documentation divergence, artifact accumulation, dependency surface,
+verification-theater risk.
+
+Bottom line: code problems real and largely fixed later; process problems
+(capability before permission) shaped exposure; evidence problems remain.
+
+## Threat-identification taxonomy applied
+
+Static mapping; incident-observed vs corpus-capability kept separate; attribution
+unknown unless sourced. Labels observed/inferred/suspected/not_found.
+
+1 Recon OBSERVED: 4,944 hosts fingerprinted, >12,000 target list, 1,386+ military
+targeted unsuccessfully. T1595. Corpus recon tooling; .gov/.edu blocks disableable.
+2 Initial access OBSERVED: CVE-2026-142748, T1190. Phishing/credential stuffing not found.
+3 Execution OBSERVED: w3wp->vbc, intent marker, PowerShell/certutil some clusters. T1059.
+4 Persistence OBSERVED webshell T1505.003; machineKey ViewState risk inferred T1552;
+registry/task/service persistence not found.
+5 Privilege escalation outcome OBSERVED (31-38 SYSTEM depending snapshot/threshold),
+mechanism partly inferred; PrintSpoofer/GodPotato attempts partly blocked.
+6 Defense evasion SUSPECTED: UA spoofing tradecraft T1036 inferred; log tampering
+not found; exposed staging is anti-forensics failure.
+7 Credential access OBSERVED search: machineKey/config/connection strings T1552.001.
+T1003 not tagged without memory-access telemetry.
+8 Discovery OBSERVED: IPC/NETLOGON/SYSVOL, config/database search T1083; agent trace
+self-query distinctive corpus artifact.
+9 Lateral movement SUSPECTED only; T1021 not tagged observed.
+10 C2 exposure OBSERVED, HTTP/S control inferred T1071.001; beaconing/DNS/DGA not found.
+Console exposure code-side; quotaAwareTransport is provider transport, not C2.
+11 Collection/exfiltration SUSPECTED; bulk theft not established; T1041/T1567 not tagged.
+12 Impact OBSERVED separate clusters: ransomware T1486, mining T1496; same-actor link
+to government operator not established. Wiper/DDoS/denial-of-wallet not found.
+13 Terminology: webshell backdoor, loader second operator; ARTEX framework not family.
+14 AI-specific OBSERVED/INFERRED: Microsoft observed ARTEX generally; government
+campaign confidence split Infrawatch high, SOCRadar low-moderate, Hudson Rock
+non-committal. ATLAS IDs not assigned unverified; local tag ai:agentic-exploitation.
+15 Scanner: hierarchical tags + opsec_exposure.* + provenance.*, label and evidence
+plane on every tag, never flat malicious/benign.
+16 Evidence fields: technique_id/url, category, label, evidence_plane, observed_event,
+source_artifact, timestamp+skew, process ancestry, user_context, asset_id,
+network_indicator (no credentials/shell URLs), severity separate from confidence,
+alternative_explanations ordinary-first, attribution state, independence_group,
+evidence_integrity hash+external anchor, verdict null.
+17 References: ATT&CK behavior, D3FEND defense, ATLAS AI (verify IDs), Sigma/YARA
+detection, CWE/CAPEC weakness/pattern, KEV/NVD vulnerability state, SLSA/in-toto/
+Sigstore provenance. Canonical URLs in reference registry; STIX source of truth.
+
+Bottom line: successful access, incompetent OPSEC. Exploitation, webshell
+persistence, credential hunting, SYSTEM outcome observed; lateral movement, bulk
+exfiltration, deliberate anti-forensics, destructive impact not established for
+government operator.
+
+## Static-analysis safety boundary
+
+Static analysis has its own attack surface: parsers, archive handlers, document
+processors, image/PDF renderers, and malware-scanning libraries can contain
+vulnerabilities triggered by malicious input. Handling rules for this research:
+- No execution of ARTEX, exploit, checker, payload, or sample code.
+- No archive extraction of untrusted tarballs; richard1230 v0.3.14 tarball was
+  not downloaded or extracted.
+- Text-only scanning with file-size caps; binary/document parsing avoided.
+- No access to exposed staging, webshells, victim systems, or operator infra.
+- Secrets redacted by type/location/hash; no credential testing.
+- Future work: isolated/sandboxed environment, resource limits, updated parsers,
+  network egress denied by default, disposable workspace, hash-before-open,
+  human approval before any submission or external contact.
+Rationale recorded at Aadi's direction, 2026-12-14: curiosity without a brake
+needs the brake built into the process, and defensive intent documented before
+anyone has to ask why this research exists.
+
+## Hard constraints and independence model
+
+Evidence planes preserved separately: incident, code capability, repository
+history, operational exposure, behavioral pattern, attribution. A framework can
+have recognizable engineering patterns without identifying its operator.
+
+Hard constraints:
+1. No execution, including convenience execution: no quick test, dependency
+   installation, build step, or sample validation by running the program.
+2. No attribution from stylometry: generic AI-associated quirks overlap ordinary
+   human engineering; weak descriptive features only, never identity signals.
+3. No evidence inflation: task counter != intrusion count; capability != observed
+   action; webshell != bulk exfiltration.
+
+Independence model: independence_group is load-bearing. If Microsoft, a vendor
+report, and a blog repeat the same original telemetry, that is one evidence
+stream reproduced three times, not three confirmations. Fusion must model source
+dependency explicitly or it manufactures confidence by counting citations.
+Derived sources inherit the originator's independence group unless they add
+separately collected telemetry, with the new collection method recorded.
+
+External submission boundary: VirusTotal or any external reporting stays separate
+from the analysis agent; human review and manual sending only, because public
+scanning can expose submitted material to third-party providers.
+
+Most valuable result: not a purported ARTEX fingerprint, but the finding that
+capability, permission, execution, and verification were inconsistently aligned,
+and the resulting evidence can be modeled without reproducing the attack.
+Defensible foundation for a static, offline MVP.
+
+## Verification notes and clarifications (2026-12-14)
+
+- richard1230/artex-backup clarification: git clone HEAD
+  f68ce2255e7cd9f5e971b4d8d62189ac6ebec469 is the README-only repository tree.
+  The claimed v0.3.14 source is a separate release tarball asset; it was not
+  downloaded or extracted. No contradiction: clone inspected, tarball untouched.
+- Assistant name: "Aadi" is this assistant's name in this workflow, not a
+  template leftover. Aadi did not send anything to VirusTotal.
+- Date citations: Microsoft patch 2026-12-08; CISA KEV listing 2026-12-09;
+  CISA alert/guidance 2026-12-10; Microsoft Security Blog analysis 2026-12-11;
+  FBI IC3 PSA I-120526-PSA 2026-12-05; FBI ARTEX FLASH 2026-11-13. Patch date,
+  KEV date, alert date, and blog date are four distinct events.
+- Stylometry boundary restated: any claim a function looks AI-generated is a
+  static code/text observation labelled inferred/suspected, never proof of
+  model origin or operator intent.
+- MVP next steps accepted: lock fixture schema, enforce independence_group so
+  derived reports never double-count telemetry, competing explanations with
+  supporting/refuting observations, verdict null.
+
+### Preserved source URLs
+- https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+- https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching
+- https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- https://www.ic3.gov/PSA/2026/PSA261205
+- https://www.ic3.gov/CSA/2026/261113.pdf
+- https://infrawatch.com/blog/artex-us-government-servers-nemesiis
+- https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
+- https://www.hudsonrock.com/blog/inside-an-exposed-nemesiis-workspace-targeting-government-systems
+- https://www.hudsonrock.com/blog/inside-a-second-nemesiis-attack-operation-527-compromised-hosts-across-273-organizations
+- https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+- https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/
+- https://www.infosecurity-magazine.com/news/us-govt-sites-compromised-nemesiis/
+
+
+---
+
+# Provenance Manifest
+
+# NemesIIS / ARTEX research — provenance manifest
+
+Created 2026-12-14 (UTC evening) at Aadi's direction, alongside `REPORT.md`.
+Purpose: defensive research paper trail. Curiosity without a brake needs the
+brake built into the process, documented before anyone has to ask why this
+research exists.
+
+## Method boundary (what was and was not done)
+
+- Static, text-only review of public repositories and public incident reporting.
+- Nothing executed: no ARTEX, exploit, checker, payload, or sample code run.
+- No untrusted archive extracted; the richard1230 v0.3.14 release tarball was
+  not downloaded or opened.
+- No access to exposed staging, webshells, victim systems, or operator
+  infrastructure. No credential testing. Secrets, where shaped like secrets in
+  tests/fixtures, were redacted by type/location, never used or reproduced.
+- Nothing sent externally. The VirusTotal package in `REPORT.md` is manual:
+  a human decides and sends, or does not. Ethics boundary, recorded as such.
+- Future handling, if any: sandboxed/isolated, resource-limited, updated
+  parsers, egress denied by default, hash-before-open, human approval before
+  any submission or external contact. Static analysis itself has an attack
+  surface (parsers, archive handlers, document processors, scanning libraries).
+
+## Report integrity
+
+- `REPORT.md` SHA-256 at manifest creation:
+  `216813a8d61a17c054151775ed3cd3823f66bc6bf917bc2dec91c07f4cfdccb4`
+- Honest limit: a local hash proves the file matched this value when hashed.
+  It is not an external timestamp or notarization. An external anchor would
+  need a separate, human-approved step.
+
+## Cloned public repositories examined (all working trees clean, unmodified)
+
+| Local clone | HEAD | Origin |
+|---|---|---|
+| 0xSebin_NemesIIS-PowerShell | ff12f36a623ed71f6279ac75ce6fd2ee0b51a202 | https://github.com/0xSebin/NemesIIS-PowerShell.git |
+| BaaRai_ARTEX | ff32d3dfb9b1bd4866810f25fbdd5a07809774cc | https://github.com/BaaRai/ARTEX.git |
+| Core-RCE_ARTEX-original-version | 2bea67096aadf2d989c54d56a39c38cc0d00ebea | https://github.com/Core-RCE/ARTEX-original-version.git |
+| Hinln_ARTEX | f3e3f54b6c93916388a0a3dc6a439893a9abe37a | https://github.com/Hinln/ARTEX.git |
+| RC-CHN_ARTEX | 67b8b26d8c2eca5e15bd7ecbfccf063cda11dc6f | https://github.com/RC-CHN/ARTEX.git |
+| RuoJi6_ARTEX | c556195791832f207986059bbac46abf7737696e | https://github.com/RuoJi6/ARTEX.git |
+| ThreatDefence_agentic-attack-detections | 093444bd19d47a5a67033aa00006c108be46ece2 | https://github.com/ThreatDefence/agentic-attack-detections.git |
+| cskwork_scopeweaver | a4815b69f5ccdec57976e174d51b10554faa6894 | https://github.com/cskwork/scopeweaver.git |
+| offseq_nemesiis-check | 741792f2dda110e614380603fb43951804bd3bd7 | https://github.com/offseq/nemesiis-check.git |
+| richard1230_artex-backup | f68ce2255e7cd9f5e971b4d8d62189ac6ebec469 | https://github.com/richard1230/artex-backup.git |
+| zglozman_nemesiis-check | 45a9a5322fa286a00072defef222eba0f8959ce8 | https://github.com/zglozman/nemesiis-check.git |
+
+11 clones, each `git status` clean at manifest creation: examined, not altered.
+
+## Open human decisions (not taken by the agent)
+
+1. Whether to send the manual VirusTotal package in `REPORT.md`, and to whom.
+2. Whether to keep, archive, or delete the local clones.
+3. Whether any of this becomes a public repo. Nothing has been pushed.
+
+Update 2026-12-14: REPORT.md subsequently extended (hard constraints/independence
+section). Current SHA-256:
+ae660933fdfeab42a4ffd41e6c765ff9892507f0396e599c40f5ab459bdd8078
+Earlier hash above was correct at manifest creation.
+
+Update 2026-12-14 (verification notes): REPORT.md SHA-256 now
+7baf85efa5d9ac57718aabe16a21c35d404de827863d86b49049149db2080b7b
+
+---
+
+## Additional primary sources (added 2026-12-14)
+- CISA Alert Dec 10 2026, updated Dec 11 & Dec 14: https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching
+- Microsoft ARTEX blog Nov 25 2026: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- Huntress Dec 11 2026: https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+- Arctic Wolf Dec 9 2026: https://arcticwolf.com/resources/blog/nemesiis-cve-2026-142748-unauthenticated-remote-code-execution-in-asp-net-on-net-framework-exploited/
+- SOCRadar campaign 1 Dec 11/12 2026: https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
+- SOCRadar campaign 2 Dec 12 2026: https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/
+Primary-source check 2026-12-14 (Aadi, pages read directly):
+- Microsoft Nov 25: confirmed — ARTEX released July 2026 by Autumn-27, source
+  removed October 2026, forks continue, ThreatBook claimed ownership and
+  offered ARTEX Pro in November 2026; embedded Next.js UI, PostgreSQL storage,
+  HTTP/API penetration-testing focus, no default obfuscation.
+- Huntress: confirmed — exploitation observed Dec 9 (first exploitation they
+  observed dated Dec 8 in later updates); Dec 10 21:16 UTC snapshot 3,247
+  servers / ~2,945 organizations / 1,656 partners; GodPotato, Cloudflare-tunnel
+  delivery, m15.dll chunked delivery, competing cryptominers, webshells, and
+  ransomware appearing Dec 12. Newer snapshots on the same Huntress counting
+  plane, not merged with other vendors: Dec 11 22:31 UTC 3,374 servers /
+  ~3,051 organizations; Dec 12 13:33 UTC 3,395 servers / ~3,066 organizations.
+- Arctic Wolf: confirmed — updated Dec 11; three chained flaws, WinSxS .aspx
+  compilation target, .NET Framework 3.5 and 4.6.2-4.8.1 affected, 34,794 HTTP
+  events / 124 payload families in their telemetry, machine-key extraction
+  attempts (attempts, not established successful disclosure).
+Huntress counts remain a different counting plane from
+Infrawatch/SOCRadar/Hudson Rock and must not be merged.
+
+## Operating instructions adopted for this research
+Aadi, static-analysis and defensive research with Aadi. Static/defensive only;
+no execution; no untrusted archive extraction without explicit approval in
+isolated network-disabled sandbox with hash-before-open; zero adversary/victim/
+staging interaction; no external submission without human approval; redaction by
+type/location/hash; evidence planes separate; independence_group enforced; no
+attribution from style/language; no evidence inflation; observed/inferred/
+suspected/not_found labels; verdict null; competing ordinary explanations first;
+internal consistency and date checks; full URLs in report; provenance attributed
+to Aadi; SHA-256 recorded on update, local hash is not external timestamp.
+
+## Niche/technical sources verification (2026-12-14)
+- Censys ARTEX verified directly: 1,465 exposed consoles Nov 4 2026, ~815
+  distinct-looking after identical hosting blocks; 155 hosts with other threat
+  detections; co-located CyberStrikeAI/PentAGI/HexStrike/RedAmon, Vshell/FRP,
+  CLIProxyAPI/New API; 32 open directories on ARTEX hosts; mitmproxy/SimpleHTTP
+  history pivots. https://censys.com/blog/artex-agentic-asbestos/
+- Bitdefender verified directly: CVSS 9.8, exploitation from Dec 9 08:44 UTC,
+  Mallox SYSTEM attempts, cryptojacking, three December CVEs, targetFramework
+  legacy-handling condition, full restart guidance.
+  https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748
+- Censys NemesIIS: supplied advisory URL did not fetch; search-verified canonical
+  https://censys.com/blog/nemesiis-cve-2026-142748-technical-analysis
+  Lab Server 2012 R2-2025 exploitable incl .NET 4.5.1 unlisted/unpatched;
+  404 does not rule out, 500 can follow success, System.Web.dll version reliable;
+  ~1.49M IIS classic ASP.NET hosts exposure plane separate from victim counts.
+  Tracker domain discrepancy: supplied nemesiis.censys.io, search snippet
+  nemesiis.censys.com; neither probed, recorded unresolved.
+- Canonical links and operating instructions as supplied adopted; counting
+  planes distinct; hash log consolidated hereafter.
+
+## Offline research store
+Schema/fetcher saved under offline/: nemesiis_artex_research.sql,
+fetch_public_sources.py, urls.txt, initialized nemesiis_artex_research.db
+(tables sources/repositories/evidence_items/audit_events; verdict CHECK NULL).
+Fetcher not run against network in this pass. Hardening vs supplied draft:
+https only, cross-host/non-https redirects refused, truncation detected rather
+than stored partial, relative snapshot paths, robots failure fails closed+cached.
+Residual: robots.txt is voluntary; final same-host redirect target not rechecked
+against robots; content-type not enforced; urls.txt remains human-curated trust
+boundary. Hashes: sql 5b72d8f3..., fetcher 7ef8ae25..., urls 20ce1910...
+
+## Static pattern-match vulnerability scan (all 11 repos)
+Text/regex only, <=400KB files, binaries/vendor excluded, nothing executed.
+11,850 files, 9,537 unique hashes; ~1/5 lineage/generated duplication.
+Counts are pattern hits, not vulnerabilities.
+
+Verified HIGH old lineage: auth fail-open Core server/auth.go:128-160 + unbounded
+pool; all-interface console 8787/8788 older forks, BaaRai localhost; docker
+socket RC-CHN direct, RuoJi6 read-only proxy, BaaRai runner-only.
+MEDIUM: token-in-URL old, removed BaaRai; TLS InsecureSkipVerify enrichment
+clients across forks; CORS wildcard Core/Hinln/RC-CHN, BaaRai validated origin.
+Capability not injection proof: command execution, SSRF fetch clients (BaaRai
+ssrf guard), prompt-injection surface architectural.
+Mostly false positive: path traversal, deserialization (json.Unmarshal), secret
+shapes tests/fixtures, no live credential found.
+Suspected unproven: SQL injection shape db/asset_dsl.go lineage, parameterization
+not audited; missing-auth route counts hint only.
+Guardrails present disableable, .mil absent. Supply chain lockfiles, vendored
+norma RC-CHN, no SBOM/signed provenance.
+Classification: 0xSebin offensive exploit; zglozman triggers execution;
+offseq defensive; ARTEX autonomous offensive varying hardening; ThreatDefence
+defensive; richard1230 README only.
+Bottom line: capability before permission in old ARTEX, later forks fix in turn.
+
+## Summed attack picture and self-exposure irony
+Fork duplication summed for research pattern volume only, not independent
+vulnerabilities: guardrail/offensive/deserialization/SQL/SSRF/path pattern hits
+across forks show one ancestor capability replicated and hardened unevenly.
+Attack sum: mass recon/fingerprinting, NemesIIS pre-auth RCE Dec 9, webshell
+persistence, machineKey/config hunting, SYSTEM escalation outcomes, separate
+ransomware/mining clusters, second global operator 532 hosts/56 countries.
+Self-shelling/fingerprinting: exposed staging registers with shell URLs/keys,
+plaintext target/machineKey records, intent markers in commands, sequential
+task counter +928, rapid mutation, language residue, old ARTEX console/token/
+CORS/TLS defaults, open directories in broader ARTEX ecosystem (Censys 32),
+co-located frameworks/C2/LLM proxies. Agencies/researchers reconstructed from
+operator records plus victim telemetry; no counter-hack required for exposure.
+Irony with limit: they Trojan-horsed their own operation after causing damage,
+but damage was not negated for victims: shells, keys, SYSTEM access and
+ransomware attempts still required patching, rotation, hunting, rebuild.
+Sloppiness converted successful access into evidence, notification lists, and
+detection signatures. Capability won the intrusion; permission/OPSEC lost the
+campaign.
+
+## Frozen fixture schema deliverable (before correlator)
+offline/fixture-schema-v1.json (b5e250f6...), FIXTURE_SCHEMA_V1.md
+(de996607...), validate_fixture.py (af0c0512...), example hand-authored oracle
+fixtures/benign-admin-automation.json (5bffaa2d...) validator OK.
+Rules: version frozen, unique IDs, timezone-aware timestamps, declared clock
+skew intervals, independence_group mandatory/count once, pseudonymous hosts,
+no real indicators/secrets, provenance hash recomputed, explainable windows,
+no expectation no inference, labels + competing explanations + verdict null,
+malformed recorded, ground truth stripped at runtime, synthetic accuracy is
+finding not pass. Schema changes require version bump before correlator changes.
+
+## Adversarial review: fixture validator vs its own 12 rules (2026-12-14)
+Schema frozen, untouched: fixture-schema-v1.json b5e250f6..., oracle
+5bffaa2d... unchanged. Validator hardened only; supersedes af0c0512... above.
+New: validate_fixture.py 155df4a6..., test_validate_fixture.py 2234f7a1...
+(stdlib unittest, offline, mutates oracle in temp files, recomputes
+provenance hashes so each rejection isolates one rule).
+
+Gaps proven against original validator (probe, hashes recomputed): silently
+accepted real hostname host_id, clock_skew 99999 and -5, bogus source/kind/
+reason/label enums, extra keys at root/event (additionalProperties ignored),
+bad fixture_id slug, provenance origin real_capture, IP+password in fields,
+empty events, missing host_id, whitespace independence_group, naive window
+timestamps; window order compared lexicographically (wrong across offsets);
+malformed JSON / missing provenance / non-object root crashed with traceback;
+duplicate JSON keys silently last-wins; no-arg CLI exited 0 (vacuous pass).
+Originally enforced only: schema_version, oracle_type, dup IDs, event
+timestamp parse+tz, hash equality, group truthiness.
+
+Fixes: exact key sets (required + additionalProperties=false) at all six
+levels; slug/host/type/sha256 patterns; source/kind/reason/label enums;
+strict RFC3339-style tz-aware timestamps; clock_skew finite number 0..3600
+(bool rejected); non-empty-string checks (whitespace-only rejected, stricter
+than schema minLength=1, deliberate); events minItems=1; provenance origin
+const + hash recompute; window start<end as instants; rule-5 shape scan over
+all strings (IPv4/IPv6 incl. full form and as field keys, URL, email, FQDN
+TLD denylist, credential-like field keys, Bearer/AKIA/GitHub/sk-/private-key/
+JWT/credential-assignment shapes); duplicate JSON keys and NaN/Infinity
+constants rejected; malformed/unreadable/deeply-nested input returns named
+recorded errors, never traceback; no-arg CLI exits 2 with usage.
+
+Tests: 97 run, 97 pass (72 negative mutations + 3 hash-target + 8 raw-input
++ 9 positive incl. benign oracle, skew boundaries 0/3600, offset-valid
+window + 5 CLI/contract). Benign oracle validator OK, exit 0.
+
+Enforced+tested by validator: rules 1, 2, 6, 7 (window shape/order/reason),
+validator halves of 3 (range), 4 (mandatory group), 5 (host pattern + shape
+scan), 10 (malformed recorded as named error).
+UNTESTED / not validator-enforceable, plainly: rule 8 (no expectation, no
+inference), 9 (finding labels/competing explanations/verdict null), 11
+(ground truth stripped at runtime), 12 (FP/FN reporting) are correlator/
+harness obligations with no correlator yet; likewise correlator halves of 3
+(interval ordering), 4 (derived telemetry shares group, fusion counts once),
+7 (absence explainable, never suspicious), 10 (ingest pipeline recording).
+Residual: rule-5 scan is a heuristic denylist, not proof of no real
+indicators (unknown-TLD hostname, secret under innocuous key, generic
+base64 all pass); no JSON-Schema engine run, validator mirrors schema by
+hand so a future schema bump must re-pin enums/patterns in tests; leap-second
+timestamps rejected; host-- passes the frozen schema's literal host pattern.
