@@ -1,8 +1,3 @@
-# NemesIIS / ARTEX Defensive Research
-
-Author: Aadi Shankar
-Date: 2026-12-14
-
 <style>
 @scope {
 .revan-sabers{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.16}
@@ -16,6 +11,11 @@ Date: 2026-12-14
 }
 </style>
 <div class="revan-sabers" aria-hidden="true"><i class="violet"></i><i class="crimson"></i></div>
+
+# NemesIIS / ARTEX Defensive Research
+
+Author: Aadi Shankar
+Date: 2026-12-14
 
 
 ---
