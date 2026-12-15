@@ -4,6 +4,7 @@ Author: Aadi Shankar
 Date: 2026-12-14
 
 <style>
+@scope {
 .revan-sabers{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.16}
 .revan-sabers i{position:absolute;left:50%;top:52%;width:46vmax;height:.55vmax;border-radius:999px;transform-origin:0 50%}
 .revan-sabers .violet{background:linear-gradient(90deg,#fff,#b26bff 18%,#6d28d9);box-shadow:0 0 18px #a855f7,0 0 46px #7c3aed;animation:revan-violet 7s ease-in-out infinite alternate}
@@ -12,6 +13,7 @@ Date: 2026-12-14
 @keyframes revan-crimson{from{transform:rotate(-38deg) translateX(2vmax)}to{transform:rotate(-8deg) translateX(2vmax)}}
 .markdown-body,.wrapper,main{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.revan-sabers i{animation:none}}
+}
 </style>
 <div class="revan-sabers" aria-hidden="true"><i class="violet"></i><i class="crimson"></i></div>
 
