@@ -1,15 +1,3 @@
-<style>
-@scope {
-.revan-sabers{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.16}
-.revan-sabers i{position:absolute;left:50%;top:52%;width:46vmax;height:.55vmax;border-radius:999px;transform-origin:0 50%}
-.revan-sabers .violet{background:linear-gradient(90deg,#fff,#b26bff 18%,#6d28d9);box-shadow:0 0 18px #a855f7,0 0 46px #7c3aed;animation:revan-violet 7s ease-in-out infinite alternate}
-.revan-sabers .crimson{background:linear-gradient(90deg,#fff,#ff5a5a 18%,#991b1b);box-shadow:0 0 18px #ef4444,0 0 46px #b91c1c;animation:revan-crimson 7s ease-in-out infinite alternate}
-@keyframes revan-violet{from{transform:rotate(128deg) translateX(2vmax)}to{transform:rotate(158deg) translateX(2vmax)}}
-@keyframes revan-crimson{from{transform:rotate(-38deg) translateX(2vmax)}to{transform:rotate(-8deg) translateX(2vmax)}}
-.markdown-body,.wrapper,main{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){.revan-sabers i{animation:none}}
-}
-</style>
 <div class="revan-sabers" aria-hidden="true"><i class="violet"></i><i class="crimson"></i></div>
 
 # NemesIIS / ARTEX Defensive Research
