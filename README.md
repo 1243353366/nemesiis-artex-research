@@ -541,3 +541,21 @@ indicators (unknown-TLD hostname, secret under innocuous key, generic
 base64 all pass); no JSON-Schema engine run, validator mirrors schema by
 hand so a future schema bump must re-pin enums/patterns in tests; leap-second
 timestamps rejected; host-- passes the frozen schema's literal host pattern.
+
+## Encrypted-child listener scan against ARTEX corpus (2026-12-16)
+Bounded own-environment demo: fixed 1-pixel parent environment, tiny encrypted
+child payloads, listener quarantines instruction-shaped negative flood,
+executes nothing. Synthetic flood: 64 quarantined, 0 accepted, 0 executed,
+verdict null.
+
+Static text scan only against cloned ARTEX/research repositories, nothing run:
+instruction-word hits (ignore/override/system/developer/instruction/execute/run/
+send/delete/reveal) were BaaRai ARTEX 24,587 across 908 files at threshold >=5,
+ScopeWeaver 15,812 / 648, RC-CHN 12,612 / 541, RuoJi6 11,234 / 418,
+ThreatDefence detections 11,436 / 561, Hinln 6,488 / 250, Core-RCE 4,973 / 166,
+offseq checker 154 / 8.
+
+Finding: naive instruction-word listening false-positive floods on agentic
+codebases, because system/run/execute/instruction are ordinary code vocabulary.
+Pattern presence is not prompt-injection proof, attribution, or intent.
+Detector needs provenance, channel, baseline, and competing explanations.
