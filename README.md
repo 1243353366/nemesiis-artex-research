@@ -594,3 +594,39 @@ Supplied December 16 brief claims not yet independently verified here remain
 reported-only until primary sources are opened: Trend Micro/ESET/AutoHunt scale,
 Storm-0940/Storm-3358/VAPOR PANDA specifics, ARTEX PRO ownership, SSRN case
 study, and legal-authority summaries. No raw chat paste/CSS is included.
+
+## Saved source links supplied December 16 (reported-only until opened)
+- https://www.servicenow.com/community/armis-blog/updated-nemesiis-cve-2026-142748-iis2bleed-cve-2026-145705/ba-p/3628979
+- https://www.artex.sh/forks/core-rce-artex-original-version
+- https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/
+- https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching
+- https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-counter-exploitation-deception-20261/
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-target-side-compromise-20261201-csa/
+- https://www.cybersecuritydive.com/news/cyberattacks-government-agencies-nemesiis-cisa-congress/886031/
+- https://www.darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers
+- https://www.ic3.gov/PSA/2026/PSA261205
+- https://www.ic3.gov/CSA/2026/261113.pdf
+- https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/
+- https://www.hudsonrock.com/blog/inside-an-exposed-nemesiis-workspace-targeting-government-systems
+- https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+- https://www.illumio.com/cybersecurity-101/what-is-artex
+- https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+- https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+- https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework
+- https://nvd.nist.gov/vuln/detail/cve-2026-142748
+- https://cyberscoop.com/tracebit-research-retro-video-games-distract-ai-hacking-agents/
+- https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern/
+- https://www.reversinglabs.com/blog/threat-bulletin-additional-nemesiis-detection-signals
+- https://github.com/RuoJi6/ARTEX
+- https://www.slcyber.io/research/nemesiis
+- https://connect.securonix.com/threat-research-intelligence-62/nemesiis-the-breakout-is-the-signature-694
+- https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
+- https://threatdefence.com/article/agentic-ai-attack-protection-exposure-decoys-detection
+- https://threatdefence.com/article/nemesiis-cve-2026-142748-iis-aspnet-rce-patching-hunting
+- https://tracebit.com/blog/why-deception-belongs-in-your-ai-security-budget
+- https://www.trellix.com/blogs/research/artex-and-the-rise-of-agentic-ai-exploitation-frameworks/
+- https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+- https://xint.io/resources/artex-case-study-and-defense-guide
+- https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7181179
