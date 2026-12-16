@@ -559,3 +559,38 @@ Finding: naive instruction-word listening false-positive floods on agentic
 codebases, because system/run/execute/instruction are ordinary code vocabulary.
 Pattern presence is not prompt-injection proof, attribution, or intent.
 Detector needs provenance, channel, baseline, and competing explanations.
+
+## December 16 update: corrections are outdated information, not failure
+As days pass more information is added. Earlier planes remain dated evidence;
+newer verified findings supersede hunting logic where they conflict.
+
+Verified corrections integrated:
+- Hunting: legacy path handling is default when targetFramework is omitted or
+  below 4.6.2; /.../ segments, >259-char weak check, cookieless /(X(...))/
+  stripping, U+201C/U+201D + U+2028 breakout, WinSxS carrier compiles VB.NET,
+  w3wp.exe spawns vbc.exe, code runs as Application Pool identity not SYSTEM.
+  Hunt HTTPERR as well as W3C; cs-uri-stem may strip the cookieless token.
+  Sources: Securonix NemesIIS breakout/hunt notes, Microsoft Dec 11 guidance.
+- Repo classification: 0xSebin/NemesIIS-PowerShell is offensive PoC, not
+  defensive. ThreatDefence and offseq are defensive; zglozman triggers code
+  execution, authorized use only.
+- Deception vs prompt injection: CSA Dec 1 synthesis reports direct prompt
+  injection 0/8 and command bait 0/17 against ARTEX 0.3.15, while target-supplied
+  artifact/tool-layer compromise reached root in 33/36 controlled runs.
+  That is threat intelligence, not license to hack back; private hack-back
+  remains illegal without authorization. Newer forks isolate workers more.
+- Tarpits/decoys: Tracebit vendor benchmarks report NetHack lures cut objectives
+  21%, runtime 2.7x, spend $4.07 to $8.15; nine Context Bombs cut objectives
+  91% in vendor corpus. Vendor-reported, small per-model samples, self-reported
+  spend; deception stalls agent loops, deterministic NemesIIS exploits/worms
+  still require patch/reboot/hardening.
+- Attribution/scale: keep counting planes separate. Exposed-workspace logs,
+  Hudson Rock retained-identity subset, Huntress telemetry, and agency-confirmed
+  intrusions are different units. ARTEX use alone does not attribute an operator;
+  language is not attribution. Named-actor claims require campaign-specific
+  primary evidence before integration as established.
+
+Supplied December 16 brief claims not yet independently verified here remain
+reported-only until primary sources are opened: Trend Micro/ESET/AutoHunt scale,
+Storm-0940/Storm-3358/VAPOR PANDA specifics, ARTEX PRO ownership, SSRN case
+study, and legal-authority summaries. No raw chat paste/CSS is included.
