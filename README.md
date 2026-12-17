@@ -650,3 +650,30 @@ study, and legal-authority summaries. No raw chat paste/CSS is included.
   per company. 50,000+ assets potentially affected is exposure plane, not breach
   count.
 - Austria DSN claim remains reported-only here until primary ministry source opened.
+
+## December 16–17 verification update
+Biggest shift: IIS2Bleed CVE-2026-145705 moved to active exploitation, CISA KEV
+Dec 16, federal deadline Dec 19; probing since Dec 10/11, Etherscan reported use
+against its servers. Separate December KEV bug CVE-2026-145693 Exchange OWA
+XSS/spoofing, KEV Dec 7 due Dec 10, no KB patch, mitigation only. Do not merge
+with NemesIIS CVE-2026-142748 or CVE-2026-105519.
+Huntress plane updated Dec 15 19:21 UTC: at least 3,722 servers, about 3,354
+organizations, partner telemetry not global victim count, most probed.
+Etherscan confirmed some servers compromised Dec 14 naming NemesIIS and
+IIS2Bleed without settling which bug per server. Trend Micro partner-portal
+leak confirmed/revised Dec 17 as above. Qualys toxic-combination framing:
+NemesIIS on Exchange app pools LocalSystem gives immediate SYSTEM, exception
+to app-pool-limited impact; patch/restart/machineKey rotation/hunt required.
+DOJ impact reported, agency-confirmed legacy incident only, data/attribution
+unconfirmed. ARTEX adoption widened: Unit 42 Dec 15 links Com-affiliated
+Inception extortion cluster, cannot determine direct operation vs partner/
+access broker; Microsoft Cambodia-based group combined ARTEX with conventional
+tools against Southeast Asia financial institutions. Adoption link is not
+attribution for NemesIIS government campaign.
+Unchanged as of Dec 17: Microsoft patches, FBI PSA261205, v0.3.14/v0.3.15 vs
+RuoJi6/ARTEX container-delta findings. Outdated information is not failure;
+dated planes supersede earlier counts without rewriting them.
+Works cited additions: CISA KEV via Patronum/Varaxon summaries; Huntress via
+Pixee/InlineCode; Etherscan via GrokINT; Qualys via VerisQ; Unit 42/CyberScoop
+via CyberBreachNet; Microsoft Cambodia via Unit 42 reporting. Primary-source
+URLs already saved above; secondary summaries labelled as such.
