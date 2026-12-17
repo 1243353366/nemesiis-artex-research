@@ -696,3 +696,19 @@ three-way human/deterministic/agent baseline; telemetry inversion; disk
 forensics Temporary ASP.NET Files/.compiled; instruction embedding 0/8 and
 0/17, tool-layer compromise 33/36; arp -a Layer 2 failure; DDoS hack-back
 failure/legal limits; prioritized playbook and offline MVP metrics.
+
+## Confidence-label and citation audit
+Three material classes require different labels: established technical facts/
+remediation; research hypotheses/proposed heuristics; speculative/unverified
+threat intelligence. Chapter 5 statistical thresholds are hypotheses, not
+universal behavioral signatures. Attribution claims require competing
+explanations, independence groups, verdict null. Legal claim that resource-
+intensive deception is entirely lawful is too categorical; inside-perimeter
+passive deception is lower-risk, jurisdiction/facts matter, not legal advice.
+IIS/HTTP.sys/Defender claims need primary-source verification. Demonstrated
+exploitation distinct from inferred compromise, probing, redirects, operator
+ledger claims. Date typo in supplied compendium: December 17, 20226.
+Intellectual thread: distinguish what attacker appears doing from what evidence
+establishes. Priority evidence quality, reproducibility, competing explanations
+over adding detection signatures. Cite better: primary source, date, counting
+plane, unit, snapshot, independence, falsifier.
