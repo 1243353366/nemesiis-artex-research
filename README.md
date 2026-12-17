@@ -677,3 +677,22 @@ Works cited additions: CISA KEV via Patronum/Varaxon summaries; Huntress via
 Pixee/InlineCode; Etherscan via GrokINT; Qualys via VerisQ; Unit 42/CyberScoop
 via CyberBreachNet; Microsoft Cambodia via Unit 42 reporting. Primary-source
 URLs already saved above; secondary summaries labelled as such.
+
+## Master compendium defensive integration (Dec 17)
+Integrated defensive sections only; offensive Denial-of-Wallet playbook against
+attacker infrastructure/APIs/billing excluded. Inside-perimeter deception,
+tarpits, canary secrets, synthetic schemas remain lawful passive defense.
+Verified: Storm-3358 Cambodia-based ARTEX financial-sector cluster, Microsoft
+Nov 6, ARTEX plus conventional tools, WISP/vshell/AdaptixC2. Weaxor 57-second
+case ThreatDown Dec 10 single machine, 232 files at alert, not universal tempo.
+Defender CVEs CVE-2026-55012 and CVE-2026-50656 RoguePlanet exist, engine
+1.1.26060.3008 fix, no documented NemesIIS/ARTEX link. Other compendium claims
+reported-only until primary opened: CIA/Treasury/College Board ARTEX links,
+token economics, fork version specifics, SSRN synthesis, White House memo,
+MLA URL accuracy.
+Defensive core retained: four December KEV planes separate; vbc.exe not csc.exe;
+GET/POST, legacy path, /(X( stripping/HTTPERR; app-pool vs Exchange LocalSystem;
+three-way human/deterministic/agent baseline; telemetry inversion; disk
+forensics Temporary ASP.NET Files/.compiled; instruction embedding 0/8 and
+0/17, tool-layer compromise 33/36; arp -a Layer 2 failure; DDoS hack-back
+failure/legal limits; prioritized playbook and offline MVP metrics.
