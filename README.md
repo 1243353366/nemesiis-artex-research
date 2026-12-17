@@ -630,3 +630,23 @@ study, and legal-authority summaries. No raw chat paste/CSS is included.
 - https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
 - https://xint.io/resources/artex-case-study-and-defense-guide
 - https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7181179
+
+## December 17 update
+- DOJ legacy emergency-alert incident: DOJ confirmed legacy system impacted,
+  offline/decommissioning, investigation, no significant disruption. Gambit/
+  Forbes/Reuters reporting ties ARTEX logs to databases appearing to hold phone
+  numbers/texts; DOJ has not confirmed data taken, exact flaw, or attribution.
+  Keep agency-confirmed plane separate from researcher/reported plane.
+- Wiz Research aftermath: agentless disk scan found compiled payloads about
+  3,200 cloud VMs within 16 hours, >6,000 by Dec 13; .compiled records under
+  Temporary ASP.NET Files preserve injected code plain text, YARA published.
+  Machine-key theft enables ViewState forgery after patch; rotation required.
+  One operator exposed prompt/memory/terminal logs, Grok Build composer-2.5/
+  grok-4.6, 6,392 URLs, 584 vulnerable, 570 verified code execution <90 min.
+  Operator wrote no exploit code; agents supplied scale, not novel capability.
+- Trend Micro: Dec 15 notice revised Dec 17, corporate Partner Portal registrant
+  names/company/email/username/password leaked from one IIS server, passwords
+  reset, no unauthorized logins seen, products/services/contracts unaffected
+  per company. 50,000+ assets potentially affected is exposure plane, not breach
+  count.
+- Austria DSN claim remains reported-only here until primary ministry source opened.
