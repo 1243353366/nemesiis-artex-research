@@ -712,3 +712,19 @@ Intellectual thread: distinguish what attacker appears doing from what evidence
 establishes. Priority evidence quality, reproducibility, competing explanations
 over adding detection signatures. Cite better: primary source, date, counting
 plane, unit, snapshot, independence, falsifier.
+
+## Evidence-quality audit integration
+Three buckets: Technically Possible; Empirically Demonstrated; Hypothesized/
+Unverified. Grades A primary telemetry/advisories, B controlled lab, C static
+repo/config, D operator logs, E secondary media. Never sum Huntress fleet,
+Infrawatch/SOCRadar/Hudson Rock operator logs, Censys panels. ALIVE-REDIR 302
+and ALIVE? excluded compromise. Polygon C2, Xint 23/23, uninspected v0.3.14
+tarball quarantined pending verification. SSRN preprint not peer-reviewed.
+Competing explanations mandatory: legitimate compilation, authorized scanner,
+shared hosting/honeypot panels, cheap LLM defaults, human/script cadence,
+VPN/CGNAT, redirect/WAF. Reproducibility: UTC windows/denominators, 40-char
+commit SHAs, SHA-256 vs external anchoring, independence groups, negative
+controls human/deterministic/other frameworks, L0 labels untested heuristics.
+Priorities: purge offensive DoW (already excluded here), fix metadata/link
+check, inline epistemic badges, sources.json manifest, separate metrics,
+negative-control fixtures. DoW macro-cost reality limits deterrence.
