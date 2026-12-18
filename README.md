@@ -756,3 +756,11 @@ chains, target autonomy. Minimum packet: verified IP/domain/port/ASN, UTC
 timeline, sanitized primary logs excluding 302/benign, SHA-256 manifest,
 exact AUP clause, corroboration, uncertainty/competing explanations.
 Supplied MLA/AWS/DSA/Spamhaus/CISA links reported-only until opened.
+
+Side note: persuasion/compliance leverage without lying. Carriers/VoIP:
+STIR/SHAKEN, FCC Robocall Mitigation Database, Industry Traceback Group,
+AUP vocabulary routes ticket to regulatory-risk queue. Verified FCC:
+providers respond traceback within 24 hours, RMD removal/blocking for
+noncompliance, STIR/SHAKEN certification/mitigation plans.
+https://docs.fcc.gov/public/attachments/DOC-426806A1.txt
+Truth plus paperwork beats pretexting.
