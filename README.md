@@ -772,3 +772,11 @@ information" — defending can incriminate; attacking can read intent/retaliatio
 and lose narrative war. Label: author framing/hypothesis, not verified claim
 about a person. Validate identifiers, competing explanations, proportionality
 before escalation; do not publish unverified personal allegations.
+
+Legal nuance: unclean hands equitable civil defense; criminal inducement via
+entrapment/outrageous government conduct focused government, not private
+actors. Sorrells distinguishes equity unclean hands from criminal statute.
+https://www.law.cornell.edu/supremecourt/text/287/435
+Strategic parallel only: drain water/harden defaults/strip surfaces/shape
+environment so bad behavior trips verifiable evidence. No inducement/provocation.
+General information, not legal advice.
