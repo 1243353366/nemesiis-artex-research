@@ -728,3 +728,17 @@ controls human/deterministic/other frameworks, L0 labels untested heuristics.
 Priorities: purge offensive DoW (already excluded here), fix metadata/link
 check, inline epistemic badges, sources.json manifest, separate metrics,
 negative-control fixtures. DoW macro-cost reality limits deterrence.
+
+## Social-engineering weaknesses applied to ARTEX (Dec 18)
+25 weaknesses mapped defensive only: psychological, structural, communication,
+operational, methodological. Core: target-side prompt/system spoofing fails
+instruction boundary 0/8, 0/17; authorized wrapper system constraints plus
+code enforcement work; inside-perimeter deception, deterministic hardening,
+verification gates exploit probabilistic/narrative/target-participation fragility.
+Three-way human/deterministic/agent comparison; deception not shield vs worms;
+patch/reboot/backups stop deterministic. Static illustrative code appendix
+kept as supplied: epistemic gate, privilege-boundary mock, telemetry feature
+extractor synthetic, hash-chain check. Static only, not run on site, zero
+network/subprocess/exploit/hack-back. BaitBox user-provided pending artifact.
+Unverified/reported-only until primary opened: lineage versions/stars, Elastic/
+F5/SpyCloud/CheckPoint/CrowdStrike figures, ARTEX PRO ownership, MLA URLs.
