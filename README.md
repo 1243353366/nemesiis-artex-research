@@ -742,3 +742,17 @@ extractor synthetic, hash-chain check. Static only, not run on site, zero
 network/subprocess/exploit/hack-back. BaitBox user-provided pending artifact.
 Unverified/reported-only until primary opened: lineage versions/stars, Elastic/
 F5/SpyCloud/CheckPoint/CrowdStrike figures, ARTEX PRO ownership, MLA URLs.
+
+## Cloud-layer weaknesses and lawful provider escalation
+Shared hosting weaknesses: noisy-neighbor contention, control-plane/IAM
+complexity, metadata/SSRF IMDSv1 vs IMDSv2, billing/quota onboarding gaps,
+shared IP/ASN reputation. Disruptive action collateralizes innocent tenants.
+Provider owns tenant layer: hypervisor isolation, suspension, snapshot
+preservation, AUP enforcement surgical. Incentives reputation, blocklist/
+peering, transit/payment, DSA notice-and-action/regulatory, law-enforcement
+coordination. Evidence-backed escalation beats deceptive pretexting:
+narrative fragility, verification asymmetry, exposure/legal risk, dependency
+chains, target autonomy. Minimum packet: verified IP/domain/port/ASN, UTC
+timeline, sanitized primary logs excluding 302/benign, SHA-256 manifest,
+exact AUP clause, corroboration, uncertainty/competing explanations.
+Supplied MLA/AWS/DSA/Spamhaus/CISA links reported-only until opened.
