@@ -764,3 +764,11 @@ providers respond traceback within 24 hours, RMD removal/blocking for
 noncompliance, STIR/SHAKEN certification/mitigation plans.
 https://docs.fcc.gov/public/attachments/DOC-426806A1.txt
 Truth plus paperwork beats pretexting.
+
+Warning: humans messy, conflict removed from vacuum. X may act for different
+reason that becomes PR problem for career/industry. Example framing: "This
+person doesn't understand data privacy and has shown to disclose personal
+information" — defending can incriminate; attacking can read intent/retaliation
+and lose narrative war. Label: author framing/hypothesis, not verified claim
+about a person. Validate identifiers, competing explanations, proportionality
+before escalation; do not publish unverified personal allegations.
