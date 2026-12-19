@@ -102,6 +102,34 @@ class ResearchHygieneAuditTests(unittest.TestCase):
         self.assertIsNone(status)
         self.assertIn("public IP", message)
 
+    def test_demonstrated_claim_rejects_unknown_verdict_and_grade(self):
+        entry = {
+            "independence_group_id": "group-1",
+            "evidence_grade": "D",
+            "epistemic_bucket": "primary",
+            "verdict": "demonstrated",
+            "fetched_utc": "2026-01-01T00:00:00Z",
+            "snapshot_sha256": "a" * 64,
+            "alternatives_checked": ["ordinary behavior", "independent telemetry"],
+            "drafted_by": "author",
+            "verified_by": "reviewer",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "sources.json").write_text(
+                json.dumps({"entries": [entry]}), encoding="utf-8"
+            )
+            findings = []
+            audit.validate_sources(
+                root,
+                findings,
+                dt.datetime(2026, 1, 2, tzinfo=dt.timezone.utc),
+                stale_days=90,
+            )
+
+        messages = [message for _, message in findings]
+        self.assertTrue(any("evidence_grade A, B, or C" in message for message in messages))
+
 
 if __name__ == "__main__":
     unittest.main()
