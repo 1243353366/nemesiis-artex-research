@@ -953,3 +953,11 @@ Boundary update Dec 19 at Aadi direction: licensed OSS may be forked/copied
 with attribution/notices where license allows. Fork attempts Ghidra,
 CyberChef, Malcolm, capa, MISP returned GitHub integration 403 resource not
 accessible; no forks created via connector. Manual fork in GitHub UI remains.
+
+## Dorking legality boundary
+Search is not the risky act; access is. Indexed/no-password does not prove
+authorization. Van Buren narrowed exceeds-authorized-access, no right to enter
+never-authorized systems. DOJ good-faith policy is not immunity/civil/state
+shield. Michigan MCL 752.795/752.797(6): rebuttable presumption no
+authorization unless permission, public-domain message, or no bypass.
+Access logs can prove access and break clean-hands position. Not legal advice.
