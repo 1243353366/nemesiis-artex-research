@@ -807,3 +807,11 @@ world-readable transcripts credentials, shared exec-home hooks, fixed 0.7.1/
 indirect WebFetch injection succeeded in BaaRai fork lab/advisory. YouTube
 secondary, figures vendor snapshots, ARTEX attribution reported not proven.
 Holds up with buckets; push.
+
+## Scope honesty: the one that slipped
+Different plane, marked different: CVE-2026-151911 indirect WebFetch prompt
+injection in BaaRai ARTEX before 0.7.1 slipped past earlier direct-injection
+0/8 and 0/17 results. Those tests do not cover hostile scanned-site content
+fetched as tool output, world-readable transcripts, shared exec-home hooks.
+Do not merge planes. Direct listener resistance != indirect tool-output
+resistance. Lab/advisory demonstrated, named-victim exploitation not established.
