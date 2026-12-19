@@ -795,3 +795,15 @@ https://www.contrastsecurity.com/security-influencers/agentic-offensive-framewor
 https://www.sophos.com/en-us/cybersecurity-explained/what-is-artex
 https://trustloud.com/iis2bleed-vulnerability/
 https://www.system.exposed/posts/digest-2026-12-19/
+
+## Cross-source validation Dec 19
+Blogs/YouTube/academia/university checked. Academia.edu OSINT paper Dec 3
+compares ARTEX/CAIRN/CyberStrikeAI/PentAGI, preview unavailable, not peer
+review established. Edith Cowan lecturer explainer, SpyCloud exposed instances,
+Ervik tracker. CVE-2026-151911 cross-validated NVD/Tenable/Armis/AgenticTimes:
+BaaRai before 0.7.1 indirect prompt injection WebFetch shell uid10001,
+world-readable transcripts credentials, shared exec-home hooks, fixed 0.7.1/
+0.7.2. This qualifies earlier 0/8,0/17: direct injection failed in CSA lab,
+indirect WebFetch injection succeeded in BaaRai fork lab/advisory. YouTube
+secondary, figures vendor snapshots, ARTEX attribution reported not proven.
+Holds up with buckets; push.
