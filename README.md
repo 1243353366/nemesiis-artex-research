@@ -818,3 +818,13 @@ injection in BaaRai ARTEX before 0.7.1 slipped past earlier direct-injection
 fetched as tool output, world-readable transcripts, shared exec-home hooks.
 Do not merge planes. Direct listener resistance != indirect tool-output
 resistance. Lab/advisory demonstrated, named-victim exploitation not established.
+
+## Unconventional sources Dec 19
+Shadowserver scans/honeypots: ~4200 exposed AOF Nov 23, ARTEX ~70%, 80+ IPs
+10k honeypot events Nov 9-23, exposed != intrusion, dashboard no IP data.
+CSA Third Wave: 800+ CISOs, Check Point $145-$1500 campaigns, SentinelOne 5+
+actors, backdoored ARTEX image ~9000 pulls/62 consoles reported, containment
+benchmark false positives 45-82.5%. BinaryDefense/GreyNoise/Sophos ARTEX in
+NemesIIS mass exploitation; markers ARTEX-FLEET/AVK/P5 may imitate, attribution
+not settled. Compare: exposure plane, honeypot plane, victim telemetry plane,
+marker plane separate. Holds up labelled; push.
