@@ -127,6 +127,16 @@ def validate_sources(
             ):
                 add(findings, "ERROR", f"{label} field `{field}` must not be empty.")
 
+            verdict = entry.get("verdict")
+            if verdict is not None:
+                allowed_verdicts = {"hypothesized", "demonstrated", "disputed", "retracted"}
+                if not isinstance(verdict, str) or verdict.casefold() not in allowed_verdicts:
+                    add(
+                        findings,
+                        "ERROR",
+                        f"{label} `verdict` must be null, hypothesized, demonstrated, disputed, or retracted.",
+                    )
+
         digest = entry.get("snapshot_sha256")
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
             add(findings, "ERROR", f"{label} `snapshot_sha256` must be a full 64-character SHA-256.")
@@ -151,6 +161,13 @@ def validate_sources(
                 add(findings, "ERROR", f"{label} `fetched_utc` must be timezone-aware ISO 8601: {exc}.")
 
         if str(entry.get("verdict", "")).casefold() == "demonstrated":
+            evidence_grade = entry.get("evidence_grade")
+            if evidence_grade not in {"A", "B", "C"}:
+                add(
+                    findings,
+                    "ERROR",
+                    f"{label} demonstrated claims require evidence_grade A, B, or C.",
+                )
             alternatives = entry.get("alternatives_checked")
             if not isinstance(alternatives, list):
                 add(findings, "ERROR", f"{label} demonstrated claims need an alternatives_checked array.")
