@@ -929,3 +929,12 @@ Halcyon/Sophos operator-log parallel tasking Grade D unconfirmed as supplied.
 SecurityHQ/CSA supplied claims reported-only until primary opened.
 Forum indexers/tools noted: IntelX, SOCRadar, Hudson Rock, Flare, DarkOwl,
 Recorded Future, Ahmia, SpiderFoot, AIL, OpenCTI. Grade D/E gate applies.
+
+## Government primary-source tier
+Intentionally published under-indexed: DTIC, OSTI, NASA NTRS, MITRE/RAND/
+CMU SEI-CERT, CISA/KEV, FBI IC3, NSA, NIST/NVD, GAO, CRS, FOIA reading rooms,
+SAM/USAspending. Grade A/B/C only agency own telemetry; repeated vendor/media
+stays D/E. Accidentally exposed sensitive PII/credentials/config/CUI/open
+directory: stop, no scrape/mirror/archive, coordinated disclosure only.
+Public historical draft snapshot UTC/URL/SHA256 draft-vs-final.
+Script local tools/gov_primary_crawler.py.
