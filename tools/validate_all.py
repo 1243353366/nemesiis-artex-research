@@ -31,8 +31,20 @@ missing = [
     "scala",
 ]
 failed = []
+unavailable = []
 for name, command in checks:
-    result = subprocess.run(command, capture_output=True, text=True)
+    executable = shutil.which(command[0])
+    if executable is None:
+        print(name, "UNAVAILABLE_NOT_PASSED")
+        unavailable.append(name)
+        continue
+    try:
+        result = subprocess.run(command, capture_output=True, text=True)
+    except OSError as exc:
+        print(name, "UNAVAILABLE_NOT_PASSED")
+        print(str(exc)[:500])
+        unavailable.append(name)
+        continue
     if result.returncode:
         print(name, "FAIL")
         if result.stderr:
@@ -41,7 +53,6 @@ for name, command in checks:
     else:
         print(name, "PASS")
 
-unavailable = []
 for name in missing:
     if not shutil.which(name):
         print(name, "UNAVAILABLE_NOT_PASSED")
