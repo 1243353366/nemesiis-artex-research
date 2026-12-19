@@ -870,3 +870,16 @@ benchmark false positives 45-82.5%. BinaryDefense/GreyNoise/Sophos ARTEX in
 NemesIIS mass exploitation; markers ARTEX-FLEET/AVK/P5 may imitate, attribution
 not settled. Compare: exposure plane, honeypot plane, victim telemetry plane,
 marker plane separate. Holds up labelled; push.
+
+## Auto-crawler additions (corroborated, reported-only)
+- Threat Overview of ARTEX Autonomous Penetration Testing Framework — https://www.fbi.gov/investigate/cyber/alerts/2026/threat-overview-of-artex-autonomous-penetration-testing-framework
+- NemesIIS | Outbreak Alert | FortiGuard Labs — https://fortiguard.fortinet.com/outbreak-alert/nemesiis
+- Addressing NemesIIS (CVE-2026-142748): upgrade guidance and Azure WAF ... — https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359
+- NemesIIS CVE-2026-142748 IIS and ASP.NET RCE flaw - ManageEngine — https://www.manageengine.com/products/desktop-central/endpoint-security/nemesiis-cve-2026-142748-mitigation.html
+- NemesIIS CVE-2026-142748: Patch IIS, Then Rotate Your Keys — https://raxis.com/blog/nemesiis-cve-2026-142748-iis-asp-net-patch-rotate-keys/
+- CVE-2026-142748 and CVE-2026-105519 remediation for Configuration ... — https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/cloud-services/cve-remediation-site-systems-cmg
+- Welcome to Artex Risk | Artex Risk — https://www.artexrisk.com/
+- AI-driven, large-scale nation-state campaign using ARTEX enables supply ... — https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+- China's ARTEX breaches 81 US government servers: report — https://nypost.com/2026/12/17/us-news/chinas-artex-breaches-81-us-government-servers-report/
+- What is ARTEX and why is the AI-powered hacking tool such a threat? — https://abcnews.com/US/artex-ai-powered-hacking-tool-threat/story?id=138653403
+Verdict null. Verify primary before promotion.
