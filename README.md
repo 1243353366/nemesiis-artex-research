@@ -948,3 +948,8 @@ ScubaGear, vulnrichment, CSET. CIA/FBI no active public cyber GitHub org
 established; Hack23/cia is Citizen Intelligence Agency not US CIA; use FOIA
 Vault/Reading Room, FBI IC3. MITRE Caldera authorized lab only, MISP,
 Mandiant capa. Pairing Ghidra+capa+CyberChef, Malcolm+MISP as supplied.
+
+Boundary update Dec 19 at Aadi direction: licensed OSS may be forked/copied
+with attribution/notices where license allows. Fork attempts Ghidra,
+CyberChef, Malcolm, capa, MISP returned GitHub integration 403 resource not
+accessible; no forks created via connector. Manual fork in GitHub UI remains.
