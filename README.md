@@ -482,7 +482,8 @@ https only, cross-host/non-https redirects refused, truncation detected rather
 than stored partial, relative snapshot paths, robots failure fails closed+cached.
 Residual: robots.txt is voluntary; final same-host redirect target not rechecked
 against robots; content-type not enforced; urls.txt remains human-curated trust
-boundary. Hashes: sql 5b72d8f3..., fetcher 7ef8ae25..., urls 20ce1910...
+boundary. Full file digests for these historical artifacts remain pending
+publication; no abbreviated digest is treated as an integrity verdict.
 
 ## Static pattern-match vulnerability scan (all 11 repos)
 Text/regex only, <=400KB files, binaries/vendor excluded, nothing executed.
@@ -528,9 +529,9 @@ detection signatures. Capability won the intrusion; permission/OPSEC lost the
 campaign.
 
 ## Frozen fixture schema deliverable (before correlator)
-offline/fixture-schema-v1.json (b5e250f6...), FIXTURE_SCHEMA_V1.md
-(de996607...), validate_fixture.py (af0c0512...), example hand-authored oracle
-fixtures/benign-admin-automation.json (5bffaa2d...) validator OK.
+offline/fixture-schema-v1.json, FIXTURE_SCHEMA_V1.md, validate_fixture.py,
+and example hand-authored oracle fixtures/benign-admin-automation.json remain
+subject to full snapshot SHA-256 publication; the validator was reported OK.
 Rules: version frozen, unique IDs, timezone-aware timestamps, declared clock
 skew intervals, independence_group mandatory/count once, pseudonymous hosts,
 no real indicators/secrets, provenance hash recomputed, explainable windows,
@@ -539,9 +540,9 @@ malformed recorded, ground truth stripped at runtime, synthetic accuracy is
 finding not pass. Schema changes require version bump before correlator changes.
 
 ## Adversarial review: fixture validator vs its own 12 rules (2026-12-19)
-Schema frozen, untouched: fixture-schema-v1.json b5e250f6..., oracle
-5bffaa2d... unchanged. Validator hardened only; supersedes af0c0512... above.
-New: validate_fixture.py 155df4a6..., test_validate_fixture.py 2234f7a1...
+Schema frozen and untouched. The published oracle and fixture schema are to be
+verified by full snapshot SHA-256. Validator hardened only.
+New: validate_fixture.py and test_validate_fixture.py
 (stdlib unittest, offline, mutates oracle in temp files, recomputes
 provenance hashes so each rejection isolates one rule).
 
