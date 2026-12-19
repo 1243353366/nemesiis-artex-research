@@ -1,5 +1,8 @@
 <div class="revan-sabers" aria-hidden="true"><i class="violet"></i><i class="crimson"></i></div>
 
+**LEGAL DISCLAIMER: Research that is legal where I am may be illegal in your jurisdiction. Europe and other U.S. states can have stricter laws than Michigan. This is defensive research documentation, not legal advice and not authorization to access, probe, download from, or interfere with any system you do not own or have explicit written permission to test. Check your local law first.**
+
+
 # NemesIIS / ARTEX Defensive Research
 
 Author: Aadi Shankar
