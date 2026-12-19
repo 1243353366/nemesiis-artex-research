@@ -911,3 +911,11 @@ trigger hunt for independent Grade A/B/C corroboration, never overwrite
 verified finding, never discard for non-indexing. Snapshot immediately:
 utc_fetched, raw text/HTML, SHA-256. Assume adversarial noise/decoys;
 reproduce outside channel, mirrors do not corroborate.
+
+## Dark-web passive feed check Dec 19
+Grade D/E only, open ticket never close fact. Public feeds only, no onion
+crawl, no actor engagement/transaction/download breached data. Tools noted:
+RansomLook, ransomware.live, AIL Framework, OpenCTI. Search ARTEX:
+ransomware.live only artexmanagement.com Qilin claim 2025-06-27, unrelated
+name collision, listings unverified. ransomlook.io site search no results.
+No ARTEX framework leak-site finding established.
