@@ -899,3 +899,15 @@ Over-aggressive pruning guard: JS/login/quiet updates do not discard findings.
 Both agree + Grade A/B/C primary: Keep Empirically Demonstrated.
 Disagree: Freeze for primary-source diff, never auto-discard.
 Both Grade D/E secondary/operator logs: Quarantine Hypothesized/Unverified.
+
+## Unconventional source buckets
+Unconventional primary traces higher signal: CT logs, Wayback/archive diffs,
+raw Git history/issues, oss-security/full-disclosure, DNS/BGP logs,
+non-English dev blogs/forums. Early-warning leads, not automatic proof.
+High-noise informal lead-only: Telegram mirrors, paste sites, anonymous
+forums, leaked operator directories (names only, no access/download),
+screenshots/video transcripts. Grade D/E Hypothesized/Unverified default,
+trigger hunt for independent Grade A/B/C corroboration, never overwrite
+verified finding, never discard for non-indexing. Snapshot immediately:
+utc_fetched, raw text/HTML, SHA-256. Assume adversarial noise/decoys;
+reproduce outside channel, mirrors do not corroborate.
