@@ -12,11 +12,47 @@ Date: 2026-12-19
 ---
 
 ## Contents
-- Verified incident core
-- Sources and provenance
-- Defensive keepers
-- Dec 16-19 updates
-- Scope honesty and unconventional sources
+- [NemesIIS / ARTEX — defensive research report](#nemesiis--artex--defensive-research-report)
+- [Verified incident core](#verified-incident-core)
+- [Paste corrections](#paste-corrections)
+- [Code findings (static, file:line in full agent reports)](#code-findings-static-fileline-in-full-agent-reports)
+- [AI quirks measured](#ai-quirks-measured)
+- [Defensive keepers](#defensive-keepers)
+- [Architecture conclusion](#architecture-conclusion)
+- [Code quirks, breadcrumbs, artifacts, tool stylometry](#code-quirks-breadcrumbs-artifacts-tool-stylometry)
+- [Manual VirusTotal submission package (human sends; ethics boundary)](#manual-virustotal-submission-package-human-sends-ethics-boundary)
+- [AI-coding taxonomy applied to ARTEX collective diff](#ai-coding-taxonomy-applied-to-artex-collective-diff)
+- [Threat-identification taxonomy applied](#threat-identification-taxonomy-applied)
+- [Static-analysis safety boundary](#static-analysis-safety-boundary)
+- [Hard constraints and independence model](#hard-constraints-and-independence-model)
+- [Verification notes and clarifications (2026-12-19)](#verification-notes-and-clarifications-2026-12-19)
+- [Provenance Manifest](#provenance-manifest)
+- [Method boundary (what was and was not done)](#method-boundary-what-was-and-was-not-done)
+- [Report integrity](#report-integrity)
+- [Cloned public repositories examined (all working trees clean, unmodified)](#cloned-public-repositories-examined-all-working-trees-clean-unmodified)
+- [Open human decisions (not taken by the agent)](#open-human-decisions-not-taken-by-the-agent)
+- [Additional primary sources (added 2026-12-19)](#additional-primary-sources-added-2026-12-19)
+- [Operating instructions adopted for this research](#operating-instructions-adopted-for-this-research)
+- [Niche/technical sources verification (2026-12-19)](#nichetechnical-sources-verification-2026-12-19)
+- [Offline research store](#offline-research-store)
+- [Static pattern-match vulnerability scan (all 11 repos)](#static-pattern-match-vulnerability-scan-all-11-repos)
+- [Summed attack picture and self-exposure irony](#summed-attack-picture-and-self-exposure-irony)
+- [Frozen fixture schema deliverable (before correlator)](#frozen-fixture-schema-deliverable-before-correlator)
+- [Adversarial review: fixture validator vs its own 12 rules (2026-12-19)](#adversarial-review-fixture-validator-vs-its-own-12-rules-2026-12-19)
+- [Encrypted-child listener scan against ARTEX corpus (2026-12-16)](#encrypted-child-listener-scan-against-artex-corpus-2026-12-16)
+- [December 16 update: corrections are outdated information, not failure](#december-16-update-corrections-are-outdated-information-not-failure)
+- [Saved source links supplied December 16 (reported-only until opened)](#saved-source-links-supplied-december-16-reported-only-until-opened)
+- [December 17 update](#december-17-update)
+- [December 16–17 verification update](#december-1617-verification-update)
+- [Master compendium defensive integration (Dec 17)](#master-compendium-defensive-integration-dec-17)
+- [Confidence-label and citation audit](#confidence-label-and-citation-audit)
+- [Evidence-quality audit integration](#evidence-quality-audit-integration)
+- [Social-engineering weaknesses applied to ARTEX (Dec 18)](#social-engineering-weaknesses-applied-to-artex-dec-18)
+- [Cloud-layer weaknesses and lawful provider escalation](#cloud-layer-weaknesses-and-lawful-provider-escalation)
+- [Dec 19 source sweep](#dec-19-source-sweep)
+- [Cross-source validation Dec 19](#cross-source-validation-dec-19)
+- [Scope honesty: the one that slipped](#scope-honesty-the-one-that-slipped)
+- [Unconventional sources Dec 19](#unconventional-sources-dec-19)
 
 ## NemesIIS / ARTEX — defensive research report
 
@@ -61,7 +97,6 @@ Most F01-F35 already exists across Causation/Lacuna/Cage/Strata/forge. Genuinely
 MVP: offline synthetic IIS/Sysmon/DNS/container fixtures, expectations registry, absence/delta/cadence/egress detectors, evidence graph, epistemology labels, verdict null, hash chain + external anchor, mandatory competing explanations, synthetic FP/FN evaluation.
 Out permanently: exploit execution, attacker infrastructure access, retaliation, attribution from IP/language/behavior, AI-authorship score, investigated agent as sole evidence source.
 
-## Sources
 Sources are cited inline; reported-only material stays labelled.
 
 ## Code quirks, breadcrumbs, artifacts, tool stylometry
