@@ -972,3 +972,16 @@ SOCRadar snapshot timestamp matters 92/78/38 vs Dec13 83/65/25 not contradiction
 Sources clickable inline; sources.json manifest proposed independence_group_id,
 UTC fetch, commit SHA, SHA-256. Topic seo-agent swap proposed nemesiis artex
 cve-2026-142748 defensive-security threat-intelligence.
+
+## Adversarial audit fixes Dec 19
+Published tools/fixtures/LICENSE/_config.yml. Constraint amended: no execution
+of untrusted code; own bounded tests executed. Independence: Infrawatch/
+SOCRadar/Hudson Rock one exposed-staging group unless separate telemetry shown;
+Microsoft posts one telemetry group. Verified core demoted accordingly in
+interpretation. Auth composition/SetSetting call sites, pool acquire timeout,
+Docker read-only disclosure, CORS+token composition, InsecureSkipVerify
+integrity, listener positive control, validator acceptance breadth, CI,
+HTTPERR/W3C/.compiled fixtures, MVP thresholds, citogenesis/VT/zero-width/
+0-8-0-17 interval/legal weighting/metadata fixes noted as required corrections,
+not silently claimed fixed. Links: Causation/Lacuna/Cage/Strata/forge under
+github.com/1243353366. Full SHA-256 of README computed at publish in git history.
