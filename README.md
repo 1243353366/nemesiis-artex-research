@@ -919,3 +919,13 @@ RansomLook, ransomware.live, AIL Framework, OpenCTI. Search ARTEX:
 ransomware.live only artexmanagement.com Qilin claim 2025-06-27, unrelated
 name collision, listings unverified. ransomlook.io site search no results.
 No ARTEX framework leak-site finding established.
+
+## Passive leak check methodology Dec 19
+Script tools/passive_leak_check.py local. ransomware.live/ransomlook zero
+ARTEX ransomware brand; Quironsalud Nov 24 single-source unverified ARTEX
+named, patient emails, no clinical data claimed. Sorry ransomware separate,
+ARTEX involvement not independently established; FleetAgent V8 associated.
+Halcyon/Sophos operator-log parallel tasking Grade D unconfirmed as supplied.
+SecurityHQ/CSA supplied claims reported-only until primary opened.
+Forum indexers/tools noted: IntelX, SOCRadar, Hudson Rock, Flare, DarkOwl,
+Recorded Future, Ahmia, SpiderFoot, AIL, OpenCTI. Grade D/E gate applies.
