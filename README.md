@@ -938,3 +938,13 @@ stays D/E. Accidentally exposed sensitive PII/credentials/config/CUI/open
 directory: stop, no scrape/mirror/archive, coordinated disclosure only.
 Public historical draft snapshot UTC/URL/SHA256 draft-vs-final.
 Script local tools/gov_primary_crawler.py.
+
+## Official open-source workbench references
+Tag: government-oss, defensive-tools, provenance. Respect rights/licenses,
+no code copied, links only, verify license per repo before reuse.
+NSA github.com/NationalSecurityAgency: Ghidra, DataWave, LemonGraph.
+GCHQ CyberChef offline browser analysis. CISA github.com/cisagov: Malcolm,
+ScubaGear, vulnrichment, CSET. CIA/FBI no active public cyber GitHub org
+established; Hack23/cia is Citizen Intelligence Agency not US CIA; use FOIA
+Vault/Reading Room, FBI IC3. MITRE Caldera authorized lab only, MISP,
+Mandiant capa. Pairing Ghidra+capa+CyberChef, Malcolm+MISP as supplied.
