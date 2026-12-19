@@ -780,3 +780,18 @@ https://www.law.cornell.edu/supremecourt/text/287/435
 Strategic parallel only: drain water/harden defaults/strip surfaces/shape
 environment so bad behavior trips verifiable evidence. No inducement/provocation.
 General information, not legal advice.
+
+## Dec 19 source sweep
+Unique sources checked: Cyderes Howler Cell, Contrast Security, Agitech,
+Sophos, Medium synthesis, TrustLoud, Volyte, system.exposed, Warhawk,
+ThreatCluster. Google Scholar site search: no results. Claims labelled:
+ARTEX open-source agentic pentest framework, forks/commercial Pro, CISA five
+AOFs, FBI FLASH/PSA, Sophos AD experiment domain admin >2 working days,
+NemesIIS/IIS2Bleed separate patches, IIS2Bleed KEV Dec 16 due Dec 19,
+worm/AutoHunt reported, machineKey rotation. Secondary syntheses not primary;
+verify primary before promotion. URLs:
+https://www.cyderes.com/howler-cell/artex
+https://www.contrastsecurity.com/security-influencers/agentic-offensive-frameworks-explained
+https://www.sophos.com/en-us/cybersecurity-explained/what-is-artex
+https://trustloud.com/iis2bleed-vulnerability/
+https://www.system.exposed/posts/digest-2026-12-19/
