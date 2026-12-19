@@ -883,3 +883,12 @@ marker plane separate. Holds up labelled; push.
 - China's ARTEX breaches 81 US government servers: report — https://nypost.com/2026/12/17/us-news/chinas-artex-breaches-81-us-government-servers-report/
 - What is ARTEX and why is the AI-powered hacking tool such a threat? — https://abcnews.com/US/artex-ai-powered-hacking-tool-threat/story?id=138653403
 Verdict null. Verify primary before promotion.
+
+## Crawler citogenesis guards
+Shared-index citogenesis: Google/Bing/chatbot recycled write-ups collapse to
+one independence_group_id; dedupe by primary origin, not URL count. Snippet/
+cache drift: full primary pages, not snippets/paywall/JS/stale cache.
+Adversarial chatbot over-correction: counter-claims pass same Grade A-E gate.
+Reproducibility: UTC fetch timestamp, SHA-256 raw response, exact query.
+Direct SERP scraping limits: rate-limit/CAPTCHA/localization; separate clean
+retrieval from critic step.
