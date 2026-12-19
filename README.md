@@ -892,3 +892,10 @@ Adversarial chatbot over-correction: counter-claims pass same Grade A-E gate.
 Reproducibility: UTC fetch timestamp, SHA-256 raw response, exact query.
 Direct SERP scraping limits: rate-limit/CAPTCHA/localization; separate clean
 retrieval from critic step.
+
+## Crawler tie-breaker 3-state
+Shared blind spots: same indexes/LLM agreement is not ground truth.
+Over-aggressive pruning guard: JS/login/quiet updates do not discard findings.
+Both agree + Grade A/B/C primary: Keep Empirically Demonstrated.
+Disagree: Freeze for primary-source diff, never auto-discard.
+Both Grade D/E secondary/operator logs: Quarantine Hypothesized/Unverified.
