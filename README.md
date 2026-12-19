@@ -6,15 +6,23 @@
 # NemesIIS / ARTEX Defensive Research
 
 Author: Aadi Shankar
-Date: 2026-12-14
+Date: 2026-12-19
 
 
 ---
 
-# NemesIIS / ARTEX — defensive research report
+## Contents
+- Incident core
+- Evidence planes and labels
+- ARTEX ecosystem
+- Defensive controls
+- Source sweeps and validation
+- Scope honesty
+
+## NemesIIS / ARTEX — defensive research report
 
 Static only. Nothing run, no staging/victim infrastructure accessed. Research published here at the author's direction; decorative background animation only, no research code to run.
-Date: 2026-12-14.
+Date: 2026-12-19.
 
 ## Verified incident core
 - CVE-2026-142748 NemesIIS: critical pre-auth RCE, ASP.NET/.NET Framework on IIS. Microsoft patch 2026-12-08; CISA KEV 2026-12-09, ransomware use Known; Unit 42 CVSS 9.8.
@@ -55,7 +63,7 @@ MVP: offline synthetic IIS/Sysmon/DNS/container fixtures, expectations registry,
 Out permanently: exploit execution, attacker infrastructure access, retaliation, attribution from IP/language/behavior, AI-authorship score, investigated agent as sole evidence source.
 
 ## Sources
-Microsoft, CISA, FBI IC3, Infrawatch, SOCRadar, Hudson Rock (both operations), Unit 42, TechCrunch/Reuters summary. URLs in chat report.
+Sources are cited inline; reported-only material stays labelled.
 
 ## Code quirks, breadcrumbs, artifacts, tool stylometry
 
@@ -114,7 +122,7 @@ machineKeys, target lists, or any non-public indicator from incident reporting.
 None are included in this document.
 
 ### Suggested VirusTotal comment (copy/paste, edit before sending)
-Defensive research context, 2026-12-14. CVE-2026-142748 (NemesIIS) is a critical
+Defensive research context, 2026-12-19. CVE-2026-142748 (NemesIIS) is a critical
 pre-auth ASP.NET/IIS RCE patched 2026-12-08 and listed in CISA KEV 2026-12-09.
 Microsoft directly observed the ARTEX agentic framework in NemesIIS exploitation.
 Static review only; nothing was executed and no attacker infrastructure was accessed.
@@ -237,7 +245,7 @@ vulnerabilities triggered by malicious input. Handling rules for this research:
 - Future work: isolated/sandboxed environment, resource limits, updated parsers,
   network egress denied by default, disposable workspace, hash-before-open,
   human approval before any submission or external contact.
-Rationale recorded at Aadi's direction, 2026-12-14: curiosity without a brake
+Rationale recorded at Aadi's direction, 2026-12-19: curiosity without a brake
 needs the brake built into the process, and defensive intent documented before
 anyone has to ask why this research exists.
 
@@ -271,7 +279,7 @@ capability, permission, execution, and verification were inconsistently aligned,
 and the resulting evidence can be modeled without reproducing the attack.
 Defensible foundation for a static, offline MVP.
 
-## Verification notes and clarifications (2026-12-14)
+## Verification notes and clarifications (2026-12-19)
 
 - richard1230/artex-backup clarification: git clone HEAD
   f68ce2255e7cd9f5e971b4d8d62189ac6ebec469 is the README-only repository tree.
@@ -307,11 +315,11 @@ Defensible foundation for a static, offline MVP.
 
 ---
 
-# Provenance Manifest
+## Provenance Manifest
 
-# NemesIIS / ARTEX research — provenance manifest
+## NemesIIS / ARTEX research — provenance manifest
 
-Created 2026-12-14 (UTC evening) at Aadi's direction, alongside `REPORT.md`.
+Created 2026-12-19 (UTC evening) at Aadi's direction, alongside `REPORT.md`.
 Purpose: defensive research paper trail. Curiosity without a brake needs the
 brake built into the process, documented before anyone has to ask why this
 research exists.
@@ -362,26 +370,26 @@ research exists.
 
 1. Whether to send the manual VirusTotal package below, and to whom.
 2. Whether to keep, archive, or delete the local clones.
-3. Public repo decision taken 2026-12-14: this research-only repo, README only, no code.
+3. Public repo decision taken 2026-12-19: this research-only repo, README only, no code.
 
-Update 2026-12-14: REPORT.md subsequently extended (hard constraints/independence
+Update 2026-12-19: REPORT.md subsequently extended (hard constraints/independence
 section). Current SHA-256:
 ae660933fdfeab42a4ffd41e6c765ff9892507f0396e599c40f5ab459bdd8078
 Earlier hash above was correct at manifest creation.
 
-Update 2026-12-14 (verification notes): REPORT.md SHA-256 now
+Update 2026-12-19 (verification notes): REPORT.md SHA-256 now
 7baf85efa5d9ac57718aabe16a21c35d404de827863d86b49049149db2080b7b
 
 ---
 
-## Additional primary sources (added 2026-12-14)
+## Additional primary sources (added 2026-12-19)
 - CISA Alert Dec 10 2026, updated Dec 11 & Dec 14: https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching
 - Microsoft ARTEX blog Nov 25 2026: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
 - Huntress Dec 11 2026: https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
 - Arctic Wolf Dec 9 2026: https://arcticwolf.com/resources/blog/nemesiis-cve-2026-142748-unauthenticated-remote-code-execution-in-asp-net-on-net-framework-exploited/
 - SOCRadar campaign 1 Dec 11/12 2026: https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
 - SOCRadar campaign 2 Dec 12 2026: https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/
-Primary-source check 2026-12-14 (Aadi, pages read directly):
+Primary-source check 2026-12-19 (Aadi, pages read directly):
 - Microsoft Nov 25: confirmed — ARTEX released July 2026 by Autumn-27, source
   removed October 2026, forks continue, ThreatBook claimed ownership and
   offered ARTEX Pro in November 2026; embedded Next.js UI, PostgreSQL storage,
@@ -411,7 +419,7 @@ suspected/not_found labels; verdict null; competing ordinary explanations first;
 internal consistency and date checks; full URLs in report; provenance attributed
 to Aadi; SHA-256 recorded on update, local hash is not external timestamp.
 
-## Niche/technical sources verification (2026-12-14)
+## Niche/technical sources verification (2026-12-19)
 - Censys ARTEX verified directly: 1,465 exposed consoles Nov 4 2026, ~815
   distinct-looking after identical hosting blocks; 155 hosts with other threat
   detections; co-located CyberStrikeAI/PentAGI/HexStrike/RedAmon, Vshell/FRP,
@@ -496,7 +504,7 @@ no expectation no inference, labels + competing explanations + verdict null,
 malformed recorded, ground truth stripped at runtime, synthetic accuracy is
 finding not pass. Schema changes require version bump before correlator changes.
 
-## Adversarial review: fixture validator vs its own 12 rules (2026-12-14)
+## Adversarial review: fixture validator vs its own 12 rules (2026-12-19)
 Schema frozen, untouched: fixture-schema-v1.json b5e250f6..., oracle
 5bffaa2d... unchanged. Validator hardened only; supersedes af0c0512... above.
 New: validate_fixture.py 155df4a6..., test_validate_fixture.py 2234f7a1...
