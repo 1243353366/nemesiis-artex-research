@@ -961,3 +961,14 @@ never-authorized systems. DOJ good-faith policy is not immunity/civil/state
 shield. Michigan MCL 752.795/752.797(6): rebuttable presumption no
 authorization unless permission, public-domain message, or no bypass.
 Access logs can prove access and break clean-hands position. Not legal advice.
+
+## Dec 15-19 delta supplied
+IIS2Bleed CVE-2026-145705 KEV deadline Dec 19, HTTP/2 HTTP/3 disablement
+mitigation reported; CVE-2026-105519 Dec 10 OOB; CVE-2026-145693 Exchange
+OWA XSS; Huntress 3722 servers/~3354 orgs supplied; Etherscan/Trend Micro
+breaches supplied; ~8% Server 2012 R2 ESU gap supplied. Reported-only until
+primary opened. 8080 console NOT FOUND, 8787/8788 only; drop :8080 compendium.
+SOCRadar snapshot timestamp matters 92/78/38 vs Dec13 83/65/25 not contradiction.
+Sources clickable inline; sources.json manifest proposed independence_group_id,
+UTC fetch, commit SHA, SHA-256. Topic seo-agent swap proposed nemesiis artex
+cve-2026-142748 defensive-security threat-intelligence.
