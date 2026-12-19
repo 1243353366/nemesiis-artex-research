@@ -999,3 +999,8 @@ josh0xA/darkdump, DedSecInside/TorBot, s-rah/onionscan, lanmaster53/recon-ng,
 laramies/theHarvester passive only, jivoi/awesome-osint. Read-only isolated,
 no unknown binaries/dumps, Grade D/E until primary corroborates. Redundancy
 if other tool fails.
+
+## v1.0 freeze note
+Pause new tools, reconcile compendium/repo one canonical pinned v1.0,
+measured lab baselines next, authorship drafted_by/verified_by bright line,
+dark-web tripwire only Grade A/B primaries main budget.
