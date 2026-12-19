@@ -985,3 +985,11 @@ HTTPERR/W3C/.compiled fixtures, MVP thresholds, citogenesis/VT/zero-width/
 0-8-0-17 interval/legal weighting/metadata fixes noted as required corrections,
 not silently claimed fixed. Links: Causation/Lacuna/Cage/Strata/forge under
 github.com/1243353366. Full SHA-256 of README computed at publish in git history.
+
+### Code-Level Findings (Scoped by Evidence Plane)
+CONFIRMED static code text only; exploitable requires runtime composition.
+Auth fail-open PARTIAL reachability: per-request vs cached-at-boot check,
+SetSetting rotation separate UPDATE check, forced reset existing deployments.
+Pool availability separate, cap32 needs acquire timeout/backpressure.
+Docker read-only root-equivalent reads. CORS+token single composed finding,
+verify Origin echo credentials. InsecureSkipVerify integrity/permission defect.

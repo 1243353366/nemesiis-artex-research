@@ -1,2 +1,9 @@
-title: NemesIIS / ARTEX Defensive Research
+title: NemesIIS & ARTEX Defensive Research
+description: Static-only defensive research, evidence planes, provenance, and methodology.
 theme: minima
+markdown: kramdown
+highlighter: rouge
+include:
+  - _includes
+exclude:
+  - README_old.md
