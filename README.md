@@ -12,12 +12,11 @@ Date: 2026-12-19
 ---
 
 ## Contents
-- Incident core
-- Evidence planes and labels
-- ARTEX ecosystem
-- Defensive controls
-- Source sweeps and validation
-- Scope honesty
+- Verified incident core
+- Sources and provenance
+- Defensive keepers
+- Dec 16-19 updates
+- Scope honesty and unconventional sources
 
 ## NemesIIS / ARTEX — defensive research report
 
@@ -245,7 +244,7 @@ vulnerabilities triggered by malicious input. Handling rules for this research:
 - Future work: isolated/sandboxed environment, resource limits, updated parsers,
   network egress denied by default, disposable workspace, hash-before-open,
   human approval before any submission or external contact.
-Rationale recorded at Aadi's direction, 2026-12-19: curiosity without a brake
+Rationale recorded at Aadi's direction, 2026-12-14: curiosity without a brake
 needs the brake built into the process, and defensive intent documented before
 anyone has to ask why this research exists.
 
@@ -317,9 +316,9 @@ Defensible foundation for a static, offline MVP.
 
 ## Provenance Manifest
 
-## NemesIIS / ARTEX research — provenance manifest
+### Provenance manifest detail
 
-Created 2026-12-19 (UTC evening) at Aadi's direction, alongside `REPORT.md`.
+Created 2026-12-14 (UTC evening) at Aadi's direction, alongside `REPORT.md`.
 Purpose: defensive research paper trail. Curiosity without a brake needs the
 brake built into the process, documented before anyone has to ask why this
 research exists.
@@ -370,14 +369,14 @@ research exists.
 
 1. Whether to send the manual VirusTotal package below, and to whom.
 2. Whether to keep, archive, or delete the local clones.
-3. Public repo decision taken 2026-12-19: this research-only repo, README only, no code.
+3. Public repo decision taken 2026-12-14: this research-only repo, README only, no code.
 
-Update 2026-12-19: REPORT.md subsequently extended (hard constraints/independence
+Update 2026-12-14: REPORT.md subsequently extended (hard constraints/independence
 section). Current SHA-256:
 ae660933fdfeab42a4ffd41e6c765ff9892507f0396e599c40f5ab459bdd8078
 Earlier hash above was correct at manifest creation.
 
-Update 2026-12-19 (verification notes): REPORT.md SHA-256 now
+Update 2026-12-14 (verification notes): REPORT.md SHA-256 now
 7baf85efa5d9ac57718aabe16a21c35d404de827863d86b49049149db2080b7b
 
 ---
