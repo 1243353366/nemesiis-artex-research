@@ -1068,3 +1068,8 @@ Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
 - oss-security site search: no results. Non-English sweep: repeats of
   the Infrawatch 81-server plane, no new primary. CT/DNS/BGP: no new
   trace established in this sweep.
+
+## Phone-ARTEX connection
+Collecting data that can't be faked: phone local timing/sensor/RF/VoIP seams
+and ARTEX telemetry/independence/SHA chains. Behavior can be narrated,
+physical/network artifacts harder to fake consistently.
