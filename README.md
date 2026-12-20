@@ -1084,3 +1084,7 @@ Commit signatures private key, fork graph/timestamps platform records,
 account/repo creation/deletion, SWHD provenance, verbatim extraction,
 code membership gap. Same as phone physical/behavioral traces. Reported
 figures labelled supplied until primary verified. No credential use.
+
+## Distributed crawler direction
+Own-node distributed queue, seed pool expansion target space, drift self-healing.
+No self-propagating worm, no infecting machines, no C2, no proxy rotation evasion.
