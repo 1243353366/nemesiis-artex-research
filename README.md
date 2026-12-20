@@ -1019,3 +1019,52 @@ same local metadata only.
 Cell towers, accelerometer/grip, BSSID/Bluetooth, graph correlation, VoIP
 measurement, own-device local graph animated CSS button. Local ethics/opsec,
 external no others private content.
+
+## Dual crawler Dec 20 (3-state referee)
+Fetched 2026-12-20T16:00Z. Snapshot SHA-256
+8858f0ddb6a6280930c4bddf6ce8e4709b2c9390dd7fd4afef7ab3107f11fdcf.
+Verdict null. No staging/victim/probing/credential download/execution.
+
+Keep (agree + Grade B/C primary, Empirically Demonstrated on its plane):
+- Sophos MDR case study: a hands-on intruder (valid domain account, then
+  SQL injection in a custom app) and opportunistic NemesIIS exploiters hit
+  the same servers the same week as separate activity sets; the intruder's
+  360 NemesIIS attempts all failed, exploit compiles traced to others.
+  Sophos clustering Dec 9-17: 45 behavior sets, 46% of clustered hosts
+  showed more than one set, overlap usually unrelated actors re-exploiting
+  exposed servers, not coordination. Competing-explanation keeper: a
+  successful NemesIIS exploit does not explain everything on a host;
+  separate entry points by timestamping compiles/commands against IIS
+  requests. https://sophos.com/en-us/blog/the-nemesiis-case-that-wasnt
+- VMRay Labs (Dec 18 report): Weaxor build dropped via NemesIIS starts a
+  `--tel=2` child in the first second that dumps LSASS/SAM/LSA credentials
+  Mimikatz-style and has its own exfiltration server, separate from the
+  encryptor check-in; 3 builds, 8 sandbox analyses, November build already
+  had the dumper, so NemesIIS changed delivery, not design. Defensive
+  consequence: restore-from-backup does not close the incident; rotate
+  credentials as well as machine keys. Sandbox plane only, no sample run
+  here. https://www.vmray.com/nemesiis-ransomware-victims-have-a-second-problem-stolen-passwords/
+- Rapid7 Metasploit wrapup: official module `windows/iis/iis_nemesiis`
+  (PR #22266) for CVE-2026-142748 added. Exploit-availability plane only;
+  not attribution, no usage instructions reproduced.
+  https://www.rapid7.com/blog/post/pt-metasploit-wrapup-nemesiis-php2shell-nvidia-garak-plugin/
+
+Freeze (disagree/incomplete, primary-source diff before promotion):
+- Omaha/Douglas County: secondary reports cite a Dec 17 Mayor's Office
+  release naming NemesIIS as entry to the shared city-county network,
+  outage from Dec 13. Primary release not retrieved in this sweep, so
+  victim/ransom/data claims stay frozen, not counted.
+
+Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
+- LinkedIn Dec 20 weekly brief and Bangladesh explainer: synthesis of
+  already-known planes, mirrors do not corroborate.
+- artex.sh three-operators synthesis: operator-log plane (SOCRadar/
+  Blackfish), assume decoy/citogenesis until independent primary diff.
+- Zenodo Dec 20 preprint: synthetic 557-URL corpus, module not
+  staging-tested by its own limitation; metrics not promoted.
+- New GitHub/ExploitPortal NemesIIS exploit repo Dec 19 (AI-generated
+  claim) and pseudosu honeypot IOC repo: names only, nothing downloaded,
+  run, or probed; honeypot source IPs are largely other victims.
+- oss-security site search: no results. Non-English sweep: repeats of
+  the Infrawatch 81-server plane, no new primary. CT/DNS/BGP: no new
+  trace established in this sweep.
