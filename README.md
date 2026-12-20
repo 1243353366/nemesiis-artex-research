@@ -1014,3 +1014,8 @@ BeaconDB, Maltego/local graph. No publishing others, no remote phone pivot.
 Provider CDR/IP/payment behind legal process, not public OSINT. Local own-call
 timing/jitter/codec/header contradictions measurable if supplied; normal calls
 same local metadata only.
+
+## Incorporated shadow ecosystem
+Cell towers, accelerometer/grip, BSSID/Bluetooth, graph correlation, VoIP
+measurement, own-device local graph animated CSS button. Local ethics/opsec,
+external no others private content.
