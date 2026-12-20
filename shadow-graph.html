@@ -1,3 +1,33 @@
-<button onclick="document.getElementById('g').classList.toggle('show')">Shadow ecosystem</button>
-<div id="g" style="display:none"><svg width="400" height="200"><circle cx="200" cy="100" r="20"><animate attributeName="r" values="20;30;20" dur="2s" repeatCount="indefinite"/></circle><circle cx="80" cy="50" r="10"/><circle cx="320" cy="50" r="10"/><line x1="200" y1="100" x2="80" y2="50" stroke="black"/><line x1="200" y1="100" x2="320" y2="50" stroke="black"/></svg></div>
-<style>.show{display:block!important}@media(prefers-reduced-motion:reduce){animate{display:none}}</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Own-device shadow ecosystem (local)</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;background:#0b0f14;color:#e6edf3}
+button{font:inherit;padding:.6rem 1rem;border-radius:.6rem;cursor:pointer}
+#g{display:none;margin-top:1rem}#g.show{display:block}
+.node{fill:#16202b;stroke:#7ee787;stroke-width:2}.hub{fill:#1f2d1f;stroke:#f0c674}
+text{fill:#e6edf3;font-size:13px;text-anchor:middle}.sub{font-size:10px;fill:#9fb0c0}
+line{stroke:#5b7a99;stroke-width:2;stroke-dasharray:6 6;animation:flow 2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:400px 220px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<h1>Own-device shadow ecosystem</h1>
+<p>Local illustration only. Categories and seams, no contacts, numbers, messages, screenshots, or recordings embedded. Counts stay on your device until you choose otherwise.</p>
+<button id="b" aria-expanded="false" aria-controls="g">Show shadow ecosystem</button>
+<div id="g" role="img" aria-label="Graph: you at the center, connected to cell towers, Wi-Fi BSSID and Bluetooth, motion and grip, VoIP routing seams, and local calls, texts, screenshots and recordings as counts only.">
+<svg viewBox="0 0 800 440" width="100%" height="auto">
+<line x1="400" y1="220" x2="140" y2="80"/><line x1="400" y1="220" x2="660" y2="80"/>
+<line x1="400" y1="220" x2="120" y2="350"/><line x1="400" y1="220" x2="680" y2="350"/>
+<line x1="400" y1="220" x2="400" y2="70"/>
+<g class="pulse"><circle class="node hub" cx="400" cy="220" r="52"/><text x="400" y="216">YOU</text><text class="sub" x="400" y="234">own device only</text></g>
+<circle class="node" cx="140" cy="80" r="48"/><text x="140" y="76">Cell towers</text><text class="sub" x="140" y="94">crowdsourced IDs</text>
+<circle class="node" cx="660" cy="80" r="48"/><text x="660" y="76">BSSID / BLE</text><text class="sub" x="660" y="94">where you stand</text>
+<circle class="node" cx="120" cy="350" r="48"/><text x="120" y="346">Motion / grip</text><text class="sub" x="120" y="364">local sensors</text>
+<circle class="node" cx="680" cy="350" r="48"/><text x="680" y="346">VoIP seams</text><text class="sub" x="680" y="364">headers, jitter, codec</text>
+<circle class="node" cx="400" cy="70" r="48"/><text x="400" y="62">Calls / texts</text><text class="sub" x="400" y="80">screenshots, recordings</text><text class="sub" x="400" y="94">counts only, local</text>
+</svg></div>
+<script>
+const b=document.getElementById('b'),g=document.getElementById('g');
+b.onclick=()=>{const s=g.classList.toggle('show');b.setAttribute('aria-expanded',s);b.textContent=s?'Hide shadow ecosystem':'Show shadow ecosystem';};
+</script></body></html>
