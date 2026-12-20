@@ -1078,3 +1078,9 @@ physical/network artifacts harder to fake consistently.
 websearch-skill RRF de-correlation, Zeno WARC, Crawl4AI rendered markdown,
 YagoSeek own index. No stealth anti-bot bypass, no Tor/onion crawling,
 no CAPTCHA solving/auto-login. Passive/public only.
+
+## Unfakeable traces code/phone
+Commit signatures private key, fork graph/timestamps platform records,
+account/repo creation/deletion, SWHD provenance, verbatim extraction,
+code membership gap. Same as phone physical/behavioral traces. Reported
+figures labelled supplied until primary verified. No credential use.
