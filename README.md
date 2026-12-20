@@ -1009,3 +1009,8 @@ dark-web tripwire only Grade A/B primaries main budget.
 Local-only counts/metadata from own phone/contacts/messages/screenshots,
 OpenCelliD/celltrace/Tower-Hunter, DeviceMotion/FingerprintJS, Kismet/Wigle/
 BeaconDB, Maltego/local graph. No publishing others, no remote phone pivot.
+
+## VoIP measurement
+Provider CDR/IP/payment behind legal process, not public OSINT. Local own-call
+timing/jitter/codec/header contradictions measurable if supplied; normal calls
+same local metadata only.
