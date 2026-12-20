@@ -1004,3 +1004,8 @@ if other tool fails.
 Pause new tools, reconcile compendium/repo one canonical pinned v1.0,
 measured lab baselines next, authorship drafted_by/verified_by bright line,
 dark-web tripwire only Grade A/B primaries main budget.
+
+## Own-device shadow graph
+Local-only counts/metadata from own phone/contacts/messages/screenshots,
+OpenCelliD/celltrace/Tower-Hunter, DeviceMotion/FingerprintJS, Kismet/Wigle/
+BeaconDB, Maltego/local graph. No publishing others, no remote phone pivot.
