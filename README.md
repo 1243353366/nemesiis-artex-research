@@ -1073,3 +1073,8 @@ Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
 Collecting data that can't be faked: phone local timing/sensor/RF/VoIP seams
 and ARTEX telemetry/independence/SHA chains. Behavior can be narrated,
 physical/network artifacts harder to fake consistently.
+
+## Crawler blind-spot complements
+websearch-skill RRF de-correlation, Zeno WARC, Crawl4AI rendered markdown,
+YagoSeek own index. No stealth anti-bot bypass, no Tor/onion crawling,
+no CAPTCHA solving/auto-login. Passive/public only.
