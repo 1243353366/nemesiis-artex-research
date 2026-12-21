@@ -3,7 +3,7 @@ name: Research hygiene
 on:
   schedule:
     - cron: "0 */8 * * *"
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
@@ -21,15 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out trusted base branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
           path: base
           persist-credentials: false
 
       - name: Check out pull request files without executing them
-        if: github.event_name == 'pull_request_target'
-        uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v5
         with:
           repository: ${{ github.repository }}
           ref: refs/pull/${{ github.event.pull_request.number }}/head
@@ -54,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           report_file="$RUNNER_TEMP/research-hygiene-report.md"
-          if [[ "$EVENT_NAME" == "pull_request_target" ]]; then
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
             python3 base/tools/research_hygiene_audit.py \
               --root candidate --base base --stale-days 90 > "$report_file"
           else
@@ -70,15 +70,15 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Update pull request audit comment
-        if: github.event_name == 'pull_request_target'
-        uses: actions/github-script@v7
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v8
         env:
           AUDIT_REPORT: ${{ steps.audit.outputs.report }}
         with:
           script: |
             const marker = "<!-- research-hygiene-audit -->";
             const report = (process.env.AUDIT_REPORT || "").replace(/@/g, "@\u200b");
-            const body = `${marker}\n${report}`;
+            const body = `${marker}\n${report}`.slice(0,65536);
             const issue_number = context.payload.pull_request.number;
             const { data: comments } = await github.rest.issues.listComments({
               ...context.repo,
@@ -104,8 +104,8 @@ jobs:
             }
 
       - name: Update scheduled audit issue
-        if: github.event_name != 'pull_request_target'
-        uses: actions/github-script@v7
+        if: github.event_name != 'pull_request'
+        uses: actions/github-script@v8
         env:
           AUDIT_REPORT: ${{ steps.audit.outputs.report }}
         with:
@@ -113,7 +113,7 @@ jobs:
             const marker = "<!-- research-hygiene-audit -->";
             const title = "Research hygiene audit";
             const report = (process.env.AUDIT_REPORT || "").replace(/@/g, "@\u200b");
-            const body = `${marker}\n${report}`;
+            const body = `${marker}\n${report}`.slice(0,65536);
             const { data: issues } = await github.rest.issues.listForRepo({
               ...context.repo,
               state: "open",
