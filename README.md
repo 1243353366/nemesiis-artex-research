@@ -1206,3 +1206,7 @@ mostly, sometimes manually, fucking eyes hurt, irritated and a bit amused lol.
 ## CRN 2026 AI attacks patterns
 Speed/scale, supply-chain credentials, agentic frameworks ARTEX/CyberStrikeAI,
 patch window compressed, AI confirmation difficult. Source CRN Dec2026.
+
+## TrojanPony patterns
+Fake AI skills, audits read config not DLL/executable, forks outlive account,
+stolen token, history not current files. Same supply-chain/audit blind spot.
