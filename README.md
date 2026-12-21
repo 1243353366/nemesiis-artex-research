@@ -1214,3 +1214,7 @@ stolen token, history not current files. Same supply-chain/audit blind spot.
 ## Tracebit canaries patterns
 Decoy files/storage/identities, prompt injection/work beyond task/compromise
 signals, canaries complement permissions/sandbox/logs, no alert != safe.
+
+## Code review findings Dec21
+Workflow pagination/cap/deps, auditor edge cases, SQLite/fetcher hygiene,
+test/fixture gaps, doc/code drift noted. No secrets/SSRF found.
