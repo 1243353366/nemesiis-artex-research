@@ -1218,3 +1218,10 @@ signals, canaries complement permissions/sandbox/logs, no alert != safe.
 ## Code review findings Dec21
 Workflow pagination/cap/deps, auditor edge cases, SQLite/fetcher hygiene,
 test/fixture gaps, doc/code drift noted. No secrets/SSRF found.
+
+## Code review fixes Dec21
+Fixed crawler XML/escaping/cap/UA/path, drosera fail-closed expiry, auditor
+enums/authorship/flow-YAML/strict, fetcher robots/content-type/SQLite, validate
+warnings+JSON, fixtures/license/config. Workflow pull_request fix local only:
+API workflow writes 403, needs web UI. Review claims verdict-loop/validate-exit
+not present in current code.

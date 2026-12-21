@@ -5,5 +5,3 @@ markdown: kramdown
 highlighter: rouge
 include:
   - _includes
-exclude:
-  - README_old.md

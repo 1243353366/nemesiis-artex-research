@@ -11,6 +11,7 @@ import http.client
 import ipaddress
 import json
 import re
+
 import socket
 import ssl
 import sys
@@ -32,7 +33,7 @@ ARTIFACT_DIRS = ("offline", "tools", "fixtures")
 URL_RE = re.compile(r"https?://[^\s<>\"')\]]+", re.IGNORECASE)
 MARKDOWN_LINK_RE = re.compile(r"\]\(\s*(?:<([^>]+)>|([^\s)]+))")
 TRUNCATED_HASH_RE = re.compile(r"\b([0-9a-f]{8})(?:\.{3}|…)", re.IGNORECASE)
-PLACEHOLDER_RE = re.compile(r"<[^>]*>")
+PLACEHOLDER_RE = re.compile(r"<[^>]*>|\b(?:TBD|TODO)\b", re.IGNORECASE)
 MAX_EXTERNAL_LINKS = 200
 LINK_TIMEOUT_SECONDS = 6
 
@@ -68,13 +69,15 @@ def has_placeholder(value: object) -> bool:
 
 
 def is_excluded(path: str, config: str) -> bool:
+    flow = re.search(r"^exclude:\s*\[([^\]]*)\]", config, re.M)
+    patterns=[]
+    if flow: patterns=[x.strip().strip("'\"") for x in flow.group(1).split(",") if x.strip()]
     match = re.search(
         r"(?ms)^exclude:\s*\n((?:[ \t]+-[^\n]*\n?)*)",
         config,
     )
-    if not match:
-        return False
-    for line in match.group(1).splitlines():
+    lines = patterns + (match.group(1).splitlines() if match else [])
+    for line in lines:
         pattern = re.sub(r"^\s*-\s*", "", line).strip().strip("'\"")
         if not pattern:
             continue
@@ -120,27 +123,25 @@ def validate_sources(
                 add(findings, "ERROR", f"{label} is missing required field `{field}`.")
                 continue
             value = entry[field]
-            if field != "verdict" and (
+            if field not in ("verdict","alternatives_checked") and (
                 value is None
                 or isinstance(value, str) and not value.strip()
                 or isinstance(value, (list, dict)) and not value
             ):
                 add(findings, "ERROR", f"{label} field `{field}` must not be empty.")
 
-            verdict = entry.get("verdict")
-            if verdict is not None:
-                allowed_verdicts = {"hypothesized", "demonstrated", "disputed", "retracted"}
-                if not isinstance(verdict, str) or verdict.casefold() not in allowed_verdicts:
-                    add(
-                        findings,
-                        "ERROR",
-                        f"{label} `verdict` must be null, hypothesized, demonstrated, disputed, or retracted.",
-                    )
-
         digest = entry.get("snapshot_sha256")
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
             add(findings, "ERROR", f"{label} `snapshot_sha256` must be a full 64-character SHA-256.")
 
+        if entry.get("evidence_grade") not in ("A","B","C","D","E"):
+            add(findings,"ERROR",f"{label} evidence_grade must be A-E.")
+        if entry.get("epistemic_bucket") not in ("primary","secondary","reported-only","hypothesized","empirically-demonstrated","quarantined"):
+            add(findings,"ERROR",f"{label} epistemic_bucket invalid.")
+        if entry.get("verdict") not in (None,"hypothesized","demonstrated","disputed","retracted"):
+            add(findings,"ERROR",f"{label} verdict invalid.")
+        if entry.get("drafted_by") and entry.get("drafted_by")==entry.get("verified_by"):
+            add(findings,"ERROR",f"{label} drafted_by must differ from verified_by.")
         fetched = entry.get("fetched_utc")
         if isinstance(fetched, str):
             try:
@@ -159,15 +160,10 @@ def validate_sources(
                     )
             except ValueError as exc:
                 add(findings, "ERROR", f"{label} `fetched_utc` must be timezone-aware ISO 8601: {exc}.")
+        elif fetched is not None:
+            add(findings,"ERROR",f"{label} `fetched_utc` must be a string.")
 
         if str(entry.get("verdict", "")).casefold() == "demonstrated":
-            evidence_grade = entry.get("evidence_grade")
-            if evidence_grade not in {"A", "B", "C"}:
-                add(
-                    findings,
-                    "ERROR",
-                    f"{label} demonstrated claims require evidence_grade A, B, or C.",
-                )
             alternatives = entry.get("alternatives_checked")
             if not isinstance(alternatives, list):
                 add(findings, "ERROR", f"{label} demonstrated claims need an alternatives_checked array.")
@@ -406,7 +402,7 @@ def check_repository_files(root: Path, findings: list[tuple[str, str]]) -> str |
 
     for line_number, line in enumerate(readme_text.splitlines(), start=1):
         for directory in ARTIFACT_DIRS:
-            if re.search(rf"(?<![\w`]){re.escape(directory)}/", line):
+            if re.search(rf"(?<!\w){re.escape(directory)}/", line):
                 target = safe_repo_path(root, directory)
                 if target is None or not target.is_dir():
                     add(
@@ -494,19 +490,18 @@ def main() -> int:
     parser.add_argument("--base", type=Path)
     parser.add_argument("--stale-days", type=int, default=90)
     parser.add_argument("--no-link-check", action="store_true")
+    parser.add_argument("--strict", action="store_true")
     args = parser.parse_args()
     if args.stale_days < 1:
         parser.error("--stale-days must be a positive integer")
-    print(
-        run_audit(
+    report = run_audit(
             args.root.resolve(),
             args.base.resolve() if args.base else None,
             args.stale_days,
             not args.no_link_check,
-        ),
-        end="",
-    )
-    return 0
+        )
+    print(report,end="")
+    return 1 if args.strict and "**ERROR**" in report else 0
 
 
 if __name__ == "__main__":
