@@ -1234,3 +1234,7 @@ LICENSE verified. No new scrapers/appendices until passes green.
 ## Own-perimeter tarpit
 Canary/honey-token/bounded slow response inside own perimeter only. No
 reflection/hack-back. Rarely prosecuted != legal.
+
+## Disk-level tarpit bounds
+Separate noexec/nosuid/nodev mount, cgroups io.max throttle, memory filler,
+rotated JSONL telemetry, canary files via auditd/fanotify/inotify.
