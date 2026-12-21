@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adversarial crawler: attacks first crawler additions.
+"""PROTOTYPE/TODO: Adversarial crawler: attacks first crawler additions.
 Same Grade A-E gate for counter-claims. Dedupe primary origin.
 Full primary pages only. Log UTC, SHA256, query. Verdict null.
 Survivors = claims neither crawler can refute with graded evidence."""

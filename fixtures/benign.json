@@ -1,1 +1,1 @@
-[{"id":"1","independence_group":"a","stance":"supporting"}]
+[{"independence_group_id": "ig_fixture", "evidence_grade": "B", "epistemic_bucket": "primary", "verdict": null, "fetched_utc": "2026-12-19T23:59:59Z", "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "alternatives_checked": [], "drafted_by": "author", "verified_by": "reviewer"}]

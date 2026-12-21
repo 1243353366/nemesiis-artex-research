@@ -1225,3 +1225,7 @@ enums/authorship/flow-YAML/strict, fetcher robots/content-type/SQLite, validate
 warnings+JSON, fixtures/license/config. Workflow pull_request fix local only:
 API workflow writes 403, needs web UI. Review claims verdict-loop/validate-exit
 not present in current code.
+
+## Pass 3 prune drift
+Stub tools labelled PROTOTYPE/TODO, fixtures aligned v1, pragma/CHECK/config/
+LICENSE verified. No new scrapers/appendices until passes green.

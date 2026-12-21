@@ -1,1 +1,1 @@
-{"id": "positive-1", "timestamp": "2026-12-19T23:59:59Z", "host": "example-real-host.local", "verdict": null, "evidence_grade": "B"}
+{"independence_group_id": "ig_fixture", "evidence_grade": "B", "epistemic_bucket": "primary", "verdict": null, "fetched_utc": "2026-12-19T23:59:59Z", "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "alternatives_checked": [], "drafted_by": "author", "verified_by": "reviewer", "id": "positive-1", "host": "example-real-host.local"}

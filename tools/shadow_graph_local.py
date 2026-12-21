@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local-only graph counts, deduped/validated."""
+"""PROTOTYPE/TODO: Local-only graph counts, deduped/validated."""
 import json,collections
 def graph(nodes,edges):
  nodes=list(dict.fromkeys(map(str,nodes))); edges=list(dict.fromkeys((str(a),str(b)) for a,b in edges))

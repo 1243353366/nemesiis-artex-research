@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Passive leak-tracker check. Public clearnet feeds only.
+"""PROTOTYPE/TODO: Passive leak-tracker check. Public clearnet feeds only.
 No onion crawl, engagement, transaction, breached-data download.
 Grade D/E leads open ticket, never close fact. Log UTC/SHA256/query.
 Name collisions filtered; 3-state referee before auto-add."""

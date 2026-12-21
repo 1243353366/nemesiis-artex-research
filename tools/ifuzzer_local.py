@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local ast literal enumeration; no eval/network."""
+"""PROTOTYPE/TODO: Local ast literal enumeration; no eval/network."""
 import ast
 def main():
  for v in ["1_000","0x10","1e21","5.","1_0_0"]:

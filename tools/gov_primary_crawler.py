@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Intentionally published gov/FFRDC primary tier crawler.
+"""PROTOTYPE/TODO: Intentionally published gov/FFRDC primary tier crawler.
 DTIC, OSTI, NASA NTRS, MITRE/RAND/CMU SEI, CISA KEV, FBI IC3, NSA, NIST/NVD,
 GAO, CRS, FOIA reading rooms, SAM/USAspending.
 Grade A/B/C only if agency own telemetry; repeated vendor/media stays D/E.

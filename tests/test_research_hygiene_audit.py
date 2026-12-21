@@ -106,5 +106,11 @@ class ResearchHygieneAuditTests(unittest.TestCase):
     def test_flow_exclude_and_null_verdict(self):
         self.assertTrue(audit.is_excluded("offline/x","exclude: [offline]\n"))
 
+    def test_exact_error_count_positive_control(self):
+        import tempfile,json
+        entry={"independence_group_id":"g","evidence_grade":"B","epistemic_bucket":"primary","verdict":None,"fetched_utc":"2026-01-01T00:00:00Z","snapshot_sha256":"a"*64,"alternatives_checked":[],"drafted_by":"a","verified_by":"b"}
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/"sources.json").write_text(json.dumps({"entries":[entry]}),encoding="utf-8");f=[];audit.validate_sources(root,f,dt.datetime(2026,1,2,tzinfo=dt.timezone.utc),90);self.assertEqual(len(f),0)
+
 if __name__ == "__main__":
     unittest.main()
