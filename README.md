@@ -1242,3 +1242,7 @@ rotated JSONL telemetry, canary files via auditd/fanotify/inotify.
 ## VPS honeypot deployment
 No home port-forward. Throwaway VPS/separate VM, real SSH key-only separate
 port, provider firewall disk/network egress caps. Honeypot compose attached.
+
+## Honeypot tarpit spec
+Local-first passive, deployment/hardening/provenance as supplied. Compose in
+honeypot-tarpit/.
