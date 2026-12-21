@@ -1,23 +1,32 @@
-from fastapi import FastAPI,Request
+from fastapi import FastAPI,Request,HTTPException
 from fastapi.responses import PlainTextResponse,StreamingResponse
 import asyncio,datetime,json,os,sqlite3,time,pathlib
-app=FastAPI(); sem=asyncio.Semaphore(int(os.getenv("MAX_CONCURRENT","5")))
-LOG=pathlib.Path(os.getenv("LOG_PATH","/logs/events.jsonl")); DB=os.getenv("DB_PATH","/logs/events.db")
-def log(e):
+app=FastAPI();sem=asyncio.Semaphore(int(os.getenv("MAX_CONCURRENT","5")))
+LOG=pathlib.Path(os.getenv("LOG_PATH","/logs/events.jsonl"));DB=os.getenv("DB_PATH","/logs/events.db");READONLY=os.getenv("READONLY")=="1"
+def _log(e):
  LOG.parent.mkdir(parents=True,exist_ok=True)
- with LOG.open("a",encoding="utf-8") as f: f.write(json.dumps(e)+"\n")
- c=sqlite3.connect(DB);c.execute("CREATE TABLE IF NOT EXISTS events(ts TEXT,path TEXT,method TEXT,ua TEXT,bytes INTEGER,dwell REAL)");c.execute("INSERT INTO events VALUES(?,?,?,?,?,?)",(e["ts"],e["path"],e["method"],e["ua"],e["bytes"],e["dwell"]));c.commit();c.close()
+ if LOG.exists() and LOG.stat().st_size>10_000_000: LOG.replace(LOG.with_suffix(".1.jsonl"))
+ with LOG.open("a",encoding="utf-8") as f:f.write(json.dumps(e)+"\n")
+ c=sqlite3.connect(DB,timeout=5);c.execute("PRAGMA journal_mode=WAL");c.execute("PRAGMA busy_timeout=5000");c.execute("CREATE TABLE IF NOT EXISTS events(ts TEXT,path TEXT,method TEXT,ua TEXT,bytes INTEGER,dwell REAL,ip TEXT)");c.execute("INSERT INTO events VALUES(?,?,?,?,?,?,?)",(e["ts"],e["path"],e["method"],e["ua"],e["bytes"],e["dwell"],e.get("ip","")));c.commit();c.close()
 @app.get("/robots.txt")
-def robots(): return PlainTextResponse("User-agent: *\nDisallow: /tarpit/\n")
+def robots():return PlainTextResponse("User-agent: *\nDisallow: /tarpit/\n")
 @app.get("/tarpit/{path:path}")
 async def tarpit(path:str,request:Request):
- start=time.time()
- async with sem:
-  async def gen():
-   sent=0
-   for i in range(10):
-    chunk=(f"synthetic {path} {i}\n"*10).encode()[:1000];sent+=len(chunk);yield chunk;await asyncio.sleep(float(os.getenv("CHUNK_DELAY","0.1")))
-   log({"ts":datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00","Z"),"path":"/tarpit/"+path,"method":request.method,"ua":request.headers.get("user-agent",""),"bytes":sent,"dwell":time.time()-start})
-  return StreamingResponse(gen(),media_type="text/plain")
+ if READONLY:raise HTTPException(404)
+ start=time.time();sent=0
+ async def gen():
+  nonlocal sent
+  async with sem:
+   try:
+    for i in range(10):
+     chunk=(f"synthetic {path[:100]} {i}\n"*10).encode()[:1000];sent+=len(chunk);yield chunk;await asyncio.sleep(float(os.getenv("CHUNK_DELAY","0.1")))
+   finally:
+    e={"ts":datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00","Z"),"path":("/tarpit/"+path)[:200],"method":request.method,"ua":request.headers.get("user-agent","")[:200],"bytes":sent,"dwell":time.time()-start,"ip":request.client.host if request.client else ""}
+    await asyncio.to_thread(_log,e)
+ return StreamingResponse(gen(),media_type="text/plain")
 @app.get("/")
-def dash(): return PlainTextResponse("PROTOTYPE/LOCAL ONLY honeypot dashboard counts paths user-agents dwell robots obeyed/ignored")
+def dash():
+ try:
+  c=sqlite3.connect(f"file:{DB}?mode=ro",uri=True);rows=c.execute("SELECT path,ua,dwell FROM events").fetchall();c.close()
+ except Exception:rows=[]
+ return PlainTextResponse(f"PROTOTYPE/LOCAL ONLY count={len(rows)} paths={[r[0] for r in rows[:10]]} ua={[r[1] for r in rows[:10]]} dwell={[round(r[2],2) for r in rows[:10]]} robots_ignored={len(rows)} robots_obeyed=unknown")

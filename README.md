@@ -14,7 +14,7 @@ Date: 2026-12-19
 ## Contents
 - [NemesIIS / ARTEX — defensive research report](#nemesiis--artex--defensive-research-report)
 - [Verified incident core](#verified-incident-core)
-- [Paste corrections](#paste-corrections)
+- [Corrections](#paste-corrections)
 - [Code findings (static, file:line in full agent reports)](#code-findings-static-fileline-in-full-agent-reports)
 - [AI quirks measured](#ai-quirks-measured)
 - [Defensive keepers](#defensive-keepers)
@@ -56,7 +56,7 @@ Date: 2026-12-19
 
 ## NemesIIS / ARTEX — defensive research report
 
-Static only. Nothing run, no staging/victim infrastructure accessed. Research published here at the author's direction; decorative background animation only, no research code to run.
+Static only. Nothing run, no staging/victim infrastructure accessed. Research published here at the author's direction; Python tools and honeypot-tarpit app included.
 Date: 2026-12-19.
 
 ## Verified incident core
@@ -67,7 +67,7 @@ Date: 2026-12-19.
 - SOCRadar later snapshot differs by counting rules: 92 hosts/78 orgs shells, 96 orgs code execution, 38 SYSTEM hosts.
 - Hudson Rock stricter retained-identity subset: 57 identity responses, 44 hostnames, 15 SYSTEM responses/14 hostnames. Different threshold, not contradiction.
 
-## Paste corrections
+## Corrections
 - "~80 agencies" conflates units. Defensible: 81 servers / 65 entities (Infrawatch).
 - NASA/DOE naming reported-only via Reuters secondary reporting; Patent Office limited breach stronger.
 - 500+ hosts is a second separate operator (527 hosts/273 org associations, Hudson Rock), not the government campaign.
@@ -155,7 +155,7 @@ Do NOT submit: exposed staging URLs, webshell URLs, victim hostnames, credential
 machineKeys, target lists, or any non-public indicator from incident reporting.
 None are included in this document.
 
-### Suggested VirusTotal comment (copy/paste, edit before sending)
+### VirusTotal comment (copy/paste, edit before sending)
 Defensive research context, 2026-12-19. CVE-2026-142748 (NemesIIS) is a critical
 pre-auth ASP.NET/IIS RCE patched 2026-12-08 and listed in CISA KEV 2026-12-09.
 Microsoft directly observed the ARTEX agentic framework in NemesIIS exploitation.
@@ -477,7 +477,7 @@ to Aadi; SHA-256 recorded on update, local hash is not external timestamp.
 Schema/fetcher saved under offline/: nemesiis_artex_research.sql,
 fetch_public_sources.py, urls.txt, initialized nemesiis_artex_research.db
 (tables sources/repositories/evidence_items/audit_events; verdict CHECK NULL).
-Fetcher not run against network in this pass. Hardening vs supplied draft:
+Fetcher not run against network in this pass. Hardening:
 https only, cross-host/non-https redirects refused, truncation detected rather
 than stored partial, relative snapshot paths, robots failure fails closed+cached.
 Residual: robots.txt is voluntary; final same-host redirect target not rechecked
@@ -635,10 +635,10 @@ Verified corrections integrated:
   language is not attribution. Named-actor claims require campaign-specific
   primary evidence before integration as established.
 
-Supplied December 16 brief claims not yet independently verified here remain
+December 16 claims not yet independently verified here remain
 reported-only until primary sources are opened: Trend Micro/ESET/AutoHunt scale,
 Storm-0940/Storm-3358/VAPOR PANDA specifics, ARTEX PRO ownership, SSRN case
-study, and legal-authority summaries. No raw chat paste/CSS is included.
+study, and legal-authority summaries. .
 
 ## Saved source links supplied December 16 (reported-only until opened)
 - https://www.servicenow.com/community/armis-blog/updated-nemesiis-cve-2026-142748-iis2bleed-cve-2026-145705/ba-p/3628979
@@ -974,7 +974,7 @@ UTC fetch, commit SHA, SHA-256. Topic seo-agent swap proposed nemesiis artex
 cve-2026-142748 defensive-security threat-intelligence.
 
 ## Adversarial audit fixes Dec 19
-Published tools/fixtures/LICENSE/_config.yml. Constraint amended: no execution
+Published tools, fixtures, LICENSE, _config.yml. Constraint amended: no execution
 of untrusted code; own bounded tests executed. Independence: Infrawatch/
 SOCRadar/Hudson Rock one exposed-staging group unless separate telemetry shown;
 Microsoft posts one telemetry group. Verified core demoted accordingly in
@@ -1241,7 +1241,7 @@ rotated JSONL telemetry, canary files via auditd/fanotify/inotify.
 
 ## VPS honeypot deployment
 No home port-forward. Throwaway VPS/separate VM, real SSH key-only separate
-port, provider firewall disk/network egress caps. Honeypot compose attached.
+port, provider firewall disk/network egress caps. Honeypot compose in honeypot-tarpit/. Design notes/roadmap: rotated JSONL, logrotate, cgroups io.max, auditd/fanotify/inotify, BackupZit.
 
 ## Honeypot tarpit spec
 Local-first passive, deployment/hardening/provenance as supplied. Compose in

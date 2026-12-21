@@ -1,3 +1,6 @@
-# Disposable VM setup
-Docker, SSH lockdown, UFW deny in/out, tmpfs noexec/nosuid/nodev, logrotate,
-compose verify, negative control, sha256 export, teardown. Placeholders only.
+# Local deploy
+docker compose up --build -d
+docker compose ps
+curl http://127.0.0.1:8080/robots.txt
+pytest -q
+No home port-forward.
