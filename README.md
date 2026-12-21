@@ -1229,3 +1229,8 @@ not present in current code.
 ## Pass 3 prune drift
 Stub tools labelled PROTOTYPE/TODO, fixtures aligned v1, pragma/CHECK/config/
 LICENSE verified. No new scrapers/appendices until passes green.
+
+
+## Own-perimeter tarpit
+Canary/honey-token/bounded slow response inside own perimeter only. No
+reflection/hack-back. Rarely prosecuted != legal.
