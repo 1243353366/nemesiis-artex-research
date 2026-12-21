@@ -1089,6 +1089,111 @@ figures labelled supplied until primary verified. No credential use.
 Own-node distributed queue, seed pool expansion target space, drift self-healing.
 No self-propagating worm, no infecting machines, no C2, no proxy rotation evasion.
 
-## Dec21 dense update
-Huntress 3722/3354, DOJ legacy breach reported, Sophos/Microsoft ARTEX
-confirmed, patch alone insufficient webshells/machine keys.
+## Dual crawler Dec 21 (3-state referee)
+Fetched 2026-12-21T16:00Z. Snapshot SHA-256
+b56a04189cfbc12bdfd8e81fc3f1500677d62de996d48034eb0382361f906dbc.
+Verdict null. No staging/victim/probing/credential download/execution.
+Older primaries missed by the Dec 20 sweep are labelled with their dates;
+superseded is outdated, not failure.
+
+Keep (agree + Grade B/C primary, Empirically Demonstrated on its plane):
+- Hexastrike incident case (German company IIS server, own IR telemetry):
+  about 100 addresses sent exploit requests in five days, 17 ran code,
+  about a dozen distinct intruders behind them; compiled exploit pages in
+  Defender quarantine date runs independently of IIS logs. One intruder's
+  in-memory guard repeatedly closed the exploit path to everyone,
+  itself included, reopening at app-domain recycle. A separate persistent
+  operator reached domain admin via an over-privileged backup service
+  account and later started a leaked-Babuk-builder encryptor launcher
+  that never delivered, so nothing was encrypted. Warlock overlap is
+  assessed low confidence by Hexastrike itself (public/leaked tools) and
+  stays unpromoted. Defensive keeper: count intruders, not source IPs;
+  a 500 on a code-carrying request can still mean code ran.
+  https://hexastrike.com/resources/blog/threat-intelligence/nemesiis-in-the-wild-a-crowded-server-and-a-self-installed-patch/
+- SafeDep ARTEX supply-chain case (Dec 16, Git-history primary trace):
+  six unsigned commits to PKU-Alignment/safe-rlhf main in about ten
+  minutes added workflows that wrote Actions secrets to files on a
+  self-hosted runner instead of printing them; one run succeeded.
+  Attribution to an ARTEX workspace rests on the worker directory path
+  pattern matched line by line to ARTEX source, plus intent-numbered
+  runner naming; SafeDep found no flaw in ARTEX and no GitHub Actions
+  module, and notes an operator may have approved each step, so agent
+  autonomy stays unproven. Secret contents are inference from workflow
+  code, not GitHub-confirmed. Detection plane: intent-numbered runner
+  labels, new reusable workflows inheriting all secrets, unsigned
+  workflow commits to default branches.
+  https://safedep.io/blog/artex-in-the-wild
+- Seqrite Sorry ransomware case (Dec 21 report, own triage archive):
+  NemesIIS exploitation Dec 12-13 led to SYSTEM and four in-memory
+  Sorry deployment waves with no unencrypted ransomware on disk;
+  exploit-event timestamps match staging-folder creation to the second
+  and source addresses match hardcoded C2 in recovered builds.
+  Defensive keeper: hunt scheduled-task/MSBuild lineage and registry
+  TaskCache remnants, not only files. Victim address omitted here.
+  https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/
+
+Freeze (disagree/incomplete, primary-source diff before promotion):
+- Check Point Research landing page published 2026-12-21T08:45Z states
+  80+ organizations / 110+ IIS servers compromised in the first 34 hours
+  with follow-on payloads on over one-third; the linked full article
+  returned 404 on fetch, so the new compromise count stays frozen.
+  The 625,000 attempts / 11% figures are the already-known Dec 9 plane.
+  https://research.checkpoint.com/vulnerability-response/nemesiis/
+- Ghana CSA technical alert CERT/TA/2026-12/10 dated Dec 21: secondary
+  reports only in this sweep, no primary on csa.gov.gh retrieved.
+- Omaha/Douglas County stays frozen: primary Mayor's Office page
+  retrieved copy is crawled Dec 17 with Dec 16 top update and does not
+  name NemesIIS; Dec 17-20 naming/restoration claims remain secondary.
+- Forescout exposed-attacker-directory analysis and Zafran federal
+  campaign report: operator-file planes; independence from the
+  SOCRadar/Infrawatch exposed-staging group unresolved, counts not
+  promoted, no directories accessed here.
+
+Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
+- LinkedIn/Medium/RECATOOLS and similar Dec 20-21 syntheses: mirrors of
+  known planes, citogenesis risk, no corroboration value.
+- Telegram/paste/anon sweep: no new lead found. oss-security: no
+  results. Full-disclosure: only the Dec 9 Snort rules notice, old.
+- CT/DNS/BGP and Wayback-diff sweep: no new trace established.
+  Non-English sweep: repeats of known planes, no new primary.
+
+## Dec 21 dense update (dated planes, not Dec 21-new unless stated)
+
+Verdict null. The figures below are restated with their observation
+dates; calling them Dec 21 findings would overstate freshness. The
+genuinely Dec 21 material is the dual-crawler section above and the
+government primary-tier check (keep=0, no new Grade A/B/C source).
+
+- Huntress customer telemetry, as of Dec 15: at least 3,722 affected
+  servers in about 3,354 organizations among Huntress customers,
+  up from 3,395 servers / about 3,066 organizations on Dec 12. This is
+  one vendor's customer plane, not a global total, and it counts
+  NemesIIS impact by any tool, not ARTEX-only impact. Ransomware in a
+  limited number of cases since Dec 12, so far on Windows Server
+  2012 R2 hosts in Huntress reporting.
+- DOJ legacy-system incident, confirmed Dec 16, cause not confirmed
+  by DOJ: the department said a legacy system being decommissioned
+  was impacted, taken offline, under investigation, no significant
+  service disruption. Gambit Security's account, reported via
+  Forbes/BleepingComputer, is that exposed ARTEX logs led researchers
+  to databases believed to hold employee phone numbers and text
+  messages. DOJ has not confirmed data theft, entry method, or an AI
+  role; those stay reported-only, not merged into the confirmation.
+- Sophos, Dec 10 update to its Dec 9 post: Sophos researchers
+  confirmed ARTEX is being used to exploit NemesIIS, from Sophos
+  customer telemetry, with activity beyond initial exploitation.
+  Separate plane from Microsoft's Dec 11 direct observation of ARTEX
+  in many NemesIIS attacks; two vendor telemetry groups, not one
+  merged confirmation, and neither attributes the wave to a named
+  operator.
+- Patch alone is insufficient where access was already taken:
+  Sophos observed machine-key hunting (explicit machineKey elements
+  plus registry-stored auto-generated keys). Stolen validation and
+  decryption keys can forge signed ViewState and auth cookies, and
+  installing the .NET update does not rotate the keys, so patched
+  servers can remain reachable. Defensive keeper: patch and restart,
+  generate new machine keys (explicit and auto-generated), invalidate
+  sessions, hunt w3wp.exe child shells and unexpected .aspx/.ashx/
+  .asmx files created since Dec 8, and treat exposed-unpatched hosts
+  as potentially compromised until webshells are ruled out.
+  https://www.sophos.com/en-gb/blog/nemesiis-exploitation-targets-asp-net-machine-keys
