@@ -1246,3 +1246,7 @@ port, provider firewall disk/network egress caps. Honeypot compose attached.
 ## Honeypot tarpit spec
 Local-first passive, deployment/hardening/provenance as supplied. Compose in
 honeypot-tarpit/.
+
+## Passive infrastructure clustering
+ASN/prefix, passive indexes, behavioral grouping, local graph observed vs
+inferred. Last public hop only, no attribution.
