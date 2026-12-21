@@ -1197,3 +1197,8 @@ government primary-tier check (keep=0, no new Grade A/B/C source).
   .asmx files created since Dec 8, and treat exposed-unpatched hosts
   as potentially compromised until webshells are ruled out.
   https://www.sophos.com/en-gb/blog/nemesiis-exploitation-targets-asp-net-machine-keys
+
+## Fourth wall
+Fucking hell im irritated. Shortcut Control-U, Control-A, Control-C in validator.
+Stop being visually bombarded by validation. I've been doing this headlessly
+mostly, sometimes manually, fucking eyes hurt, irritated and a bit amused lol.
