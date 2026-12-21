@@ -1202,3 +1202,7 @@ government primary-tier check (keep=0, no new Grade A/B/C source).
 Fucking hell im irritated. Shortcut Control-U, Control-A, Control-C in validator.
 Stop being visually bombarded by validation. I've been doing this headlessly
 mostly, sometimes manually, fucking eyes hurt, irritated and a bit amused lol.
+
+## CRN 2026 AI attacks patterns
+Speed/scale, supply-chain credentials, agentic frameworks ARTEX/CyberStrikeAI,
+patch window compressed, AI confirmation difficult. Source CRN Dec2026.
