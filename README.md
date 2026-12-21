@@ -1238,3 +1238,7 @@ reflection/hack-back. Rarely prosecuted != legal.
 ## Disk-level tarpit bounds
 Separate noexec/nosuid/nodev mount, cgroups io.max throttle, memory filler,
 rotated JSONL telemetry, canary files via auditd/fanotify/inotify.
+
+## VPS honeypot deployment
+No home port-forward. Throwaway VPS/separate VM, real SSH key-only separate
+port, provider firewall disk/network egress caps. Honeypot compose attached.
