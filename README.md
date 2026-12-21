@@ -1210,3 +1210,7 @@ patch window compressed, AI confirmation difficult. Source CRN Dec2026.
 ## TrojanPony patterns
 Fake AI skills, audits read config not DLL/executable, forks outlive account,
 stolen token, history not current files. Same supply-chain/audit blind spot.
+
+## Tracebit canaries patterns
+Decoy files/storage/identities, prompt injection/work beyond task/compromise
+signals, canaries complement permissions/sandbox/logs, no alert != safe.
