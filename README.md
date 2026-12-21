@@ -1250,3 +1250,7 @@ honeypot-tarpit/.
 ## Passive infrastructure clustering
 ASN/prefix, passive indexes, behavioral grouping, local graph observed vs
 inferred. Last public hop only, no attribution.
+
+## VPS backup/control plane
+Coolify/Dokploy/Dokku/CapRover + BackupZit/encrypted snapshots. Lock-in-free
+redeploy/restore, containers survive control plane.
