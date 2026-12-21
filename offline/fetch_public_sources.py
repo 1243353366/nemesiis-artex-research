@@ -39,12 +39,15 @@ def check_robots(url, cache):
     if err: return False,err
     ok=rp.can_fetch(USER_AGENT,url)
     return ok, "allowed" if ok else "disallowed_by_robots"
-def fetch(url,out):
+def fetch(url,out,cache=None):
     req=Request(url,headers={"User-Agent":USER_AGENT,"Accept":"text/html,application/xhtml+xml,application/xml,text/plain;q=0.9"})
     with OPENER.open(req,timeout=TIMEOUT) as r:
         status=getattr(r,"status",200); ctype=r.headers.get_content_type();
         if ctype not in ("text/html","application/xhtml+xml","application/xml","text/plain","application/json"): raise ValueError("content-type not allowed")
         body=r.read(MAX_BYTES+1); final=r.geturl()
+        if cache is not None and final!=url:
+            ok,why=check_robots(final,cache)
+            if not ok: raise ValueError("final redirect disallowed by robots")
     if len(body)>MAX_BYTES: raise ValueError("response exceeds cap; not stored truncated")
     d=hashlib.sha256(body).hexdigest()
     name=f"{urlparse(url).netloc.replace(':','_')}_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_{d[:12]}.bin"
@@ -72,7 +75,7 @@ def main():
             conn.execute("INSERT INTO sources(url,domain,retrieved_at_utc,robots_status,independence_group,is_derived_summary) VALUES(?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET retrieved_at_utc=excluded.retrieved_at_utc,robots_status=excluded.robots_status,independence_group=excluded.independence_group,is_derived_summary=excluded.is_derived_summary",(url,urlparse(url).netloc,ts,robots,group,derived))
             conn.execute("INSERT INTO audit_events(event_type,target_ref,detail,logged_at_utc) VALUES(?,?,?,?)",("robots_skip",url,robots,ts)); conn.commit(); print(f"[SKIP] {url} {robots}"); time.sleep(DELAY); continue
         try:
-            status,digest,name,final=fetch(url,snap)
+            status,digest,name,final=fetch(url,snap,cache)
             conn.execute("INSERT INTO sources(url,domain,retrieved_at_utc,robots_status,http_status,sha256_raw,local_snapshot_path,independence_group,is_derived_summary,notes) VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET retrieved_at_utc=excluded.retrieved_at_utc,robots_status=excluded.robots_status,http_status=excluded.http_status,sha256_raw=excluded.sha256_raw,local_snapshot_path=excluded.local_snapshot_path,notes=excluded.notes,independence_group=excluded.independence_group,is_derived_summary=excluded.is_derived_summary",(url,urlparse(url).netloc,ts,robots,status,digest,f"offline_snapshots/{name}",group,derived,f"final_url={final}"))
             conn.execute("INSERT INTO audit_events(event_type,target_ref,detail,sha256_after,logged_at_utc) VALUES(?,?,?,?,?)",("fetch_ok",url,f"HTTP {status}",digest,ts)); conn.commit(); print(f"[OK] {url} {digest[:16]}")
         except Exception as e:

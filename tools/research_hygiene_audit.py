@@ -164,6 +164,8 @@ def validate_sources(
             add(findings,"ERROR",f"{label} `fetched_utc` must be a string.")
 
         if str(entry.get("verdict", "")).casefold() == "demonstrated":
+            if entry.get("evidence_grade") not in ("A","B","C"):
+                add(findings,"ERROR",f"{label} demonstrated claims need evidence_grade A/B/C.")
             alternatives = entry.get("alternatives_checked")
             if not isinstance(alternatives, list):
                 add(findings, "ERROR", f"{label} demonstrated claims need an alternatives_checked array.")

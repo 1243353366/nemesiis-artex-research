@@ -1,1 +1,1 @@
-Offline fixtures: IIS HTTPERR, W3C cs-uri-stem, Temporary ASP.NET Files/*.compiled, Sysmon, DNS, container. Positive control benign encrypted child, legal RFC3339 offset/leap-second, real-looking hostname acceptance.
+Offline fixtures committed: fixtures/benign.json, fixtures/positive-control.json. urls.txt and .db are local runtime files, not committed.

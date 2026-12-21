@@ -31,7 +31,10 @@ def main():
  for q in QUERIES:
   try: allc+=parse(fetch_feed(q))
   except Exception as e: print('feed error',q,type(e).__name__)
- ok,fresh=holds_up(allc,existing);print(json.dumps({'candidates':len(allc),'fresh':len(fresh),'holds_up':ok,'sample':fresh[:5]},indent=2))
+ seen=set();dedup=[]
+ for c in allc:
+  if c['url'] not in seen: seen.add(c['url']);dedup.append(c)
+ ok,fresh=holds_up(dedup,existing);print(json.dumps({'candidates':len(allc),'fresh':len(fresh),'holds_up':ok,'sample':fresh[:5]},indent=2))
  if ok and a.apply:
   sec='\n## Auto-crawler additions (corroborated, reported-only)\n'+'\n'.join(f"- {esc(c['title'])} — <{c['url']}>" for c in fresh[:10])+'\nVerdict null.\n'
   README.write_text(existing+sec,encoding='utf-8');print('appended')

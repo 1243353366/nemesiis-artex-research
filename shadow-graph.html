@@ -21,13 +21,13 @@ line{stroke:#5b7a99;stroke-width:2;stroke-dasharray:6 6;animation:flow 2s linear
 <line x1="400" y1="220" x2="120" y2="350"/><line x1="400" y1="220" x2="680" y2="350"/>
 <line x1="400" y1="220" x2="400" y2="70"/>
 <g class="pulse"><circle class="node hub" cx="400" cy="220" r="52"/><text x="400" y="216">YOU</text><text class="sub" x="400" y="234">own device only</text></g>
-<circle class="node" cx="140" cy="80" r="48"/><text x="140" y="76">Cell towers</text><text class="sub" x="140" y="94">crowdsourced IDs</text>
-<circle class="node" cx="660" cy="80" r="48"/><text x="660" y="76">BSSID / BLE</text><text class="sub" x="660" y="94">where you stand</text>
-<circle class="node" cx="120" cy="350" r="48"/><text x="120" y="346">Motion / grip</text><text class="sub" x="120" y="364">local sensors</text>
-<circle class="node" cx="680" cy="350" r="48"/><text x="680" y="346">VoIP seams</text><text class="sub" x="680" y="364">headers, jitter, codec</text>
-<circle class="node" cx="400" cy="70" r="48"/><text x="400" y="62">Calls / texts</text><text class="sub" x="400" y="80">screenshots, recordings</text><text class="sub" x="400" y="94">counts only, local</text>
+<circle class="node" cx="140" cy="80" r="56"/><text x="140" y="76">Cell towers</text><text class="sub" x="140" y="94">crowdsourced IDs</text>
+<circle class="node" cx="660" cy="80" r="56"/><text x="660" y="76">BSSID / BLE</text><text class="sub" x="660" y="94">where you stand</text>
+<circle class="node" cx="120" cy="350" r="56"/><text x="120" y="346">Motion / grip</text><text class="sub" x="120" y="364">local sensors</text>
+<circle class="node" cx="680" cy="350" r="56"/><text x="680" y="346">VoIP seams</text><text class="sub" x="680" y="364">headers, jitter, codec</text>
+<circle class="node" cx="400" cy="70" r="56"/><text x="400" y="62">Calls / texts</text><text class="sub" x="400" y="80">screenshots, recordings</text><text class="sub" x="400" y="94">counts only, local</text>
 </svg></div>
 <script>
 const b=document.getElementById('b'),g=document.getElementById('g');
 b.onclick=()=>{const s=g.classList.toggle('show');b.setAttribute('aria-expanded',s);b.textContent=s?'Hide shadow ecosystem':'Show shadow ecosystem';};
-</script></body></html>
+</script><button onclick="document.body.classList.toggle('paused')">Pause animation</button><style>.paused *{animation-play-state:paused!important}.pulse{transform-box:fill-box;transform-origin:center}</style></body></html>
