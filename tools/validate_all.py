@@ -12,7 +12,10 @@ r=subprocess.run([sys.executable,'-m','py_compile',*glob.glob(str(root/'tools/*.
 print('python','PASS' if r.returncode==0 else 'FAIL')
 if r.returncode:failed.append('python')
 try:
- r=subprocess.run([sys.executable,'-m','pytest','-q','tests'],cwd=root)
- if r.returncode:failed.append('pytest')
+ r=subprocess.run([sys.executable,'-m','pytest','-q','tests'],cwd=root,capture_output=True,text=True);print(r.stdout[-500:],r.stderr[-500:])
+ if r.returncode:
+  if 'No module named pytest' in r.stderr:print('pytest UNAVAILABLE_NOT_PASSED')
+  else:failed.append('pytest')
+ # pytest missing locally = UNAVAILABLE_NOT_PASSED warning, CI installs it
 except Exception:print('pytest UNAVAILABLE_NOT_PASSED')
 sys.exit(1 if failed else 0)
