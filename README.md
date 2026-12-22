@@ -1254,3 +1254,109 @@ inferred. Last public hop only, no attribution.
 ## VPS backup/control plane
 Coolify/Dokploy/Dokku/CapRover + BackupZit/encrypted snapshots. Lock-in-free
 redeploy/restore, containers survive control plane.
+
+## Dual crawler Dec 22 (3-state referee)
+Fetched 2026-12-22T16:01Z. Snapshot SHA-256
+a418c362aea5e581ce16356c029bed691bb390afdcebc8e5d33ddde97a700cdb.
+Verdict null. No staging/victim/probing/credential download/execution.
+Older primaries missed by earlier sweeps are labelled with their dates;
+superseded is outdated, not failure. Mirrors are not corroboration.
+
+Keep (agree + Grade B/C primary, Empirically Demonstrated on its plane):
+- Microsoft Threat Intelligence (Dec 21, Beyond ARTEX): an ISP intrusion
+  associated with infrastructure hosting a CyberStrikeAI console queried
+  subscriber records about seven minutes after the first recovered
+  command and placed web shells on three peer servers within thirteen
+  minutes, in parallel. Microsoft explicitly does not show which actions
+  ran through the framework and does not establish full autonomy. The
+  operator later replaced the console on the same infrastructure with
+  Hounded, a modified rebranded ARTEX; framework switching on one
+  infrastructure does not link it to other ARTEX operations. Defensive
+  keeper: track the AOF class and the infrastructure, not one brand;
+  closing the open-source edition (ThreatBook, Nov 26) does not retire
+  unofficial copies.
+  https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks
+- Rapid7 ARTEX operator files (Dec 21, offline review): 645 supplied
+  files, 3,554 finding records dated Nov 30-Dec 5, a 174-record n8n
+  credential export across 14 container identifiers, and 310 distinct
+  secret candidates that were not tested and are not live-credential or
+  victim counts. Claims are labelled Observed/Claimed/Interpretation/
+  Hypothesis/Unknown; acquisition history and complete task directories
+  were unavailable, nothing was run or authenticated with. The
+  China-allocated-IP proxy exclusion is hypothesis-grade only, not
+  attribution and not a demonstrated victim-avoidance policy.
+  Defensive keeper: secret-concentrating platforms (workflow automation,
+  deployment tooling, AI gateways) are the prize; notify credential
+  owners without declaring every scanned organization compromised.
+  https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access
+- Unit 42 AOF landscape (Dec 21): 38 tracked agentic offensive
+  framework platforms; Cortex Xpanse detections averaged about 4,000/day
+  Oct 1-16 and about 8,300/day Dec 1-16. Detections are internet
+  observations, not distinct hosts, breaches, or unauthorized use.
+  ARTEX and variants led detectable instances and attributed volume,
+  ahead of CyberStrikeAI and PentAGI. Defensive keeper: hunt behavioral
+  tempo (bursts, slight-variation retries, compressed stage transitions)
+  and keep at least 90 days of identity/directory logs to join bursts
+  separated by pauses.
+  https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/
+- JPCERT/CC Japan case (English Dec 22; Japanese original Dec 14):
+  attacker-server prompts told an agent to find Japanese IIS servers via
+  FOFA and install backdoors; a 10,000-target list had evidence of three
+  successes, and a ZoomEye/prefecture-grouped set of 145 targets had two.
+  One Dec 10 intrusion ran recon-to-cleanup in under five hours with
+  Strix on DeepSeek V4 Pro on the attack server; the timeline is rebuilt
+  from attacker-server file timestamps and JPCERT/CC states it is unclear
+  whether every file was actually used. Compromised hosts got a
+  random-number .aspx file. Non-ARTEX AOF plane: same NemesIIS entry,
+  different framework, so ARTEX absence does not clear a host.
+  https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html
+- Okta O-UNC-103 (Dec 17, older primary missed earlier): identity-plane
+  ARTEX/AOF cluster concentrated on US semiconductor and media targets,
+  active in December. In observed compromises the actor already held
+  highly privileged credentials/tokens from an unknown source; in every
+  password-based intrusion MFA was not required by policy. Okta assesses
+  likely PRC alignment from targeting, cannot attribute to an entity,
+  and notes TTP/infrastructure overlap with CrowdStrike VAPOR PANDA
+  reporting and Wiz IPs, so independence is partial, not three separate
+  confirmations. Defensive keeper: a 36-hour recon/fraudulent-account
+  prelude in one case is an early-warning window; constrain tokens by
+  client and IP.
+  https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/
+
+Freeze (disagree/incomplete, primary-source diff before promotion):
+- Check Point Research stays frozen: landing page unchanged (80+
+  organizations / 110+ IIS servers, first 34 hours) and the linked full
+  article still returned 404 on fetch Dec 22.
+- Kaspersky Dec 21 press release: telemetry across more than 1,000
+  organizations from about 09:00 UTC Dec 9; technical findings promised
+  on Securelist, not yet retrieved, so the count stays press-release
+  plane, not promoted.
+- Acronis CyberStrikeAI/Xalgorix campaign (semiconductor, Taiwan policy
+  institutes, law firms): secondary reporting only in this sweep, no
+  Acronis primary retrieved; attribution confidence unpromoted.
+- SOCRadar Seker interview claim (Assured, Dec 22) that a tracked actor
+  began ARTEX/DeepSeek reconnaissance two weeks before NemesIIS
+  disclosure: no SOCRadar primary retrieved; pre-disclosure scanning
+  planes already known do not corroborate this specific claim.
+- Ivanti cloud ITSM incident (suspended Dec 21): Ivanti attributes it to
+  automated AI tooling including ARTEX without published technical
+  evidence; Microsoft Storm-3429 AOF assessment reached this sweep only
+  via secondary reporting. ARTEX link frozen, credential-rotation
+  consequence stands regardless of framework.
+- Own-lab writeups (cham1ndux ARTEX-vs-NemesIIS forensic simulation;
+  ForgePath patch-diff/checker): single-author lab planes,
+  uncorroborated here, nothing reproduced, run, or downloaded.
+
+Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
+- Dec 22 syntheses and briefs (Assured, Panorays, Threadlinqs,
+  CyberWatch, daily threat briefs): mirrors of known planes,
+  citogenesis risk, no corroboration value.
+- Telegram/paste/anon sweep: no new lead found. oss-security: no
+  results. Full-disclosure: only the Dec 9 Snort rules notice, old.
+- CT/DNS/BGP sweep: no new trace established. Wayback-diff sweep: only
+  a vendor trust-page not-affected diff, no incident trace.
+- Non-English sweep (German/Chinese/Portuguese): repeats of known
+  planes; the JPCERT Japanese original is kept above via its English
+  primary.
+- GitHub since Dec 21: three new NemesIIS repositories and zero new
+  issues by search; names only, nothing downloaded, run, or probed.
