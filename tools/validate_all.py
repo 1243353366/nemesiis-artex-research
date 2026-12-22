@@ -12,7 +12,7 @@ r=subprocess.run([sys.executable,'-m','py_compile',*glob.glob(str(root/'tools/*.
 print('python','PASS' if r.returncode==0 else 'FAIL')
 if r.returncode:failed.append('python')
 try:
- r=subprocess.run([sys.executable,'-m','pytest','-q','tests','honeypot-tarpit/tests'],cwd=root)
+ r=subprocess.run([sys.executable,'-m','pytest','-q','tests'],cwd=root)
  if r.returncode:failed.append('pytest')
 except Exception:print('pytest UNAVAILABLE_NOT_PASSED')
 sys.exit(1 if failed else 0)

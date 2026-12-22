@@ -112,5 +112,15 @@ class ResearchHygieneAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);(root/"sources.json").write_text(json.dumps({"entries":[entry]}),encoding="utf-8");f=[];audit.validate_sources(root,f,dt.datetime(2026,1,2,tzinfo=dt.timezone.utc),90);self.assertEqual(len(f),0)
 
+    def test_demonstrated_rejects_de(self):
+        for grade in ("D","E",None):
+            entry={"independence_group_id":"g","evidence_grade":grade,"epistemic_bucket":"primary","verdict":"demonstrated","fetched_utc":"2026-01-01T00:00:00Z","snapshot_sha256":"a"*64,"alternatives_checked":["x","y"],"drafted_by":"a","verified_by":"b"}
+            with tempfile.TemporaryDirectory() as d:
+                root=Path(d);(root/"sources.json").write_text(json.dumps({"entries":[entry]}),encoding="utf-8");f=[];audit.validate_sources(root,f,dt.datetime(2026,1,2,tzinfo=dt.timezone.utc),90);self.assertTrue(any("A/B/C" in m for _,m in f))
+    def test_null_verdict_ok(self):
+        entry={"independence_group_id":"g","evidence_grade":"B","epistemic_bucket":"primary","verdict":None,"fetched_utc":"2026-01-01T00:00:00Z","snapshot_sha256":"a"*64,"alternatives_checked":[],"drafted_by":"a","verified_by":"b"}
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/"sources.json").write_text(json.dumps({"entries":[entry]}),encoding="utf-8");f=[];audit.validate_sources(root,f,dt.datetime(2026,1,2,tzinfo=dt.timezone.utc),90);self.assertEqual(f,[])
+
 if __name__ == "__main__":
     unittest.main()
