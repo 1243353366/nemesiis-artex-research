@@ -1,6 +1,8 @@
 name: Research hygiene
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 */8 * * *"
   pull_request:
@@ -44,7 +46,7 @@ jobs:
       - name: Install and run pytest
         working-directory: base
         run: |
-          python3 -m pip install -r requirements-dev.txt
+          python3 -m pip install -r requirements-dev.txt -r honeypot-tarpit/requirements.txt -r honeypot-tarpit/requirements-dev.txt
           python3 -m pytest -q tests
 
       - name: Validate all
@@ -104,7 +106,7 @@ jobs:
             }
 
       - name: Update scheduled audit issue
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         uses: actions/github-script@v8
         env:
           AUDIT_REPORT: ${{ steps.audit.outputs.report }}
