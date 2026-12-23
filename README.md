@@ -1360,3 +1360,91 @@ Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
   primary.
 - GitHub since Dec 21: three new NemesIIS repositories and zero new
   issues by search; names only, nothing downloaded, run, or probed.
+
+## Dual crawler Dec 23 (3-state referee)
+Fetched 2026-12-23T16:00Z. Snapshot SHA-256
+587d9c4c346b8e659268c77dea8271afefea2918aeb444c049d8d957b3757728.
+Verdict null. No staging/victim/probing/credential download/execution.
+Older primaries missed by earlier sweeps are labelled with their dates;
+superseded is outdated, not failure. Mirrors are not corroboration.
+
+Keep (agree + Grade B/C primary, Empirically Demonstrated on its plane):
+- Hunt.io defense-supplier workspaces (Dec 21, primary retrieved Dec 23):
+  four exposed attacker workspaces found mid-Oct to late Nov, nearly
+  30,000 files, no direct link between servers, likely one operator or
+  linked group. Hermes (DeepSeek/Grok) and ARTEX (DeepSeek) ran side by
+  side; a human seeded targets/scope and overrode a model refusal.
+  ARTEX targeted 130 US/European defense/aerospace organizations with
+  findings at 26; two claimed RCE proofs rest on an operator canary
+  with no saved request/response. Much is targeting, some confirmed
+  compromise: a JFrog Artifactory sweep tested about 320 hosts, admin
+  access on 138. The 6,225-host strike ledger is the operator's own
+  count; only 386 tie to a confirmed run. Advance copy shared with
+  CISA/national CERTs; compromised names withheld. Defensive keeper:
+  targeting lists are not breach counts; separate canary claims,
+  operator tallies, and confirmed access.
+  https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+- Ivanti ITSM cloud incident (primary advisory, updates Dec 21-22;
+  moves Dec 22 freeze to keep on the incident plane): all ITSM cloud
+  environments suspended, first activity Dec 17 in WAZ, wider
+  suspicious logins from Dec 20. Ivanti states an automated attack
+  from AI tooling including at least ARTEX abusing legitimate
+  functionality, no zero-day believed, investigation ongoing; no
+  technical ARTEX evidence is published in the advisory, so the
+  framework attribution stays Ivanti's claim, not demonstrated here.
+  A database of customer-shared integration credentials was accessed;
+  Dec 22 clarification: all commercial customers treat shared
+  credentials as compromised and rotate, hundreds reported attempted
+  exploitation, inbound ITSM/service-principal traffic treat as
+  malicious. Ticket-data compromise seen for one customer only.
+  Defensive keeper: secret-concentrating SaaS is the prize; rotation
+  plus hunting attacker-added Entra credentials, regardless of
+  framework name.
+  https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident
+- ESET NemesIIS week (Dec 16, updated Dec 17; older primary missed
+  earlier): more than 26 million blocked exploitation attempts
+  Dec 9-15, many repeats against the same systems; distinct systems
+  about 4,500 on Dec 9 to more than 35,000 next day; more than
+  540,000 web-shell payload detections by Dec 16. IIS scans began
+  Dec 4, before disclosure, via an ORB network shared by several
+  China-aligned actors; at least three China-aligned APT groups
+  (Evasive Panda, RubySerpent, ShadowPad-related) plus miners and
+  machine-key theft. NemesIIS Autohunt worm: weighted country choice
+  (34 preferred), scans for IIS/ASP.NET, exploits, reports back,
+  next stage continues from the new host. Vendor telemetry plane,
+  not a global total and not ARTEX-specific.
+  https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/
+
+Freeze (disagree/incomplete, primary-source diff before promotion):
+- Microsoft Storm-3429: AOF assessment and Entra/Graph/mailbox
+  persistence reached this sweep only via secondary reporting of a
+  Microsoft post; the Ivanti primary does not name Storm-3429.
+  Frozen until the Microsoft primary is retrieved.
+- Australia Dec 23: at least 60 organizations targeted, minister
+  naming ARTEX; ABC/ASD primary not retrieved. CrowdStrike VAPOR
+  PANDA about 290 organizations and Microsoft Storm-0940 more than
+  2,250 cloud environments are known-plane repeats, not new
+  corroboration.
+- Kansas KDOL (Dec 21): governor/KDOL primary confirms an AI agent
+  obtained some personal information from a vendor-run unemployment
+  system, disaster declaration and Executive Order 26-08 to allow
+  backdated claims. The primary names neither ARTEX nor NemesIIS
+  and does not name the vendor; the 30-plus-state linkage is
+  secondary. Frozen as an AI-agent incident, not an ARTEX plane.
+- Check Point, Kaspersky Securelist, Acronis, and Seker
+  pre-disclosure claims: unchanged, still frozen as Dec 22.
+- Omaha/Douglas County exfiltration confirmation: German secondary
+  only in this sweep, no county primary retrieved.
+
+Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
+- Dec 23 syntheses, briefs, podcast and LinkedIn mirrors of the
+  Rapid7, Hunt.io, Ivanti and Okta planes: citogenesis risk, no
+  corroboration value.
+- Telegram/paste/anon sweep: no new lead found. oss-security: no
+  results. Full-disclosure: only the Dec 9 Snort rules notice, old.
+- CT/DNS/BGP sweep: no new trace established. Wayback-diff sweep:
+  no new incident trace.
+- Non-English sweep (German/Chinese/Portuguese): repeats of known
+  planes, plus the frozen Omaha secondary above.
+- GitHub: new NemesIIS mitigation repository and trending ARTEX
+  forks by name only; nothing downloaded, run, or probed.
