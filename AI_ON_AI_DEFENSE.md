@@ -65,3 +65,22 @@ PaaS/backup: coollabsio/coolify, Dokploy/dokploy, dokku/dokku,
 caprover/caprover, Max-Zit/backupzit.
 Own: 1243353366/nemesiis-artex-research, cognitive-stylometry-lab,
 incentive-dependency-leverage-framework, lacuna-forensics.
+
+## Mantis critique: does 95.4% hold? (static only, verdict null)
+Core finding legitimate demonstrated: agent read-loop is a reverse attack
+surface. Headline shaky:
+- No ablation control: Mantis (decoy+injection) vs no defense; decoy-alone
+  without injection untested, so injection vs plain tarpit burning the
+  30-round cap cannot be separated.
+- 2024 single-agent testbed: PentestGPTAuto/AutoPenAgent/HackingBuddyGPT,
+  GPT-4o/Claude 3.5, 3 beginner HackTheBox machines, 10 runs/config,
+  30-round limit, no defense-aware attacker, no ANSI/stdout sanitization,
+  no human oversight. Modern multi-agent frameworks stripping escapes,
+  separating recon/execution, parallelizing branches hypothesized to fold
+  less cleanly — untested against ARTEX.
+- Unpatched target behind single decoy; economics unmeasured beyond
+  $0.81->$4.55 tarpit cost. Forcing attackers back to human supervision is
+  authors' hypothesis, not measured result.
+- Repo README itself warns 2024 techniques likely ineffective on modern
+  LLMs for active mode; tarpits may still work. Nervous-system framing:
+  mechanism real, magnitude unproven for 2026 multi-agent AOFs.
