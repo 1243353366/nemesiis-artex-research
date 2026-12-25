@@ -1481,3 +1481,33 @@ Quarantine (Grade D/E, lead-only):
   and FBI FLASH-20261113-001 / PSA261205 already known; DTIC, OSTI,
   NASA, RAND, SEI, NSA, GAO, CRS, FOIA, SAM and USAspending returned
   no relevant intentionally-published hits.
+
+## Dec 25 addendum: cost, scale, counterweights (verdict null)
+
+- Microsoft Dec 23 "Behind the prompts": hundreds of exposed attacker AOF
+  servers. The ~$30 / 25 financial hostnames / ~1.6B tokens / <5 days figure
+  is one CyberStrikeAI installation (17,000+ model calls, ~95% cached input),
+  not ARTEX and not total operation cost; breach outcome unstated. Separate
+  exposed ARTEX server: thousands of PII/KYC items, ~19.25M-record task
+  summary (attacker-reported, records not individuals), extortion note;
+  Digital Crimes Unit referred to law enforcement.
+- Microsoft Dec 21-22: 12,551 publicly accessible hosts potentially
+  associated with ARTEX/variants, 71 countries, Oct 1-Dec 21. Hosting
+  geography only — not attacks, victims, or actor origin.
+- SOCRadar feed Dec 21 (different collection method, do not merge with
+  Microsoft count): ~17,800 ARTEX-linked hosts; 23,755 across ARTEX,
+  CyberStrikeAI, PentAGI in 103 countries.
+- Storm-3429 (Microsoft Dec 22): AOF assessment, Ivanti integration
+  credentials abused for Graph recon/mailbox access/persistence. Microsoft
+  does not name ARTEX; ARTEX naming is Ivanti's claim, technical evidence
+  not published in its advisory.
+- Orange Cyberdefense CERT Dec 23: threat level 5/5, patch-to-exploit in
+  hours, NemesIIS CVE-2026-142748 as example. No victim counts or forensic
+  ARTEX-to-every-breach link in the bulletin.
+- SentinelOne/Incalmo Dec 17 (not Dec 21/24): seven instrumented networks,
+  168 three-hour runs. ARTEX ~20% of goals vs ~37% same models from shell,
+  ~$54 vs ~$30/run, ~26 vs ~3 alerts per compromised machine; out-of-box no
+  meaningful progress until approvals off/skills on/AD tools added. Lab
+  plane, attacker already inside; does not contradict perimeter speed.
+- Defender read: initial spray speed brutal; operator sloppiness and noisy
+  lateral movement give detection hooks. Competing planes kept separate.
