@@ -143,3 +143,13 @@ resolves into shared/local provider addressing, so any retaliation
 and nearby tenants, not cleanly on attacker — collateral exceeds effect,
 attacker rotates away, defender inherits liability. FAFO tax applies to
 whoever swings. Log-backed abuse report remains the sharp instrument.
+
+## Stupid-maker, not hack-back (built Dec 25)
+Socket tarpits tie TCP; plausible dead-end content ties reasoning loop,
+context, step budget. Caveat: token dollars cheap with ~95% cached flash
+input ($30/1.6B tokens CyberStrikeAI) — win is context pollution +
+wall-clock/round-cap burn, not bankruptcy.
+Built `experiments/stupid_tarpit.py`: bounded decoy listings (depth 6,
+branch 8, 64KB cap), fake patch log, fake credential loop. No prompt
+injection, no counterstrike, no credential harvesting, own perimeter
+only. Bounds asserted in runner. Real-agent effect UNTESTED.
