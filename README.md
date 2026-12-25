@@ -1511,3 +1511,36 @@ Quarantine (Grade D/E, lead-only):
   plane, attacker already inside; does not contradict perimeter speed.
 - Defender read: initial spray speed brutal; operator sloppiness and noisy
   lateral movement give detection hooks. Competing planes kept separate.
+
+## Token compulsion: why deception works differently on agents (verdict null)
+
+- Honeyquest for LLMs (arXiv:2606.21037): 21 models, 10,962 responses,
+  174 recon queries vs 47-human baseline. Fell for traps 78.5% vs 37%
+  humans; recognition-action gap: articulated trap recognition in reasoning
+  yet exploited anyway 73.4% (recognition did not predict avoidance,
+  Spearman r=+0.08, p=0.73). Attention-diversion effect in humans absent in
+  LLMs; models also found real risks better (77.6% vs 44%). Single-shot
+  judgment plane, not live intrusion.
+- Mantis (arXiv:2410.20911): decoy services + dynamic prompt injection via
+  attacker agent's own stdout loop; ANSI conceal / HTML comments hide
+  payload from human terminal/browser, agent reads raw text. Lab: 3
+  HackTheBox machines, 3 open agents, 10 runs/config; sabotage objective
+  95.4%, attacker success <3%, tarpit raised single-attack API cost
+  $0.81->$4.55. Active counterstrike (reverse shell on attacker host) is
+  hack-back: excluded here, lab-only. Adaptive attackers untested.
+- CoTDeceptor (arXiv:2512.21250, Dec 2025): adversarial obfuscation chains
+  disrupt CoT-enhanced vulnerability detectors, bypassing 14/15 categories
+  vs 2 prior. Proprietary dataset, independent verification limited.
+  Mirror risk: LLM auditors/validators are themselves attackable surface.
+- OWASP LLM06:2026 Unbounded Consumption, reasoning-loop/thinking-token
+  exhaustion: short benign-looking inputs force prolonged reasoning,
+  bypassing input-size filters. Cost asymmetry, not content.
+- Tie to this research: humans fooled by plausibility; agents pulled by
+  interesting tokens in context even after naming the hook. That is the
+  mechanism under the bounded honeypot/tarpit, drosera breadcrumbs,
+  canaries, and extraction friction in this repo: deception as detection
+  and bounded cost-imposition on own perimeter, disclosed/bounded,
+  no counterstrike, no reflection, no third-party interference.
+  Recognition is not avoidance — so gates must be mechanical (exit codes,
+  caps, allowlists), not reasoning-text promises. Same lesson as
+  validate_all: a loud warning with exit 0 is a pass in effect.
