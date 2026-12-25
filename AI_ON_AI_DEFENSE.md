@@ -95,3 +95,22 @@ surface. Headline shaky:
   RedHerring (arXiv:2609.35909) — proper baselines, newer models, and
   RedHerring measures warned-agent condition (still 37.2% reduction).
   Weight those over Mantis headline for ARTEX-era claims.
+
+## Cloud architecture vs Mantis assumptions (hypothesized, static)
+Active counterstrike assumes persistent OS shell + human terminal behind
+probe. Modern cloud rarely provides either. Architectural analysis, not
+field-tested against ARTEX operators:
+- Cloudflare Workers/proxy: worst fit. V8 isolates, no OS shell/raw
+  sockets, edge masks origin. Defender surface shifts to HTTP/JA4
+  fingerprinting + abuse portal.
+- AWS Lambda/Fargate/EC2: ephemeral IAM-scoped compute, egress rules kill
+  single-fragile-box assumption. Defender upside: ASN attribution,
+  Trust & Safety abuse pipeline.
+- Render PaaS: ephemeral containers, no interactive shell; metered
+  compute-hour quotas mean passive tarpit/verification-budget drain
+  (RedHerring model) hurts via runtime/billing clock.
+- UpCloud VPS: closest to persistent-Linux assumption, operators still
+  headless API/log driven. Hack-back vs throwaway VPS: same legal
+  liability, zero lasting gain. Excluded regardless.
+Conclusion: passive bounded cost-imposition survives cloud shift;
+active counterstrike does not, technically or legally.
