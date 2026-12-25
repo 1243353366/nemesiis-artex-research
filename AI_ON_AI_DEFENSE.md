@@ -130,3 +130,16 @@ Irony operational: exposed ARTEX operators effectively shelled themselves
 to investigators/government via open servers, transcripts, configs
 (Microsoft Dec 23 law-enforcement referral, SOCRadar five servers).
 Poor opsec did what hack-back claims to do, legally, by evidence.
+
+## Opsec collapse as mechanism (operational/hypothesized)
+Microsoft needed no exotic counterstrike: operators left ARTEX consoles
+public with prompts, API keys, stolen data — evidence gift to law
+enforcement. Cheap disposable cloud/tunnels lower skill floor: five-minute
+spin-up, skipped console auth, no egress hygiene, agent logs credentials
+and mistakes in plain text. Speed advantage trades away opsec first.
+Flaw in cloud-callback shells, architectural: callback/help traffic
+resolves into shared/local provider addressing, so any retaliation
+(illegal, excluded, not instructed here) lands on shared infrastructure
+and nearby tenants, not cleanly on attacker — collateral exceeds effect,
+attacker rotates away, defender inherits liability. FAFO tax applies to
+whoever swings. Log-backed abuse report remains the sharp instrument.
