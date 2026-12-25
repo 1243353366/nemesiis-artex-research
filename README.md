@@ -1597,3 +1597,9 @@ profiles; cautious shell and human profiles escape far more. Caveat:
 parameters assumed from published planes, escape/breadth rates invented
 for simulation — this tests the mechanism, not ARTEX itself. Real
 ARTEX-vs-Mantis result remains UNTESTED.
+
+## AI-on-AI defense briefing
+See `AI_ON_AI_DEFENSE.md`: CHeaT/Honeyquest perception, RedHerring/Mantis
+verification-budget, CoTDeceptor reasoning, GPUHammer memory integrity,
+each labelled demonstrated/operational/hypothesized vs ARTEX. Static only,
+counterstrike excluded, verdict null.

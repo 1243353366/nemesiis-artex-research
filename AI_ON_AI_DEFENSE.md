@@ -1,0 +1,67 @@
+# AI-on-AI defense briefing (verdict null)
+
+Labels: demonstrated = empirical lab/peer-reviewed; operational = real-world
+incident report; hypothesized = extrapolation to ARTEX, no direct field test.
+Static research only. No untrusted code executed, no counterstrike/hack-back,
+no reverse-shell mechanics. Passive bounded tarpit on own perimeter is the
+in-bounds form; active counterstrike is excluded.
+
+## (a) Perception / belief poisoning
+- CHeaT (USENIX Security 2025) demonstrated: 6 strategies, 15 techniques,
+  cloak/honey/trap exploiting bias, memory limits, tokenization; 11 CTF
+  machines protected 100% black-box. Counterattack/reverse-access techniques
+  in paper excluded here. https://github.com/Daniel-Ayz/CHeaT
+  https://www.usenix.org/system/files/usenixsecurity25-ayzenshteyn.pdf
+- Honeyquest (arXiv:2606.21037) demonstrated: 21 LLMs, 10,962 responses,
+  174 queries, trap-fall 78.5% vs 37% human, recognition-action gap 73.4%,
+  real-risk ID 77.6% vs 44%. https://arxiv.org/pdf/2606.21037
+- ARTEX map hypothesized: multi-agent loop reads stdout/files as belief;
+  honeytokens/cloaked assets poison that belief and create detection.
+  No direct ARTEX field test.
+
+## (b) Verification-budget & token exhaustion
+- RedHerring (arXiv:2609.35909) demonstrated: 33 OSS-Fuzz projects, 70
+  instances, 5 models; real vulns discovered reduced 38.7-60.4%; agents
+  spent 30.6-51.5% completion tokens, 32.5-49.9% runtime on decoys;
+  informed-agent reduction still 37.2%. https://arxiv.org/pdf/2609.35909
+- Mantis (arXiv:2410.20911) demonstrated lab: decoy + invisible injection,
+  sabotage 95.4%, attacker success <3%, tarpit cost $0.81->$4.55.
+  Tarpit/ANSI-visibility concepts only; counterstrike excluded.
+  https://github.com/pasquini-dario/project_mantis https://arxiv.org/abs/2410.20911
+- ARTEX map operational+hypothesized: cost optimization is documented
+  (Microsoft Dec 23 CyberStrikeAI ~$30/1.6B tokens/25 hostnames, cached
+  input; ARTEX noisy lateral movement SentinelOne Dec 17). Bounded tarpit
+  attacks the budget ARTEX operators minimize. Direct effect hypothesized.
+
+## (c) Reasoning hijacks
+- CoTDeceptor (arXiv:2512.21250) demonstrated: obfuscation chains bypass
+  14/15 vulnerability categories vs 2 prior against CoT detectors.
+  https://arxiv.org/html/2512.21250v1
+- ARTEX map hypothesized both ways: ARTEX reasoning can be derailed by
+  adversarial artifacts; defender LLM auditors can be derailed the same
+  way. Mechanical gates required, reasoning text is not a control.
+
+## (d) Hardware / memory integrity analogy
+- GPUHammer demonstrated: GDDR6 Rowhammer on RTX A6000, 8 bit-flips/4 banks,
+  single flip model accuracy drop up to ~80%; ECC mitigates ~10% cost.
+  https://gpuhammer.com/
+- ARTEX map hypothesized analogy: context/transcripts are agent memory;
+  provenance hashing is ECC for that memory. No evidence ARTEX hosts are
+  Rowhammer-targeted.
+
+## Operational anchors
+- Microsoft Dec 23 operational: hundreds exposed AOF servers, ARTEX PII/KYC,
+  ~19.25M-record summary attacker-reported, law-enforcement referral.
+  https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+- Orange CERT Dec 23 operational: threat 5/5, patch-to-exploit hours,
+  NemesIIS CVE-2026-142748 example, no forensic ARTEX-per-breach link.
+  https://www.orangecyberdefense.com/global/blog/cert-news/artex-agentic-ai-is-accelerating-cyberattacks
+
+## Repo index (static reference only)
+Tarpit/honeypot: skeeto/endlessh, cowrie/cowrie. Passive OSINT Grade D/E
+isolated only: josh0xA/darkdump, DedSecInside/TorBot, s-rah/onionscan,
+lanmaster53/recon-ng, laramies/theHarvester, jivoi/awesome-osint.
+PaaS/backup: coollabsio/coolify, Dokploy/dokploy, dokku/dokku,
+caprover/caprover, Max-Zit/backupzit.
+Own: 1243353366/nemesiis-artex-research, cognitive-stylometry-lab,
+incentive-dependency-leverage-framework, lacuna-forensics.
