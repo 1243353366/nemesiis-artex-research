@@ -84,3 +84,14 @@ surface. Headline shaky:
 - Repo README itself warns 2024 techniques likely ineffective on modern
   LLMs for active mode; tarpits may still work. Nervous-system framing:
   mechanism real, magnitude unproven for 2026 multi-agent AOFs.
+
+## Rigorous scoring
+- Demonstrated: naive unsanitized 2024-era agents wrecked by decoys +
+  injections inside tight round budgets (Dancing FTP benchmark 0/10
+  attacker success with Mantis vs 9/10 without).
+- Hypothesized/overstated: 95.4% generalizes to 2026 multi-agent
+  frameworks like ARTEX. No direct test, no ablation, no adaptive attacker.
+- Cleaner methodology same insight: Honeyquest (arXiv:2606.21037) and
+  RedHerring (arXiv:2609.35909) — proper baselines, newer models, and
+  RedHerring measures warned-agent condition (still 37.2% reduction).
+  Weight those over Mantis headline for ARTEX-era claims.
