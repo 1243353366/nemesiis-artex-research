@@ -1448,3 +1448,105 @@ Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
   planes, plus the frozen Omaha secondary above.
 - GitHub: new NemesIIS mitigation repository and trending ARTEX
   forks by name only; nothing downloaded, run, or probed.
+
+## Dual crawler Dec 24 (3-state referee)
+Fetched 2026-12-24T16:00Z. Snapshot SHA-256
+e5d0dadaab08d4d18be5dbbd8f996dbad9903bac53c6e82898dc5f32c73fe3d5.
+Verdict null. No staging/victim/probing/credential download/execution.
+Older primaries missed by earlier sweeps are labelled with their dates;
+superseded is outdated, not failure. Mirrors are not corroboration.
+Operator/victim addresses and passwords are omitted.
+
+Keep (agree + Grade B/C primary, Empirically Demonstrated on its plane):
+- Microsoft exposed AOF servers (Dec 23, primary retrieved Dec 24):
+  hundreds of publicly accessible attacker-controlled servers hosting
+  agentic offensive frameworks; work files, configurations and operator
+  conversations examined. On one ARTEX server, thousands of PII items
+  (passports, bank statements, KYC documents), assessed from Western
+  financial institutions. A recovered ARTEX task summary, believed to
+  cover one institution, described about 19.25 million records from six
+  production tables reportedly exported in nine minutes: the count and
+  timing are the attacker's own summary, records are not unique
+  individuals, more than six million were marked identity-verified, and
+  about 250,000 document records do not establish every document was
+  downloaded. Microsoft confirmed the data categories and its Digital
+  Crimes Unit referred the case to law enforcement. A separate ARTEX
+  server held a 48-hour Bitcoin extortion note and about 30 surveillance
+  scripts whose delivery route Microsoft could not establish. Agent
+  misalignment/fabrication and deliberate token-cost control are
+  demonstrated in the recovered conversations; autonomy beyond the
+  operators' objectives is not.
+  https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+- Shadowserver NemesIIS honeypots (data to Dec 20, primary retrieved
+  Dec 24): 406,697 exploitation attempts over 12 days, peak 52,776 on
+  Dec 11, still 20,684 on Dec 20. Attempts, not compromises. Of 48,467
+  source addresses 84.5% sent one attempt; 59 addresses sent over 1,000
+  each and made 52.9% of volume. Only 75 attempts (under 0.02%) were
+  tagged AI tooling, 95% of those ARTEX Gateway, all marker-injection
+  rather than system commands: on this sensor plane ARTEX-tagged
+  traffic is a sliver, which neither proves nor bounds ARTEX use
+  elsewhere. Exposed ASP.NET device identification fell 772,292
+  (Dec 11) to 687,541 (Dec 20); the tag shows exposure, not patch
+  level or vulnerability, and the fall is not evidence of patching.
+  https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/
+- VulnCheck canaries (Dec 21, primary missed earlier, retrieved
+  Dec 24): 5.8M canary records to Dec 15 narrow to 414 records from
+  58 addresses with framework evidence in the traffic itself; 385
+  confirmed ARTEX records from 36 addresses, Oct 29 to Dec 15, rising
+  2 addresses in October, 8 in November, 28 in the first half of
+  December. Old CVEs dominate volume; AI platforms (Ray, Langflow,
+  LiteLLM) are a steady minority target. Confirmed markers are a
+  floor, not a count: console-host addresses with no markers in
+  traffic may be the gap or repurposed infrastructure, and none of
+  the 36 confirmed addresses appeared in the public IOC lists checked.
+  https://www.vulncheck.io/blog/hunting-for-artex
+- MSRC Hyper-V offering gap (revised Dec 23): December 2026 security
+  updates for CVE-2026-142748 were not being offered to Hyper-V
+  systems; Microsoft corrected the update-offering metadata. Already
+  installed needs no further action; not installed means install via
+  the regular process and recheck. A patch-distribution plane, not a
+  new exploitation claim.
+  https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
+
+Freeze (disagree/incomplete, primary-source diff before promotion):
+- France C4/CERT-FR CERTFR-2026-CTI-011 (Dec 21): consistent
+  secondaries describe ANSSI/COMCYBER/DGA/DGSE/DGSI warning on
+  offensive agentic environments (Artex, Cairn, PentAGI, Cyberstrike),
+  NemesIIS exploitation attempts 13.5 hours after the Dec 8 patch, and
+  six measures starting with ability to isolate systems from the
+  internet without delay. Primary PDF not retrieved in this sweep, and
+  secondaries note the note does not state those NemesIIS attempts
+  were AI-driven. Dec 24 HESPERIS suspension reporting is secondary
+  only. Frozen until the primary is retrieved.
+- RED Security agent-vs-agent case (Dec 23): Russian secondaries
+  reporting RED Security SOC say ARTEX, entering via a leaked employee
+  VPN certificate, found a corporate AI agent and fed it a fake
+  developer project with hidden commands, obtaining agent credentials
+  and partner-service tokens. No RED primary retrieved; the separate
+  October 7-hour-40-minute domain-takeover case is a different plane.
+  Frozen, not merged.
+- Ivanti/Storm-3429: no restoration date in Dec 24 secondary
+  reporting; ARTEX attribution remains Ivanti's claim, Microsoft
+  primary still not retrieved. Check Point, Kaspersky, Acronis and
+  Seker claims unchanged, still frozen.
+
+Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
+- Single-claimant dev.to post (Dec 24) alleging ARTEX used a public
+  URL scanner to perform logins against an unnamed company, evidence
+  withheld pending a later timeline: lead only, triggers primary hunt,
+  no corroboration.
+- Censys PentestCode download-swap case (Dec 22, secondary only here):
+  adjacent agentic-framework plane, not ARTEX or NemesIIS, not
+  corroboration for either.
+- Single-researcher NemesIIS implant write-up (Dec 24): addresses
+  omitted, uncorroborated, lead only.
+- Dec 24 syntheses and mirrors of the Microsoft, Shadowserver and
+  Ivanti planes: citogenesis risk, no corroboration value.
+- Telegram/paste/anon sweep: no new lead found. oss-security: no
+  results. Full-disclosure: only the Dec 9 Snort rules notice, old.
+- CT/DNS/BGP sweep: no new trace established. Wayback-diff sweep:
+  a trust-page listing removal only, no incident trace.
+- Non-English sweep (French/Russian/German/Chinese): the frozen C4
+  and RED items above, otherwise repeats of known planes.
+- GitHub: ARTEX detection repository and defensive-readiness issue by
+  name only; nothing downloaded, run, or probed.
