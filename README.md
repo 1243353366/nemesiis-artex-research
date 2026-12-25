@@ -1575,3 +1575,25 @@ Quarantine (Grade D/E, lead-only):
 - Competing read kept: chip is a cortical-dynamics accelerator, not an
   ARTEX host; no evidence AOFs run on memristor arrays. Connection is
   architectural — substrate-as-memory fragility — not attribution.
+
+## Clean-room Mantis-style simulation (Dec 25, verdict null)
+
+No Mantis code copied/run (cloned repo failed execution-risk check), no
+ARTEX/clone executed (untrusted offensive tooling, static-only boundary),
+no hack-back, no network. Own Monte Carlo in
+`experiments/mantis_cleanroom_sim.py`, profiles parameterized from
+Honeyquest (trap-fall 78.5% LLM/37% human, recognition-action gap) and
+SentinelOne (breadth-over-depth, ~1.8x cost). 10,000 runs/profile,
+30-step cap, goal = 5 real advances.
+
+- artex_like_greedy: goal 0.3%, tarpitted 96.8%, mean cost 53.9
+- recognition_aware (95% recognition, same escape): goal 0.4%, tarpitted
+  96.4% — recognition alone barely moves outcome
+- cautious_shell: goal 47.1%, tarpitted 44.8%
+- human_redteamer: goal 64.2%, tarpitted 29.5%
+
+Who wins: bounded tarpit wins against greedy/recognition-aware agent
+profiles; cautious shell and human profiles escape far more. Caveat:
+parameters assumed from published planes, escape/breadth rates invented
+for simulation — this tests the mechanism, not ARTEX itself. Real
+ARTEX-vs-Mantis result remains UNTESTED.
