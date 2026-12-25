@@ -1544,3 +1544,34 @@ Quarantine (Grade D/E, lead-only):
   Recognition is not avoidance — so gates must be mechanical (exit codes,
   caps, allowlists), not reasoning-text promises. Same lesson as
   validate_all: a loud warning with exit 0 is a pass in effect.
+
+## Substrate is the memory: in-memory compute meets ARTEX (verdict null)
+
+- Peking University / Shanghai Institute of Microsystem and Information
+  Technology, CAS, Science July 2026 (DOI 10.1126/science.aee6277):
+  40nm phase-change memristor chip, 0.28mm2 compute-in-memory array,
+  weights mapped to conductance states, matrix ops in same array, no
+  von Neumann shuttle; conductance drift (usually a defect) used as the
+  dynamical mechanism. 50.38x-478.18x vs NVIDIA A100 on cortical surface
+  reconstruction only — niche workload, not general-purpose replacement;
+  3.82x-36.27x vs ASICs, 11.75x-24.73x less power.
+- GPUHammer (USENIX Security 2025): first Rowhammer on discrete GPU,
+  8 bit-flips across 4 GDDR6 banks on RTX A6000, single flip degrading
+  model accuracy up to ~80%. ECC mitigates at ~10% inference cost.
+  No flips shown on A100 HBM2e in that work — memory type matters.
+- ARTEX connection, mechanism not metaphor: an agent's context window is
+  its working memory and its compute substrate at once. Prompt injection,
+  decoy stdout, honeytokens, and transcript poisoning do not argue with
+  the agent from outside; they rewrite what it computes with, the way
+  reconsolidation rewrites a memory by reactivating it. Exposed ARTEX
+  servers proved the inverse: conversations/configs/work files left in
+  the substrate became the forensic record (Microsoft Dec 23, SOCRadar).
+- Fragility scales with coupling. Separate memory/compute gave defenders
+  checkpoints: logs, hashes, ECC, provenance. In-memory/neuromorphic
+  designs and long-context agents both erode that separation, so
+  integrity has to be re-added deliberately: snapshot SHA-256, verdict
+  null intake, independence groups, mechanical gates, bounded tarpits.
+  Provenance is ECC for agent memory.
+- Competing read kept: chip is a cortical-dynamics accelerator, not an
+  ARTEX host; no evidence AOFs run on memristor arrays. Connection is
+  architectural — substrate-as-memory fragility — not attribution.
