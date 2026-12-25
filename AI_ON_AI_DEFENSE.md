@@ -114,3 +114,19 @@ field-tested against ARTEX operators:
   liability, zero lasting gain. Excluded regardless.
 Conclusion: passive bounded cost-imposition survives cloud shift;
 active counterstrike does not, technically or legally.
+
+## Bottom line: passive + paperwork beats counterstrike
+Across Cloudflare/AWS/Render/UpCloud, passive tarpits, token/compute
+exhaustion, and log-backed abuse reports outperform Mantis active model:
+identical effect whether traffic comes from V8 isolate, Lambda, PaaS
+container, or VPS, none of the legal blowback.
+Shared-infrastructure collateral: one cloud egress/edge IP fronts
+thousands of unrelated customers/defenders/services. Attacking that IP
+(illegal, excluded) hits victim and help alike, barely dents an attacker
+who rotates endpoint/IP in seconds. Clean log evidence — timestamps,
+request IDs, headers, URIs — to provider abuse team pins the tenant
+account instead of the whole block. Truth plus paperwork.
+Irony operational: exposed ARTEX operators effectively shelled themselves
+to investigators/government via open servers, transcripts, configs
+(Microsoft Dec 23 law-enforcement referral, SOCRadar five servers).
+Poor opsec did what hack-back claims to do, legally, by evidence.
