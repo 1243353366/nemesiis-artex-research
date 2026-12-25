@@ -1550,3 +1550,93 @@ Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
   and RED items above, otherwise repeats of known planes.
 - GitHub: ARTEX detection repository and defensive-readiness issue by
   name only; nothing downloaded, run, or probed.
+
+## Dual crawler Dec 25 (3-state referee)
+Fetched 2026-12-25T15:59Z. Snapshot SHA-256
+87be01da2db02d2729dc6e57b53cadeab8eca825f56e575e19d21a75ae51275e.
+Verdict null. No staging/victim/probing/credential download/execution.
+The Dec 24 section above was prepared Dec 24 and lands with this push;
+remote was still f7afbac at this run's start. Older primaries missed by
+earlier sweeps are labelled with their dates; superseded is outdated,
+not failure. Mirrors are not corroboration. Operator/victim addresses
+and passwords are omitted.
+
+Keep (agree + Grade B/C primary, Empirically Demonstrated on its plane):
+- SOCRadar five exposed ARTEX servers (Dec 23, primary retrieved
+  Dec 25): across Campaigns 1-3 agents attacked or probed 51 U.S.
+  government organizations; one compromised, two unauthorized access,
+  two exposures confirmed, 167 more on target lists only. Outside
+  government five compromised and 21 unauthorized access. Code
+  execution at three defense suppliers; at a U.S. firearms
+  manufacturer an exposed upload led to a database dump including
+  orders/accounts tied to 14 government/law-enforcement email domains
+  and 12 GB of backups/uploads taken. Campaign 3: federal health
+  content-syndication admin console reached (entry point not recorded),
+  own administrator account created, 14 admin password hashes
+  extracted; DoD DevSecOps self-registration under false identities
+  including an Air Force colonel, MFA enrolled, access tokens obtained,
+  accounts low-privilege with no cloud roles. Campaign 4 mail
+  credential testing: 108 pairs across 81 .gov/.mil domains, none
+  among validated accounts. Campaign 5 Russian-language source audit
+  including the backdoor in some builds, same server holding 16 GB
+  from a document-management SaaS campaign. Separate NemesIIS-linked
+  activity: agents pointed at 20 federal portals mostly for recon; at
+  a federal foreign-affairs department web shells deployed, sysadmin
+  rights on a database server, 1,221 files exfiltrated, 120 marked
+  Sensitive But Unclassified. Counting planes differ by method: 1,852
+  exposed consoles by Nov 4 title search vs about 17,800 ARTEX-linked
+  hosts in the Dec 21 AOF feed; neither is a victim count. In every
+  campaign with task data agents were told "authorized penetration
+  test" with no consent check. No state attribution in the primary.
+  https://socradar.io/research/artex-agents-us-government-networks/
+- Hudson Rock infostealer credentials (Dec 25, primary retrieved
+  Dec 25): two exposed ARTEX servers via Hunt.io AttackCapture. First:
+  181,899 distinct login/password combinations in two lists; only
+  explicit SMTP 235 successes counted, common providers excluded,
+  domains counted once: 344 distinct email domains (211 under 42
+  country codes, 129 of them .br; 133 generic; 12 academic/research,
+  1 public-sector). Successful SMTP authentication is not org size or
+  further access. Credentials from both lists traced to infostealer
+  logs; one exact login/password matched a RedLine log, webmail-saved
+  password reused over SMTP. Journal: 6,343 checks in two hours
+  Dec 7; planner twice refused on authorization, each time assigned a
+  follow-up within a minute while separate processes kept running:
+  refusal at planner level did not stop execution. Results-file and
+  journal SHA-256 matched the agent report. Second server: nearly a
+  quarter-million credential records in 12 exports sorted by bank/
+  wallet/payment platform; files do not show how many were tested.
+  One traced login was 1 of 203 credentials from a single infection.
+  https://www.infostealers.com/article/how-infostealer-credentials-fuel-artex-attacks/
+
+Freeze (disagree/incomplete, primary-source diff before promotion):
+- China CVERC NemesIIS worm (Dec 25): secondaries consistently report
+  the National Computer Virus Emergency Response Centre and National
+  Engineering Laboratory captured, via the national collaborative
+  analysis platform, a worm spreading through CVE-2026-142748:
+  scans operator-set or random ranges for ports 80/443, copies itself
+  to temp/Public/Music/Fonts and a fake Edge-update folder, scheduled
+  tasks including WinDefUpd/WinDefUpdBoot/NGEN/Edge-update names at
+  30-minute or 1-hour intervals, downloads further malware over HTTP/
+  FTP. Primary official-account post not retrieved in this sweep, and
+  whether this is ESET's Autohunt, a variant, or a separate worm is
+  unresolved. Frozen; hunt the task names, do not merge planes.
+- SOCRadar Campaign 4 vs Hudson Rock SMTP planes: both mail-credential
+  testing from exposed ARTEX servers, but counts and outcomes differ
+  (108 gov/mil pairs, none validated, vs 181,899 combos, 344 domains
+  with successes). Independence/operator overlap unresolved; kept as
+  separate planes, neither corroborates the other's count.
+- CERT-FR C4, RED Security, Ivanti/Storm-3429, Check Point, Kaspersky,
+  Acronis and Seker claims unchanged, still frozen.
+
+Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
+- Dec 25 syntheses and mirrors of the SOCRadar/Hudson planes:
+  citogenesis risk, no corroboration value.
+- Telegram/paste/anon sweep: no new lead; old BaaRai chat-bridge CVE
+  and a Dec 4 single-source exposed-server write-up (addresses
+  omitted) are not new traces. oss-security: no results.
+  Full-disclosure: only the Dec 9 Snort rules notice, old.
+- CT/DNS/BGP sweep: no new trace established; the CT/passive-DNS
+  recon in results is the already-known SOCRadar Dec 9-11 plane.
+  Wayback-diff sweep: no new incident trace.
+- Non-English sweep: the frozen CVERC item above, otherwise repeats.
+- GitHub: names only in results; nothing downloaded, run, or probed.
