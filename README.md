@@ -14,7 +14,7 @@ Date: 2026-12-19
 ## Contents
 - [NemesIIS / ARTEX — defensive research report](#nemesiis--artex--defensive-research-report)
 - [Verified incident core](#verified-incident-core)
-- [Corrections](#paste-corrections)
+- [Corrections](#corrections)
 - [Code findings (static, file:line in full agent reports)](#code-findings-static-fileline-in-full-agent-reports)
 - [AI quirks measured](#ai-quirks-measured)
 - [Defensive keepers](#defensive-keepers)
