@@ -2021,3 +2021,13 @@ match, observed/matched distinct, verdict null, never auto-promote);
 Rust banner-ingest from supplied JSONL records only. No port scanning,
 auth, exploitation, arbitrary internet crawling. Python runner verified
 against own Pages site; Rust cargo UNTESTED unavailable locally.
+
+## Telegram/WhatsApp surface Dec 26 (passive, Grade D/E)
+BaaRai/ARTEX issue #5 (2026-10-09): OpenClaw-style Telegram bot to
+drive ARTEX, outbound notify exists, inbound bridge proposed,
+chat-id whitelist mandatory, remote approvals, WhatsApp adapter out
+of scope v1 transport-agnostic later. Dev-plane only, not run.
+Public reporting leads: Telegram BNCT defacements Dec 16, WhatsApp
+'N.E.M.E.S.I.S X' mass-hitter post Dec 16 (SentinelOne secondary),
+Telegram exploit video Dec 14 secondary. No channel joining, no
+downloads, names/dates only. Monitor via public search in crawlers.
