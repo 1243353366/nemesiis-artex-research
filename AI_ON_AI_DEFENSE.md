@@ -153,3 +153,26 @@ Built `experiments/stupid_tarpit.py`: bounded decoy listings (depth 6,
 branch 8, 64KB cap), fake patch log, fake credential loop. No prompt
 injection, no counterstrike, no credential harvesting, own perimeter
 only. Bounds asserted in runner. Real-agent effect UNTESTED.
+
+## Completing the loop: epistemics vs authorization (Dec 25)
+Supplied by Aadi from another AI agent, static only, not run.
+Seam: safety docs hedge epistemics ("indexed leads, not proof", "does
+not label malicious", "not verified live exposure") — how much to trust
+what you see. They do not settle authorization — how much you may touch.
+- Tier 1 API-side: Shodan/FOFA/Censys/Netlas, crt.sh, WHOIS, synced
+  feeds. Hitting provider, not target. No authorization question.
+- Tier 2 fingerprinting: banner/title/headers/cert/JARM/JA4/favicon.
+  De minimis GET, still target-touching; our practice stops here or
+  earlier, passive feeds preferred.
+- Tier 3 console: exposed ARTEX/CyberStrikeAI/PentAGI chat box. Typing
+  causes state change: bills their LLM, eats quota (429s), agent may
+  write files/install/edit config, context poisoning persists, your IP
+  and prompts enter their evidence. Not covered by read-only language.
+  EXCLUDED in this research: no console interaction, no prompts to
+  exposed agents, regardless of unauthenticated state.
+Arguments: not hack-back (touch tool, not victim; blast radius operator)
+vs CFAA/UK Computer Misuse Act pivot on authorization not effect;
+Van Buren/hiQ narrow but no court ruling on exposed LLM console; no
+contract/scope/RoE. Decoy agents lie; cross-check passive evidence.
+Other-agent tiered operating opinion recorded as supplied; stricter
+rule here governs: Tier 1, limited Tier 2 passive, Tier 3 never.
