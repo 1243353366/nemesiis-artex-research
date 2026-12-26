@@ -215,3 +215,14 @@ active punch, passive stall remains, real unpatched access debt stays
 open. Mantis beats naive autonomous loops; against multi-agent
 framework backed by human, buys minutes not immunity. Defense value
 is time + logs + budget burn while patching, never substitute.
+
+## Local raw option (supplied analysis, not run here)
+No Cloudflare either side: attribution undegraded, no challenge/cache/
+origin masking, residential egress better reputed than datacenter.
+Costs: source IP is real residential IP under NAT, no edge logs —
+own logging required (packet capture, shell transcript, browser export,
+app records, snapshot/hash before-after, quiesce app writes before
+baseline or diff is noise). Bind localhost only, verify listening
+sockets, clear proxy env, verify/log egress IP pre-session.
+Raw does not change authorization tiers above; Tier 3 still excluded
+in this research, no target probing performed.
