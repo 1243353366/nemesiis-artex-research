@@ -2097,3 +2097,9 @@ Quarantine (both Grade D/E, lead-only):
 - Telegram/paste/anon: no new lead. oss-security: none.
   Full-disclosure: Dec 9 Snort notice only, old. CT/DNS/BGP/Wayback:
   no new trace established. Non-English: SOCRadar repeats only.
+
+## Audit fixes Dec 26
+research_crawler rejects DTD/ENTITY before XML parse, URL output
+escaped; honeypot query LIMIT 1000; validate verdict aligns spec
+(null/hypothesized/demonstrated/disputed/retracted). Decision Receipt
+override_by/lock_expires_utc not yet committed, pending schema.

@@ -27,6 +27,6 @@ async def tarpit(path:str,request:Request):
 @app.get("/")
 def dash():
  try:
-  c=sqlite3.connect(f"file:{DB}?mode=ro",uri=True);rows=c.execute("SELECT path,ua,dwell FROM events").fetchall();c.close()
+  c=sqlite3.connect(f"file:{DB}?mode=ro",uri=True);rows=c.execute("SELECT path,ua,dwell FROM events LIMIT 1000").fetchall();c.close()
  except Exception:rows=[]
  return PlainTextResponse(f"PROTOTYPE/LOCAL ONLY count={len(rows)} paths={[r[0] for r in rows[:10]]} ua={[r[1] for r in rows[:10]]} dwell={[round(r[2],2) for r in rows[:10]]} robots_ignored={len(rows)} robots_obeyed=unknown")

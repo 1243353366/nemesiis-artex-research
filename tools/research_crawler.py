@@ -12,6 +12,8 @@ def fetch_feed(q):
  if len(data)>MAX_BYTES: raise ValueError('feed exceeds cap')
  return data
 def parse(data):
+ low=data.lower()
+ if b'<!doctype' in low or b'<!entity' in low: raise ValueError('DTD rejected')
  root=ET.fromstring(data); items=[]; seen=set()
  for item in root.iter('item'):
   title=(item.findtext('title') or '').strip(); link=(item.findtext('link') or '').strip()
@@ -36,6 +38,6 @@ def main():
   if c['url'] not in seen: seen.add(c['url']);dedup.append(c)
  ok,fresh=holds_up(dedup,existing);print(json.dumps({'candidates':len(dedup),'fresh':len(fresh),'holds_up':ok,'sample':fresh[:5]},indent=2))
  if ok and a.apply:
-  sec='\n## Auto-crawler additions (corroborated, reported-only)\n'+'\n'.join(f"- {esc(c['title'])} — <{c['url']}>" for c in fresh[:10])+'\nVerdict null.\n'
+  sec='\n## Auto-crawler additions (corroborated, reported-only)\n'+'\n'.join(f"- {esc(c['title'])} — <{html.escape(c['url'],quote=True).replace('>','%3E')}>" for c in fresh[:10])+'\nVerdict null.\n'
   README.write_text(existing+sec,encoding='utf-8');print('appended')
 if __name__=='__main__': main()

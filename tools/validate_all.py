@@ -7,7 +7,7 @@ for p in [root/'sources.json',*sorted((root/'fixtures').glob('*.json'))]:
  entries=data.get('entries',[]) if isinstance(data,dict) and 'entries' in data else data if isinstance(data,list) else [data]
  bad=False
  for e in entries:
-  if not isinstance(e,dict) or any(k not in e for k in REQ) or e.get('evidence_grade') not in ('A','B','C','D','E') or e.get('verdict') is not None or not re.fullmatch(r'[0-9a-f]{64}',str(e.get('snapshot_sha256',''))):bad=True;continue
+  if not isinstance(e,dict) or any(k not in e for k in REQ) or e.get('evidence_grade') not in ('A','B','C','D','E') or e.get('verdict') not in (None,'hypothesized','demonstrated','disputed','retracted') or not re.fullmatch(r'[0-9a-f]{64}',str(e.get('snapshot_sha256',''))):bad=True;continue
   try:datetime.datetime.fromisoformat(str(e['fetched_utc']).replace('Z','+00:00'))
   except ValueError:bad=True
  print(p.name,'SCHEMA FAIL' if bad else 'JSON PASS')
