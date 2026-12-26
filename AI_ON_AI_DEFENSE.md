@@ -236,3 +236,16 @@ Safe version built locally: host-only/internal VM, no bridged, no
 residential egress, zero real credentials/keys, no shared
 folders/clipboard, snapshot before/after wipe. Gap stays, outbound
 none by design.
+
+## Observe vs Verify (supplied, Dec 26)
+Outbound initiation does not authorize destination access; banner/
+metadata routine, auth/restricted/exploit/continue-after-denial
+different legal questions. Terminal ownership = control of origin,
+not authorization over destination. Van Buren narrowed exceeds-access.
+MANTIS (intel workbench: JA4/JARM/cert/banner/favicon/title/ports,
+provider correlation, shared-infra suppression) = Observe.
+This research = Verify: provenance, independence, verdict null.
+Match is not ownership, banner not vulnerability, fingerprint not
+intent. Borrow provider-separated observations, relationship graphs,
+historical snapshots; do not merge trust models. OSINT observation
+enters evidence pipeline unverified until corroborated.
