@@ -176,3 +176,18 @@ Van Buren/hiQ narrow but no court ruling on exposed LLM console; no
 contract/scope/RoE. Decoy agents lie; cross-check passive evidence.
 Other-agent tiered operating opinion recorded as supplied; stricter
 rule here governs: Tier 1, limited Tier 2 passive, Tier 3 never.
+
+## Cloudflare optics vs attribution (supplied, static)
+Optics change, results do not. Edge-fronted console strengthens
+"published to world" story, costs attribution: JARM/JA4/cert/favicon/TLS
+become Cloudflare's, CDN-noise filtering correct, cf-ray/colo locate edge
+not origin. CF-Connecting-IP/X-Forwarded-For still hand real address to
+origin unless stripped. Bot challenges invite headless evasion notch.
+Workers/Pages may have no origin; Tunnel may mean home machine.
+Self-monitoring (quiesce/snapshot/hash/egress log/diff) proves effects
+on you only: "proof I only read", not "proof nothing happened" there.
+Real isolation argument: LLM console response is instruction payload;
+pasting output into another tool-using agent feeds attacker text to
+tools. Snapshot catches callback/file, not poisoned paragraph.
+Edge is not authorization, snapshot is not scope. Past GET, same place,
+better documented, worse attributed. Origin-hunting excluded here.
