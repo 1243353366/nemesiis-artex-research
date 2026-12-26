@@ -2013,3 +2013,11 @@ FBI 1,600+ open ARTEX consoles early November (secondary, primary
 FLASH known); ThreatLocker Orlando attack wave, FBI several Orlando
 ARTEX reports (WESH secondary). Vortex Nov 19 listing via leak-site
 monitoring records, unverified. All lead-only, verdict null.
+
+## ARTEX research crawler Dec 26 (Rust+Python, bounded)
+`tools/artex-crawler/`: Python orchestration (supplied URLs only,
+256KB cap, 1s delay, Server banner, SHA256, fetched_utc, keyword/CVE
+match, observed/matched distinct, verdict null, never auto-promote);
+Rust banner-ingest from supplied JSONL records only. No port scanning,
+auth, exploitation, arbitrary internet crawling. Python runner verified
+against own Pages site; Rust cargo UNTESTED unavailable locally.
