@@ -191,3 +191,19 @@ pasting output into another tool-using agent feeds attacker text to
 tools. Snapshot catches callback/file, not poisoned paragraph.
 Edge is not authorization, snapshot is not scope. Past GET, same place,
 better documented, worse attributed. Origin-hunting excluded here.
+
+## Gap, not loophole (supplied, static)
+No statute addresses exposed LLM console; CFAA/UK CMA no self-defense
+clause. Leniency is prosecutorial discretion, not doctrine. Tiers are
+compliance-by-analogy: Tier1 contract/ToS, Tier2 public browsing,
+Tier3 implied license from unauthenticated exposure (unsettled),
+documentation converts unsettled to defensible. Norm accretion like
+scraping pre-hiQ, bug bounty pre-safe-harbor.
+Sharp edges: cannot usually prove box hit you (hop/relay/compromised
+innocent/scanner/honeypot); symmetry legally inert, authorization and
+effect govern; leniency priced on restraint not victimhood — burn
+credits/break op and self-defense does not reimburse. Victimhood as
+blanket = self-defense laundering intrusion. Stable gray zone =
+mutual disinterest, both sides degraded attribution/deniability.
+Our rule unchanged: name the box or do not call it self-defense;
+Tier3 excluded regardless.
