@@ -1987,3 +1987,21 @@ Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
   no new incident trace established.
 - Non-English sweep: repeats of known planes beyond the frozen
   CVERC, CERT-FR and Bi.Zone items above.
+
+## Orlando Health Dec 26 (victim primary, verdict null)
+Orlando Health updates page: systems taken offline evening Dec 20,
+"actively defending against Artex, an AI-enabled hacking tool";
+Dec 24 MyChart partial, scheduling/refills/bill-pay down; Dec 25
+watermarked paper prescriptions authorized, Epic delivering 400 secure
+Chromebooks, password resets; Dec 26 believes contained, seeking
+consultant clean-bill attestation before Epic restoration planning.
+ERs open, paper charting. Initial access undisclosed, patient-data
+theft neither confirmed nor denied by Orlando Health.
+Three proposed class actions (allegations, none certified): two cite
+Vortex Nov 19 claim 10.91GB/>21,000 files — month before outage,
+unverified by Orlando Health, no public Vortex-ARTEX link established,
+separate plane; third nurse disability/FMLA outage harm.
+SOCRadar Dec 23-24 government/defense findings already recorded above;
+not duplicated here.
+Sources: orlandohealth.com/updates (primary), BleepingComputer/TNW
+secondary Dec 26.
