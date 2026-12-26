@@ -207,3 +207,11 @@ blanket = self-defense laundering intrusion. Stable gray zone =
 mutual disinterest, both sides degraded attribution/deniability.
 Our rule unchanged: name the box or do not call it self-defense;
 Tier3 excluded regardless.
+
+## Match verdict: Mantis vs ARTEX (hypothesized, untested direct)
+ARTEX with minimally attentive operator wins. Strip ANSI escapes,
+quarantine weird tool output, move past tarpit host: Mantis loses
+active punch, passive stall remains, real unpatched access debt stays
+open. Mantis beats naive autonomous loops; against multi-agent
+framework backed by human, buys minutes not immunity. Defense value
+is time + logs + budget burn while patching, never substitute.
