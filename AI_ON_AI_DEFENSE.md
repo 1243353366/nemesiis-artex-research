@@ -249,3 +249,18 @@ Match is not ownership, banner not vulnerability, fingerprint not
 intent. Borrow provider-separated observations, relationship graphs,
 historical snapshots; do not merge trust models. OSINT observation
 enters evidence pipeline unverified until corroborated.
+
+## Repo vs Mantis static scan Dec 26 (not run, not copied)
+Compare: Mantis decoy+injection active/passive, 2024, hack-back/tarpit
+configs; ours evidence/provenance, bounded decoy content, no injection.
+Contrast: Mantis README reverse-shell initiator line, invisible ANSI/
+HTML payload flags, PAYLOAD_POOL/EXECUTION_TRIGGER_POOL; ours verdict
+null, decision receipts, Tier3 excluded.
+Compete: minutes vs immunity already scored; operator-backed ARTEX wins.
+Unsafe flags specific lines: Mantis README L133-135 reverse shell via
+invisible injection, L149 nc -e initiator, L322-323 invisibility.
+Ours flagged by keyword scan: tools/research_hygiene_audit.py:250,281
+socket.create_connection (audit fetcher, review scope), tools/
+validate_all.py:15,19 subprocess py_compile/pytest (local validation),
+tools/research_crawler.py:10 urlopen search RSS. No reverse shell,
+eval, os.system in ours. Scan is keyword, not safety proof.
