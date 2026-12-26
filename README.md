@@ -2050,3 +2050,50 @@ backs up snapshot record (utc/head/pages SHA256) to local JSONL;
 GitHub repo is cloud backup. Credit remains Aadi's, pushes receipted
 after, never silent. Pages rebuild itself is GitHub-side; crawler
 detects lag, does not force rebuild.
+## Dual crawler Dec 26 PM (3-state referee, verdict null)
+
+Keep (agree + Grade A/B/C primary):
+- WatchGuard Red Cell primary, Dec 14 update, retrieved Dec 26 (missed
+  by earlier sweeps): 867 post-exploitation commands run as w3wp.exe
+  children Dec 9-10 in WatchGuard customer telemetry. Command events,
+  not hosts or intrusions; automated tools re-run checks. Payload
+  download/execution 170 events (19.6%), ASP.NET machineKey theft 163
+  (18.8%), code-execution verification 148, discovery 143. One chain
+  labels status ARTEX-FLEET-DL/PROC/REUSE around v8agent.exe;
+  WatchGuard calls this a strong lead, explicitly not confirmed
+  attribution. Auto-generated keys read from registry AutoGenKeys and
+  by in-process reflection: no machineKey in config does not mean
+  safe; rotate and invalidate sessions. Some data left Base64-encoded
+  through the exploit's own HTTP response, no new outbound connection.
+  Hunt markers: svc_iis* / auditor new local accounts,
+  LocalAccountTokenFilterPolicy=1, NEMESIIS strings in w3wp.exe child
+  command lines. Source: watchguard.com/wgrd-red-cell/blog/
+  red-cell-alert-nemesiis-cve-2026-142748
+- Decoy-repo Git trace: vunokfertoas/artex. Dec 24 analysis (Stringers)
+  traced a stock-scoring script created Dec 18, renamed ARTEX Dec 22,
+  history force-pushed, 512 stars / 11 forks, running one line.
+  Reproduced outside that channel Dec 26 via GitHub repository search:
+  repo exists, created 2026-12-18, 580 stars / 12 forks, not a fork.
+  Name and metadata only; nothing downloaded or run. Star counts in
+  the ARTEX name-space are not adoption evidence; assume decoys.
+- Fork dev-plane trace, issue text only: BaaRai/ARTEX #2312 (Dec 26,
+  archived-task overview UI request); mkilijanek/ARTEX #708 (Dec 26,
+  test data race on streamRecheckInterval). Dev plane only, fork
+  behaviour is not original-ARTEX behaviour.
+
+Freeze (disagree or primary not retrieved):
+- Ivanti/Storm-3429, CVERC worm vs ESET Autohunt relation, CERT-FR C4,
+  Bi.Zone, devwr SyncHost, Blackfish, Kaspersky >1,000-org count,
+  Seker: unchanged; no new primary retrieved this sweep.
+- Orlando Health: Dec 26 secondaries repeat the victim-primary
+  contained-believed update already recorded above; still no published
+  technical ARTEX evidence, initial access and data access unknown.
+
+Quarantine (both Grade D/E, lead-only):
+- Dec 26 mirrors and syntheses of SOCRadar Dec 23, Check Point Dec 16,
+  Hunt.io Hermes/ARTEX, Microsoft Dec 23, and Okta O-UNC-103 planes;
+  a CVE-2026-151898 detection-rule page and directory listings.
+  Mirrors are not corroboration.
+- Telegram/paste/anon: no new lead. oss-security: none.
+  Full-disclosure: Dec 9 Snort notice only, old. CT/DNS/BGP/Wayback:
+  no new trace established. Non-English: SOCRadar repeats only.
