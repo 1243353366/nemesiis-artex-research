@@ -12,6 +12,7 @@ Date: 2026-12-19
 ---
 
 ## Contents
+- [Contents](#contents)
 - [NemesIIS / ARTEX — defensive research report](#nemesiis--artex--defensive-research-report)
 - [Verified incident core](#verified-incident-core)
 - [Corrections](#corrections)
@@ -53,7 +54,62 @@ Date: 2026-12-19
 - [Cross-source validation Dec 19](#cross-source-validation-dec-19)
 - [Scope honesty: the one that slipped](#scope-honesty-the-one-that-slipped)
 - [Unconventional sources Dec 19](#unconventional-sources-dec-19)
-
+- [Auto-crawler additions (corroborated, reported-only)](#auto-crawler-additions-corroborated-reported-only)
+- [Crawler citogenesis guards](#crawler-citogenesis-guards)
+- [Crawler tie-breaker 3-state](#crawler-tie-breaker-3-state)
+- [Unconventional source buckets](#unconventional-source-buckets)
+- [Dark-web passive feed check Dec 19](#dark-web-passive-feed-check-dec-19)
+- [Passive leak check methodology Dec 19](#passive-leak-check-methodology-dec-19)
+- [Government primary-source tier](#government-primary-source-tier)
+- [Official open-source workbench references](#official-open-source-workbench-references)
+- [Dorking legality boundary](#dorking-legality-boundary)
+- [Dec 15-19 delta supplied](#dec-15-19-delta-supplied)
+- [Adversarial audit fixes Dec 19](#adversarial-audit-fixes-dec-19)
+- [Passive OSINT redundancy tools](#passive-osint-redundancy-tools)
+- [v1.0 freeze note](#v10-freeze-note)
+- [Own-device shadow graph](#own-device-shadow-graph)
+- [VoIP measurement](#voip-measurement)
+- [Incorporated shadow ecosystem](#incorporated-shadow-ecosystem)
+- [Dual crawler Dec 20 (3-state referee)](#dual-crawler-dec-20-3-state-referee)
+- [Phone-ARTEX connection](#phone-artex-connection)
+- [Crawler blind-spot complements](#crawler-blind-spot-complements)
+- [Unfakeable traces code/phone](#unfakeable-traces-codephone)
+- [Distributed crawler direction](#distributed-crawler-direction)
+- [Dual crawler Dec 21 (3-state referee)](#dual-crawler-dec-21-3-state-referee)
+- [Dec 21 dense update (dated planes, not Dec 21-new unless stated)](#dec-21-dense-update-dated-planes-not-dec-21-new-unless-stated)
+- [Fourth wall](#fourth-wall)
+- [CRN 2026 AI attacks patterns](#crn-2026-ai-attacks-patterns)
+- [TrojanPony patterns](#trojanpony-patterns)
+- [Tracebit canaries patterns](#tracebit-canaries-patterns)
+- [Code review findings Dec21](#code-review-findings-dec21)
+- [Code review fixes Dec21](#code-review-fixes-dec21)
+- [Pass 3 prune drift](#pass-3-prune-drift)
+- [Own-perimeter tarpit](#own-perimeter-tarpit)
+- [Disk-level tarpit bounds](#disk-level-tarpit-bounds)
+- [VPS honeypot deployment](#vps-honeypot-deployment)
+- [Honeypot tarpit spec](#honeypot-tarpit-spec)
+- [Passive infrastructure clustering](#passive-infrastructure-clustering)
+- [VPS backup/control plane](#vps-backupcontrol-plane)
+- [Dual crawler Dec 22 (3-state referee)](#dual-crawler-dec-22-3-state-referee)
+- [Dual crawler Dec 23 (3-state referee)](#dual-crawler-dec-23-3-state-referee)
+- [Dual crawler Dec 24 (3-state referee)](#dual-crawler-dec-24-3-state-referee)
+- [Dual crawler Dec 25 (3-state referee)](#dual-crawler-dec-25-3-state-referee)
+- [Gov primary crawler Dec 25 (3-state referee)](#gov-primary-crawler-dec-25-3-state-referee)
+- [Dec 25 addendum: cost, scale, counterweights (verdict null)](#dec-25-addendum-cost-scale-counterweights-verdict-null)
+- [Token compulsion: why deception works differently on agents (verdict null)](#token-compulsion-why-deception-works-differently-on-agents-verdict-null)
+- [Substrate is the memory: in-memory compute meets ARTEX (verdict null)](#substrate-is-the-memory-in-memory-compute-meets-artex-verdict-null)
+- [Clean-room Mantis-style simulation (Dec 25, verdict null)](#clean-room-mantis-style-simulation-dec-25-verdict-null)
+- [AI-on-AI defense briefing](#ai-on-ai-defense-briefing)
+- [Dual crawler Dec 25 PM (3-state referee)](#dual-crawler-dec-25-pm-3-state-referee)
+- [Dual crawler Dec 26 (3-state referee)](#dual-crawler-dec-26-3-state-referee)
+- [Orlando Health Dec 26 (victim primary, verdict null)](#orlando-health-dec-26-victim-primary-verdict-null)
+- [Dark-web passive check Dec 26 (Grade D/E leads)](#dark-web-passive-check-dec-26-grade-de-leads)
+- [ARTEX research crawler Dec 26 (Rust+Python, bounded)](#artex-research-crawler-dec-26-rustpython-bounded)
+- [Telegram/WhatsApp surface Dec 26 (passive, Grade D/E)](#telegramwhatsapp-surface-dec-26-passive-grade-de)
+- [TechTarget/TrendAI Dec 22 (secondary)](#techtargettrendai-dec-22-secondary)
+- [Pages sync crawler Dec 26](#pages-sync-crawler-dec-26)
+- [Dual crawler Dec 26 PM (3-state referee, verdict null)](#dual-crawler-dec-26-pm-3-state-referee-verdict-null)
+- [Audit fixes Dec 26](#audit-fixes-dec-26)
 ## NemesIIS / ARTEX — defensive research report
 
 Static only. Nothing run, no staging/victim infrastructure accessed. Research published here at the author's direction; Python tools and honeypot-tarpit app included.
@@ -2103,3 +2159,7 @@ research_crawler rejects DTD/ENTITY before XML parse, URL output
 escaped; honeypot query LIMIT 1000; validate verdict aligns spec
 (null/hypothesized/demonstrated/disputed/retracted). Decision Receipt
 override_by/lock_expires_utc not yet committed, pending schema.
+
+
+## Mirror
+Canonical: https://1243353366.github.io/nemesiis-artex-research/ Fork mirror: https://github.com/1243353366/project_mantis (research copy redirects here).
