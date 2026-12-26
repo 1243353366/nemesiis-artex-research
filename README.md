@@ -2005,3 +2005,11 @@ SOCRadar Dec 23-24 government/defense findings already recorded above;
 not duplicated here.
 Sources: orlandohealth.com/updates (primary), BleepingComputer/TNW
 secondary Dec 26.
+
+## Dark-web passive check Dec 26 (Grade D/E leads)
+No Tor/onion access. Public secondary/monitoring records only:
+ARTEX 0.6.0 offered on cybercrime forum Dec 12 (single synthesis);
+FBI 1,600+ open ARTEX consoles early November (secondary, primary
+FLASH known); ThreatLocker Orlando attack wave, FBI several Orlando
+ARTEX reports (WESH secondary). Vortex Nov 19 listing via leak-site
+monitoring records, unverified. All lead-only, verdict null.
