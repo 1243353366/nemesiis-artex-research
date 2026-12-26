@@ -1899,3 +1899,91 @@ Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
 - Non-English sweep (French/German/Portuguese/Chinese/Korean):
   repeats of known planes beyond the frozen CVERC, CERT-FR and
   Bi.Zone items above.
+
+## Dual crawler Dec 26 (3-state referee)
+Fetched 2026-12-26T15:59Z. Snapshot SHA-256
+0f5423172e37f490798e9c4f92985f4e94f2c78cbd31c58fa420bf3e2ae99e31.
+Verdict null. No staging/victim/probing/credential download/execution.
+Window since the Dec 25 21:15Z dual PM run; older primaries missed or
+frozen then are labelled with their dates. Mirrors are not
+corroboration. Superseded is outdated, not failure.
+
+Keep (agree + Grade B/C primary, Empirically Demonstrated on its plane):
+- Check Point Research primary retrieved Dec 26 (article Dec 16;
+  moves the Dec 21-25 freeze to keep — the full article, not only the
+  landing page): more than 80 organizations and more than 110 IIS
+  servers compromised in a 34-hour window; its furthest-stage table
+  sums to 115 (42 payload delivered, 14 webshell / privilege
+  escalation / credential access, 14 configuration or data theft, 45
+  validation or reconnaissance only), which is where the Dec 25-26
+  secondaries' 115 figure comes from — the primary's own headline
+  wording stays more-than-110. First malicious command Dec 9 09:14Z,
+  mass validation wave 10:42-11:02Z, one PowerShell stager reaching
+  eight servers in eight minutes on Dec 10. About one in four
+  compromised servers saw an ASP.NET machineKey theft attempt, so
+  patching without key rotation does not close access. The shared
+  NEMESIIS-END marker identifies the public exploit tool, not a
+  single actor; modified copies add NEMESIIS-<hex>-BEGIN,
+  NEMESIIS-DL:OK and __NEMESIIS_DONE__ markers absent from the
+  original project. ARTEX plane: scripts printing ARTEX-P5- status
+  markers, avkiller_2d.zip then FleetAgent V8 (v8agent.exe saved as
+  winsvc.exe) with Startup/scheduled-task/Run-key persistence; three
+  payload-delivering servers appear in Check Point's ARTEX C2 lists
+  and a fourth, serving a fake-security RAT, became active 07:56Z
+  Dec 9. Check Point assesses medium-to-high confidence that ARTEX
+  operators are among the actors — one cluster among many (Astra,
+  S4BI, Ultra, fake-security RAT, sqlps loader, MinerMonitor also
+  grouped), mostly cybercrime, lateral movement rare. Defensive
+  keeper: hunt the tool markers and %TEMP%\o / %TEMP%\e output files
+  regardless of actor, and rotate machineKeys on any host exposed
+  unpatched on Dec 9.
+  https://research.checkpoint.com/2026/one-exploit-many-actors-inside-the-first-34-hours-of-cve-2026-142748-attacks-on-iis/
+- GitHub fork dev trace (Dec 25-26, issue text only, nothing
+  downloaded or run): mkilijanek/ARTEX #673 (Dec 25) task-archive
+  list/get/restore authorized by authentication only, no role or
+  object-level checks, owner decision that cross-user archive access
+  or restore is release-blocking; #672 sanitized derivative archive
+  because lossless archive v3 can carry historical proxy credentials
+  verbatim; #688 (Dec 26) replaytest zero-connection check can pass
+  before a late connection is counted. BaaRai/ARTEX #2244 (Dec 25)
+  findExecChild inspects only the first -exec clause, so a later
+  mutating -exec bypasses the stateful guard's mutation lease as
+  reported. Dev plane only: fork behaviour is not original-framework
+  behaviour, and reported guard defects are not a demonstrated
+  bypass here. Defensive keeper: an ARTEX console/archive surface is
+  itself a credential store; authorization must be role- and
+  object-level, not login-only.
+  https://github.com/mkilijanek/ARTEX/issues/673
+  https://github.com/BaaRai/ARTEX/issues/2244
+
+Freeze (disagree/incomplete, primary-source diff before promotion):
+- Ivanti ITSM / Storm-3429: Dec 25-26 secondaries and a Cloud
+  Security Alliance note through Dec 24 agree the commercial cloud
+  service stayed suspended with no restoration date; ARTEX naming
+  remains Ivanti's claim without published technical evidence, and
+  no new primary was retrieved this sweep.
+- CVERC NemesIIS worm: Dec 25-26 secondaries stay consistent on
+  scanning ports 80/443 and fetching botnet/stealer/ransomware
+  payloads over HTTP/FTP, but indicator planes now mix (scheduled
+  task names differ between reports, and one Dec 26 update merges
+  the ESET Autohunt autohunt/1.0 reporting plane into the CVERC
+  account). Official primary still not retrieved; relation to
+  Autohunt still unresolved, so the planes stay separate.
+- CERT-FR C4, Bi.Zone Cairn/ARTEX, devwr SyncHost, Blackfish
+  operator 3, Kaspersky more-than-1,000-organizations count, and
+  Seker pre-disclosure claim: unchanged frozen, primaries not
+  retrieved or secondary only.
+
+Quarantine (both Grade D/E, Hypothesized/Unverified, lead-only):
+- Dec 26 syntheses and mirrors of the SOCRadar Dec 23, Microsoft
+  Dec 23 Behind-the-prompts, and DOJ Dec 16 planes: repeats,
+  citogenesis risk, no corroboration value.
+- A DFIR-handbook ARTEX CVE list (including CVE-2026-145659, Dec 6,
+  and a prebuilt-image backdoor claim): single secondary over older
+  planes, lead only until the advisories are read directly.
+- Telegram/paste/anon sweep: no new lead found. oss-security: no
+  results. Full-disclosure: only the Dec 9 Snort rules notice, old.
+- CT/DNS/BGP sweep: no new trace established. Wayback-diff sweep:
+  no new incident trace established.
+- Non-English sweep: repeats of known planes beyond the frozen
+  CVERC, CERT-FR and Bi.Zone items above.
