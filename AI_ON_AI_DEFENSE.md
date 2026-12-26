@@ -226,3 +226,13 @@ baseline or diff is noise). Bind localhost only, verify listening
 sockets, clear proxy env, verify/log egress IP pre-session.
 Raw does not change authorization tiers above; Tier 3 still excluded
 in this research, no target probing performed.
+
+## Isolated gap sandbox (correction, Dec 26)
+Pasted local-raw setup flagged: no-VPN/NAT exposes residential IP/ISP;
+config details (SKIP_DEPS, backend/data, YARA/SIGMA, run.bat,
+--workstation) do not match Pasquini project_mantis — different tool
+or hallucinated config, verify repo before running commands.
+Safe version built locally: host-only/internal VM, no bridged, no
+residential egress, zero real credentials/keys, no shared
+folders/clipboard, snapshot before/after wipe. Gap stays, outbound
+none by design.
