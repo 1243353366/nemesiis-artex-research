@@ -110,6 +110,7 @@ Date: 2026-12-19
 - [Pages sync crawler Dec 26](#pages-sync-crawler-dec-26)
 - [Dual crawler Dec 26 PM (3-state referee, verdict null)](#dual-crawler-dec-26-pm-3-state-referee-verdict-null)
 - [Audit fixes Dec 26](#audit-fixes-dec-26)
+- [Dual crawler Dec 26 evening (3-state referee, verdict null)](#dual-crawler-dec-26-evening-3-state-referee-verdict-null)
 ## NemesIIS / ARTEX — defensive research report
 
 Static only. Nothing run, no staging/victim infrastructure accessed. Research published here at the author's direction; Python tools and honeypot-tarpit app included.
@@ -2159,6 +2160,49 @@ research_crawler rejects DTD/ENTITY before XML parse, URL output
 escaped; honeypot query LIMIT 1000; validate verdict aligns spec
 (null/hypothesized/demonstrated/disputed/retracted). Decision Receipt
 override_by/lock_expires_utc not yet committed, pending schema.
+
+
+## Dual crawler Dec 26 evening (3-state referee, verdict null)
+
+Keep (agree + Grade A/B/C primary):
+- Fork dev-plane Git trace, issue text only, created after the
+  Dec 26 PM sweep: mkilijanek/ARTEX #738 (22:41Z Dec 26)
+  scripts/backup.sh sets no umask, so database/evidence archives
+  (and the evidence public-ID key) can be world-readable under a
+  022 caller umask; procedure-only umask 077 in docs does not
+  enforce it. #737/#730 (Dec 26) evidence-ID key-check and
+  first-upgrade initialisation, titles/scope only. Dev plane only:
+  fork behaviour is not original-ARTEX behaviour, reported defects
+  are not a demonstrated bypass here. Defensive keeper: an ARTEX
+  backup/archive is a credential-and-evidence store; private modes
+  must be enforced by the tool, not the operator's shell.
+  https://github.com/mkilijanek/ARTEX/issues/738
+
+Freeze (disagree or primary not retrieved):
+- Ivanti/Storm-3429: Dec 26 secondaries citing Ivanti's advisory
+  (last changed Dec 24) and status page agree commercial ITSM was
+  still suspended at 19:10Z Dec 26 with no restoration estimate
+  and advance notice promised; ARTEX naming remains Ivanti's claim
+  without published technical evidence. A Dec 26 Cloud Security
+  Alliance concentration note is secondary analysis, not a new
+  primary. https://cyphrq.com/posts/ivanti-itsm-cloud-security-incident-2026/
+- CVERC worm vs ESET Autohunt relation, CERT-FR C4, Bi.Zone,
+  devwr SyncHost, Blackfish, Kaspersky more-than-1,000-org count,
+  Seker: unchanged; no new primary retrieved this sweep. French
+  Dec 26 coverage repeats the Dec 21 C4 note (secondary plane).
+- Orlando Health: Dec 26 secondaries repeat the victim-primary
+  contained-believed update already recorded above; still no
+  published technical ARTEX evidence.
+
+Quarantine (both Grade D/E, lead-only):
+- Dec 26 evening mirrors/syntheses of Check Point Dec 16,
+  SOCRadar Dec 23, DOJ Dec 16 and Microsoft planes. Mirrors are
+  not corroboration.
+- Telegram/paste/anon: no new lead; older chatbridge-leak CVE and
+  exposed-server claims are names/dates only, no access.
+  oss-security: none. Full-disclosure: Dec 9 Snort notice only,
+  old. CT/DNS/BGP/Wayback: no new trace established.
+  Non-English: repeats only.
 
 
 ## Mirror
