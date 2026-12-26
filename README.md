@@ -2043,3 +2043,10 @@ deleted, Strix, Shannon source-first, PentestGPT, HexStrike ~90 tools/
 possible ARTEX derivative hundreds orgs, presence not attribution.
 Forrester: patch fast, MDR routine, bounded agent autonomy, fake-
 credential traps rotated, purple-team timing, zero trust.
+
+## Pages sync crawler Dec 26
+`tools/pages_sync.py`: checks remote head vs live Pages markers,
+backs up snapshot record (utc/head/pages SHA256) to local JSONL;
+GitHub repo is cloud backup. Credit remains Aadi's, pushes receipted
+after, never silent. Pages rebuild itself is GitHub-side; crawler
+detects lag, does not force rebuild.
