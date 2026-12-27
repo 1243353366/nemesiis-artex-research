@@ -2205,5 +2205,83 @@ Quarantine (both Grade D/E, lead-only):
   Non-English: repeats only.
 
 
+## Dual crawler Dec 27 (3-state referee, verdict null)
+
+Keep (agree + Grade A/B/C primary):
+- AQ Life EGG-NAVI, victim primary Dec 25 retrieved via Japanese
+  reporting Dec 26-27 (missed by earlier sweeps): external
+  investigator attributes intrusion to CVE-2026-142748; first
+  attempt Dec 9, customer data sent out Dec 10, about 780,000
+  records leaked (records, not people; revised down from about
+  810,000 rows), including names, addresses, phone, email,
+  customer numbers and portal login IDs/passwords. No billing/
+  sales-detail exfiltration found, no database tampering found,
+  no bank/card numbers held. Passwords reset en masse; admin
+  service resumed Dec 15, customer service from Dec 16. No ARTEX
+  naming by AQ Life: NemesIIS victim plane only, actor unknown.
+  Sources: aqlife.co.jp Dec 25 notice (primary, Japanese),
+  sbbit.jp Dec 26 secondary.
+- ReversingLabs NukeRAT primary, Dec 23, retrieved Dec 27:
+  118 files first seen Aug 29-Dec 23 grouped to 61 builds;
+  three modified versions (wess, insights, Vikot) add persistence,
+  credential theft, hidden VNC, signed-driver memory access,
+  UAC bypass and Dropbox C2 absent from public source. Huntress
+  Dec 9 reported NukeRAT after NemesIIS exploitation. 43 team
+  servers identified via Shodan without connecting; 19 also
+  hosted other C2/AI tools, ARTEX among them on some. RL caution
+  kept verbatim in scope: co-hosting does not show AI agents
+  controlled implants or that co-located tools shared an operator.
+  Hashes unreliable (per-config compile); hunt behaviour/network.
+  Source: reversinglabs.com/blog/threat-researchers-notebook-nukerat
+- Etugen exposed-swarm primary, Dec 25: one exposed ARTEX runtime
+  (directory names/counts only here, no access by this research)
+  with transcripts for Dec 9-15, 41 tasks and 19 expeditions
+  against anonymized Eastern European microfinance/payment targets
+  then South Asian/international iGaming, human OTP handoff and
+  second-LLM safety-rail override prompts reported. Single-
+  researcher exposed-directory plane; findings are operator-
+  transcript claims, not victim-confirmed compromises. Defensive
+  keeper: exposed console plus runtime directory is total
+  compromise of the operator plane; guardrail bypass was social/
+  prompt-level, not a framework code bypass shown here.
+  Source: etugen.io/blog/artex-autonomous-swarm-financial-igaming/
+- Fork dev-plane Git trace, issue text only since Dec 26 evening:
+  mkilijanek/ARTEX #739/#740 test race/hang defects; BaaRai/ARTEX
+  11 issues Dec 27 including #2405 Defender flagging, #2406
+  credential-set templates, #2413 Docker worker OOM profiles.
+  Titles/scope only. Fork behaviour is not original-ARTEX behaviour.
+
+Freeze (disagree or primary not retrieved):
+- China payment firms: Caixin Dec 26 (Reuters Dec 27 secondary)
+  reports 50+ third-party payment institutions' bank-enterprise
+  direct-link settlement accounts hit with AI tools, latest wave
+  Dec 24 night, one firm losing several million yuan, entry via
+  enterprise ERP/OA code change sending bank transfer orders.
+  Caixin plane names no tool, model, CVE or actor; ARTEX and
+  NemesIIS attribution are not established. A separate secondary
+  .NET-flaw link is not Caixin evidence. Freeze until a primary
+  or vendor plane names the tooling.
+- Ivanti/Storm-3429: KB modified Dec 26 evening adds town halls
+  only; commercial ITSM/ITAM still suspended Dec 27 revisit, no
+  restoration date, no root-cause statement, ARTEX claim still
+  Ivanti's without published technical evidence.
+- Orlando Health: Dec 27 secondaries repeat Dec 26 contained-
+  believed victim update; no new primary, initial access and
+  data access still undisclosed.
+- CVERC worm vs ESET Autohunt, CERT-FR C4, Bi.Zone, devwr,
+  Blackfish, Kaspersky count, Seker: unchanged, no new primary.
+
+Quarantine (both Grade D/E, lead-only):
+- Dec 27 mirrors/syntheses of SOCRadar, Check Point, Orlando
+  and Ivanti planes. Mirrors are not corroboration.
+- papa-anniekey/artex__x_splunk (created Dec 25, lab-log repo)
+  and 44 ARTEX-name repositories created since Dec 26: name and
+  metadata only, nothing downloaded or run; assume decoys.
+- Telegram/paste/anon: no new lead. oss-security: none.
+  Full-disclosure/seclists: Dec 9 Snort notice only, old.
+  CT/DNS/BGP/Wayback: no new trace established.
+  Non-English: AQ Life and Caixin planes above; rest repeats.
+
+
 ## Mirror
 Canonical: https://1243353366.github.io/nemesiis-artex-research/ Fork mirror: https://github.com/1243353366/project_mantis (research copy redirects here).
