@@ -2283,5 +2283,83 @@ Quarantine (both Grade D/E, lead-only):
   Non-English: AQ Life and Caixin planes above; rest repeats.
 
 
+## Dual crawler Dec 28 (3-state referee, verdict null)
+
+Keep (agree + Grade A/B/C primary):
+- Singapore SPF/CSA joint advisory Dec 27 (CSA ad-2026-021,
+  primary page retrieved; body via CNA Dec 27 quotes):
+  investigations found cybercriminals used agentic offensive
+  frameworks, "particularly ARTEX", in the recent spate of
+  Singapore data breaches; CyberStrikeAI and Cairn named as
+  other AOF examples. Actors believed overseas; entry via
+  exposed credentials/secrets, misconfigured systems and
+  inadequately secured internet-facing apps/APIs. Police say
+  identities of individuals possibly linked to some attacks
+  are established and foreign law-enforcement assistance was
+  sought; no victims, counts, names or arrests disclosed.
+  Which breach used which tool is not stated: do not assign
+  ARTEX to NHG Health, MoneyMax, Koufu or Aspial individually.
+  Source: csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/
+- Niigata University / L-Interface Academic Express 3, victim
+  Dec 25 and supplier Dec 26 notices via Japanese reporting
+  Dec 27-28: intrusion Dec 9-10 into the English-learning
+  system, supplier names CVE-2026-142748, servers stopped
+  Dec 10. 25,027 accounts possibly affected (login ID, name,
+  email, faculty/department; students, staff and graduates).
+  No trace of database readout found, exfiltration not ruled
+  out. Most L-Interface services restored by Dec 26 third
+  report; Niigata return planned Dec 28. No ARTEX naming:
+  NemesIIS victim plane only, actor unknown, institution
+  count undisclosed.
+- Orlando Health victim updates Dec 27 (via Dec 28 trackers):
+  Epic hospital-census reload to begin night of Dec 27, then
+  testing at one facility; more Orlando Health and Baptist
+  Health systems coming online; virtual UKG password-reset
+  hours extended through Dec 28. Still no statement that
+  patient or other personal data was accessed or taken, and
+  no initial-access disclosure. ARTEX naming remains the
+  victim's, without published technical evidence here.
+- Fork dev-plane Git trace, titles only: mkilijanek/ARTEX
+  #743/#744/#745/#748 (Dec 27 evening) pre-RC dependency
+  residual-risk items (Go tooling, bbot Python deps, jadx/
+  retirejs, openssh-client CVE-2026-60002); BaaRai/ARTEX
+  commits #2429/#2426/#2425 Dec 27 night (backup perms,
+  chat-bridge approvals, recording-proxy auth). Dev plane
+  only; fork behaviour is not original-ARTEX behaviour.
+
+Freeze (disagree or primary not retrieved):
+- China payment firms, Dec 28 follow-ups (Yicai/Caijing/
+  Jiemian via secondary synthesis): counts conflict (50+
+  firms vs about ten), losses conflict (several million yuan
+  vs over 10 million at one link), and a 360 tracing claim
+  of an ARTEX-built platform (220,000+ CVE records, ~12,000
+  PoCs, 200+ skill modules) is secondary only. No Kingdee,
+  Yonyou or regulator primary retrieved naming the tooling.
+  Caixin plane still names no tool/CVE/actor; freeze stands.
+- Ivanti/Storm-3429: routine status updates ending Dec 27
+  evening per tracker, commercial ITSM/ITAM still suspended
+  Dec 28 morning, KB unchanged since Dec 26, no restoration
+  date or root-cause statement; ARTEX claim still Ivanti's
+  without published technical evidence.
+- Honeypot ransomware-in-84-pieces, Dec 28 single-researcher
+  report: NemesIIS-delivered payload typed in echo chunks
+  Dec 27 evening, self-named RNSMWARE, four-language note,
+  build date Dec 24 claimed, worm co-delivery claimed.
+  Nothing downloaded or run by this research; family and
+  actor unestablished, Autohunt relation unproven.
+- CVERC worm vs ESET Autohunt, CERT-FR C4, Bi.Zone, devwr,
+  Blackfish, Kaspersky count, Seker: unchanged, no new primary.
+
+Quarantine (both Grade D/E, lead-only):
+- Dec 28 mirrors/syntheses (Register year-in-review, 80-gov-
+  server retellings, Ivanti/Orlando/Caixin repeats). Mirrors
+  are not corroboration.
+- Telegram/paste/anon: no new lead. oss-security: none found.
+  Full-disclosure/seclists: Dec 9 Snort notice only, old.
+  CT/DNS/BGP/Wayback: no new trace established.
+  Non-English: Niigata and Caixin planes above; rest repeats.
+  GitHub ARTEX-name repositories: names/metadata only,
+  nothing downloaded or run; assume decoys.
+
 ## Mirror
 Canonical: https://1243353366.github.io/nemesiis-artex-research/ Fork mirror: https://github.com/1243353366/project_mantis (research copy redirects here).
