@@ -18,3 +18,5 @@ Live sources.json entries only after sha256sum archived snapshot, real fetched_u
 - `fetched_utc`
 - `drafted_by`
 - `verified_by`
+
+Decision Receipt: Action / Evidence / Reason / Confidence-Override; fields include override_by and lock_expires_utc (UTC, null when no override/lock).

@@ -2159,7 +2159,7 @@ Quarantine (both Grade D/E, lead-only):
 research_crawler rejects DTD/ENTITY before XML parse, URL output
 escaped; honeypot query LIMIT 1000; validate verdict aligns spec
 (null/hypothesized/demonstrated/disputed/retracted). Decision Receipt
-override_by/lock_expires_utc not yet committed, pending schema.
+override_by/lock_expires_utc committed in PROVENANCE_SPEC.md.
 
 
 ## Dual crawler Dec 26 evening (3-state referee, verdict null)
