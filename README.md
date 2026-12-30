@@ -2361,5 +2361,146 @@ Quarantine (both Grade D/E, lead-only):
   GitHub ARTEX-name repositories: names/metadata only,
   nothing downloaded or run; assume decoys.
 
+## Dual crawler Dec 29 (3-state referee, verdict null)
+
+Keep (agree + Grade A/B/C primary):
+- SekuriPy/IPnoise sensor primary, Dec 28 (data to Dec 28
+  16:00 UTC): 21,880 NemesIIS exploit requests from 173
+  addresses Dec 10-28; 163 sent machine-name-returning code.
+  Weekly addresses rose 31 to 57 to 92 (90/91/97% machine-name
+  share), busiest day Dec 27 (24 addresses), no sustained
+  decline by Dec 28. Sensors run no IIS: first-stage only,
+  nothing succeeded there. A split-string variant never
+  contains the literal marker a WAF string rule would search
+  for; cookieless-token, U+2028 and WinSxS-path rules still
+  match it. Only 55 of 173 addresses appear on other public
+  lists checked. Same sensors saw one ARTEX address Dec 7-23
+  (~460 requests, 22 services) naming itself in 2 of 236
+  user-agent requests (norma/0.4, plus EHLO probe.artex.local):
+  user-agent matching catches almost none of it. Captures do
+  not connect ARTEX to NemesIIS: no NemesIIS request carried
+  ARTEX's name and the ARTEX traffic sent no NemesIIS exploit.
+  Source: sekuripy.hr/research/nemesiis-and-artex-december-2026/
+- Elastic Security Labs Dec 28 infrastructure trace (historical
+  Sep-early Oct banners, nothing probed here): a three-host
+  Hong Kong cluster (AS133199) linked by shared SSH host keys,
+  custom HTML hashes and 49 passive-DNS records, with
+  CyberStrikeAI, ARTEX and PentAGI consoles on two hosts.
+  Framework-default certificates appear on hundreds of
+  unrelated servers and were stripped before pivoting.
+  Banners prove consoles were deployed, not which tool issued
+  the AWS EC2 user-data calls; indicators are stale, not a
+  live hunt list.
+  Source: elastic.co/security-labs (CyberStrikeAI hosts trace)
+- Orlando Health victim update Dec 28 (via Dec 29 trackers):
+  Epic census reconciliation 100% complete at five hospitals,
+  six more moving toward completion, rest due Dec 28; first
+  step toward limited Epic return, no date given. Medical-group
+  offices open. Still no statement on patient-data access or
+  initial access; ARTEX naming remains the victim's.
+- Fork dev-plane Git trace, titles only Dec 29: mkilijanek/
+  ARTEX #805 remote-MCP allowlist, #803 egress-proxy forget
+  defect, #800 import perf; BaaRai/ARTEX #2582 Windows agent-
+  isolation self-test failure, #2580 panel wire tools bypassing
+  per-task egress proxy/audit. Dev plane only; fork behaviour
+  is not original-ARTEX behaviour.
+
+Freeze (disagree or primary not retrieved):
+- China payment firms: Caixin/360 planes unchanged, secondary
+  only, counts and losses still conflict, no regulator, Kingdee
+  or Yonyou primary naming the tooling. Freeze stands.
+- Ivanti/Storm-3429: still suspended on Dec 28 advisory, no
+  restoration date or root-cause statement; January recovery
+  expectation is a university-customer secondary, not Ivanti.
+  ARTEX claim still Ivanti's without published technical
+  evidence.
+- Paribu (Dec 22, $13.58m hot wallet) preliminary victim report
+  via Dec 27-28 secondaries: "reasonable suspicion" of an
+  uncensored model or AI tool, no tool named. Not ARTEX
+  evidence. Korea Customs Dec 25 (~860,000 travellers):
+  suspected AI on speed/automation basis, no tool named,
+  joint NIS/KISA inspection pending. Neither assigns ARTEX.
+- Orlando Epic Dec 31 return date: single Dec 29 secondary,
+  contradicts Dec 28 no-date victim plane. Freeze date only.
+- Dec 29 VAPOR PANDA "new intelligence" briefing claim traces
+  to CrowdStrike's Dec 10 report; no new primary retrieved.
+- CVERC worm, CERT-FR, Bi.Zone, devwr, Blackfish, Kaspersky
+  count, Seker, honeypot RNSMWARE: unchanged, no new primary.
+
+Quarantine (both Grade D/E, lead-only):
+- Dec 29 mirrors/syntheses (Register retellings, CMMC brief,
+  year-in-review). Mirrors are not corroboration. Social posts
+  Dec 29 merging Microsoft's $30 CyberStrikeAI case into ARTEX
+  conflate two separate Dec 23 planes; keep them separate.
+- Telegram/paste/anon: no new lead. oss-security: none found.
+  Full-disclosure/seclists: Dec 9 Snort notice only, old.
+  CT/BGP/Wayback: no new trace; DNS trace is the historical
+  Elastic passive-DNS pivot above. Non-English: Niigata
+  planned Dec 28 return still unconfirmed; rest repeats.
+  GitHub ARTEX-name repositories: names/metadata only,
+  nothing downloaded or run; assume decoys.
+
+
+## Dual crawler Dec 30 (3-state referee, verdict null)
+
+Keep (agree + Grade A/B/C primary):
+- Orlando Health victim update Dec 29, corroborated Dec 29-30
+  by multiple trackers quoting the victim updates page:
+  census reconciliation nearly complete across the
+  organization, expected 100% by midday Dec 29; systemwide
+  Epic go-live to begin Thursday morning Dec 31, called an
+  aggressive schedule. This supersedes the Dec 29 freeze
+  above, which rested on a single secondary. Still no
+  statement on patient-data access or initial access; ARTEX
+  naming remains the victim's. Victim page itself read via
+  trackers this run, not directly retrieved.
+- n0debreak static analysis Dec 28, BaaRai fork at f72dd7b
+  (nothing run here; analysis itself AI-assisted): two
+  graphs, asset (what exists) and exploration (what was
+  tried, why, result); every planning round starts a fresh
+  LLM session rebuilt from persistent state; inactive
+  branches compressed to digests with originals retrievable.
+  Cross-task learning is human-review gated: unreviewed
+  findings generate no lessons, lesson extraction is
+  deterministic, ranking is rule-based not semantic, and
+  the examined version does not rewrite its own code.
+  Fork plane only; wild builds may differ.
+  Source: n0debreak.com/blog/graph-in-the-shell/
+- Fork dev-plane Git trace, titles only Dec 30: mkilijanek/
+  ARTEX #832 bounded recall of approved task-scoped memory
+  as untrusted context, #831 independent passive review of
+  versioned finding evidence; BaaRai/ARTEX #2657 install
+  failure, #2655 planner/worker uploaded-file access and
+  prove_goal completion defect. Dev plane only.
+
+Freeze (disagree or primary not retrieved):
+- China payment firms: Ministry of Public Security Dec 29
+  warning reported by Reuters Dec 30 and relayed Dec 29;
+  ministry primary channel not retrieved this run. Reuters
+  sources: big banks resuming manual corporate-payment
+  checks, ERP/direct-connection path, AI role not
+  independently established by Reuters. No ARTEX naming by
+  MPS or Reuters; the 360 ARTEX-platform claim stays
+  secondary. Incident plane strengthened, attribution
+  freeze stands.
+- Ivanti/Storm-3429: still suspended on Dec 29 status
+  reporting, no restoration date; ARTEX claim still
+  Ivanti's without published technical evidence.
+- Paribu, Korea Customs, CVERC worm, CERT-FR, Bi.Zone,
+  devwr, Blackfish, Kaspersky count, Seker, honeypot
+  RNSMWARE: unchanged, no new primary.
+
+Quarantine (both Grade D/E, lead-only):
+- Dec 30 mirrors/recaps/syntheses (SOCRadar Dec 23 recap
+  dated Dec 30, Register retellings, patch-guidance
+  syntheses, tool-ranking pages). Mirrors are not
+  corroboration; no new incident in any of them.
+- Telegram/paste/anon: no new lead. oss-security: none
+  found. Full-disclosure/seclists: Dec 9 Snort notice
+  only, old. CT/DNS/BGP/Wayback: no new trace.
+  Non-English: repeats only. GitHub ARTEX/NemesIIS-name
+  repositories and releases: names/metadata only, nothing
+  downloaded or run; assume decoys.
+
 ## Mirror
 Canonical: https://1243353366.github.io/nemesiis-artex-research/ Fork mirror: https://github.com/1243353366/project_mantis (research copy redirects here).
