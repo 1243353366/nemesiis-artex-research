@@ -48,4 +48,7 @@ main,.wrapper{background:rgba(255,255,255,.82);border-radius:1.25rem;padding:1.5
 <h3>Medium — Singapore advisory</h3><p>SPF/CSA named ARTEX particularly, no per-victim assignment.</p></section>
 <p><a href="./">Full research report</a></p></main>
 <footer><p>Credit: Aadi Shankar. Verdict null where evidence is insufficient.</p></footer>
-</body></html>
+<script>
+function readAloud(){var m=document.querySelector('main');if(!m||!window.speechSynthesis){alert('Read-aloud is not available in this browser.');return;}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(m.innerText);u.rate=1;speechSynthesis.speak(u);}
+function stopReading(){if(window.speechSynthesis)speechSynthesis.cancel();}
+</script></body></html>

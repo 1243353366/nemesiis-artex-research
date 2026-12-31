@@ -30,7 +30,7 @@ main,.wrapper{background:rgba(255,255,255,.82);border-radius:1.25rem;padding:1.5
 <body>
 <a class="skip-link" href="#main-content">Skip to Main Content</a>
 <header><nav class="main-nav" aria-label="Research pages"><a href="gallery.html">1. Gallery</a><a href="mantis.html">2. Mantis</a><a href="research.html">3. Research</a><a href="./">Home</a></nav></header>
-<div class="skip-buttons"><a href="#main-content">Skip to main content</a><a href="mantis.html">Skip page: Mantis</a></div><main id="main-content" tabindex="-1">
+<div class="skip-buttons"><a href="#main-content">Skip to main content</a><a href="mantis.html">Skip page: Mantis</a><button type="button" onclick="readAloud()">AI read this page aloud</button><button type="button" onclick="stopReading()">Stop reading</button></div><main id="main-content" tabindex="-1">
 <h1>Research image gallery</h1>
 <p>Evidence planes — primary, secondary, and the fan-fiction tier, verdict null, independence groups, passive tarpits, provenance, and the local-only shadow graph. Credit: Aadi Shankar.</p>
 <section class="image-flex" aria-label="Research diagrams">
@@ -46,5 +46,8 @@ main,.wrapper{background:rgba(255,255,255,.82);border-radius:1.25rem;padding:1.5
 <img src="assets/provenance.svg" alt="Featured diagram of provenance with hash, time, and alternatives" width="800" height="450">
 </section>
 </main>
-</body>
+<script>
+function readAloud(){var m=document.querySelector('main');if(!m||!window.speechSynthesis){alert('Read-aloud is not available in this browser.');return;}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(m.innerText);u.rate=1;speechSynthesis.speak(u);}
+function stopReading(){if(window.speechSynthesis)speechSynthesis.cancel();}
+</script></body>
 </html>

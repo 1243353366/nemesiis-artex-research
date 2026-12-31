@@ -36,3 +36,8 @@ table{color:#17202a}th,td{border-color:#52606d!important}
 @media(prefers-color-scheme:dark){table{color:#e6edf3}}
 </style>
 <script>document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('main');if(m&&!m.id)m.id='main-content';var a=document.createElement('a');a.className='skip-link';a.href='#main-content';a.textContent='Skip to Main Content';document.body.insertBefore(a,document.body.firstChild);});</script>
+<script>
+function readAloud(){var m=document.querySelector('main');if(!m||!window.speechSynthesis){alert('Read-aloud is not available in this browser.');return;}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(m.innerText);u.rate=1;speechSynthesis.speak(u);}
+function stopReading(){if(window.speechSynthesis)speechSynthesis.cancel();}
+document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.className='skip-buttons';d.innerHTML='<button type="button" onclick="readAloud()">AI read this page aloud</button><button type="button" onclick="stopReading()">Stop reading</button>';var m=document.querySelector('main');if(m)m.parentNode.insertBefore(d,m);});
+</script>
