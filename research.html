@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — NemesIIS / ARTEX</title><meta name="description" content="Research organized alphabetically and by severity">
+<style>body{font-family:system-ui,sans-serif;margin:2rem;background:#f6f8fa;color:#1f2328}figure{text-align:center}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:100;background:#0b0f14;color:#fff;padding:.75rem 1rem;border-radius:0 0 .75rem .75rem;transition:top .25s ease}
+.skip-link:focus{top:0;outline:3px solid #f0c674;outline-offset:2px}
+.site-nav .trigger,nav.main-nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;background:#0b0f14;padding:.75rem 1rem;border-radius:.75rem}
+.site-nav a,nav.main-nav a{color:#e6edf3;text-decoration:none;font-weight:600;letter-spacing:.02em;transition:color .25s ease,transform .25s ease}
+.site-nav a:hover,nav.main-nav a:hover{color:#f0c674;transform:translateY(-2px)}
+img{box-sizing:border-box;border:3px solid #30363d;padding:.5rem;border-radius:1rem;max-width:100%;height:auto;background:#0b0f14;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+img:hover{transform:scale(1.02) rotate(-.5deg);border-color:#f0c674;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.image-flex{display:flex;flex-wrap:wrap;gap:1rem}
+.image-flex figure{flex:1 1 260px;margin:0}
+.image-flex figure:nth-child(even) img{border-radius:3rem .75rem 3rem .75rem}
+.image-flex figure:nth-child(odd) img{border-radius:.75rem 3rem .75rem 3rem}
+@media(max-width:700px){.image-grid{grid-template-columns:1fr}}
+
+body{font-family:Georgia,'Iowan Old Style',serif;font-size:1.08rem;line-height:1.75;letter-spacing:.01em;background:radial-gradient(circle at 15% 10%,rgba(126,231,135,.14),transparent 32rem),radial-gradient(circle at 85% 20%,rgba(240,198,116,.12),transparent 28rem),linear-gradient(160deg,#fdfbf7,#eef4f1 55%,#e8eef7);color:#17202a;background-attachment:fixed}
+h1,h2,h3{font-family:Verdana,Geneva,sans-serif;letter-spacing:-.02em;color:#102a43}
+a{color:#075985}a:hover{color:#7c2d12}
+main,.wrapper{background:rgba(255,255,255,.82);border-radius:1.25rem;padding:1.5rem;box-shadow:0 18px 50px rgba(16,42,67,.12)}
+@media(prefers-color-scheme:dark){body{background:radial-gradient(circle at 15% 10%,rgba(126,231,135,.16),transparent 32rem),radial-gradient(circle at 85% 20%,rgba(240,198,116,.12),transparent 28rem),linear-gradient(160deg,#0b1220,#101827 55%,#0d1b2a);color:#e6edf3}h1,h2,h3{color:#f0f6fc}a{color:#7ee787}main,.wrapper{background:rgba(13,17,23,.86)}}
+@media(prefers-reduced-motion:no-preference){body{animation:bg-drift 24s ease-in-out infinite alternate}@keyframes bg-drift{from{background-position:0 0,100% 0,0 0}to{background-position:4rem 2rem,calc(100% - 4rem) 3rem,0 0}}}
+
+.skip-buttons{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+.skip-buttons a,.skip-buttons button{font:inherit;font-weight:700;background:#102a43;color:#fff;border:2px solid #f0c674;padding:.7rem 1rem;border-radius:999px;cursor:pointer;text-decoration:none;transition:transform .25s ease,background .25s ease}
+.skip-buttons a:hover,.skip-buttons button:hover{transform:translateY(-2px);background:#075985}
+.severity{border-left:.5rem solid #7ee787;padding-left:1rem}
+</style></head><body>
+<a class="skip-link" href="#main-content">Skip to Main Content</a>
+<header><nav class="main-nav" aria-label="Research pages"><a href="gallery.html">1. Gallery</a><a href="mantis.html">2. Mantis</a><a href="research.html">3. Research</a><a href="./">Home</a></nav>
+<div class="skip-buttons"><a href="#main-content">Skip to main content</a><a href="gallery.html">Skip page: Gallery</a><button type="button" onclick="document.getElementById('main-content').focus()">Focus main content</button></div>
+</header>
+<main id="main-content" tabindex="-1"><h1>Research</h1>
+<p>Third page. Organized alphabetically, then by severity inside each letter.</p>
+<img src="assets/evidence-planes.svg" alt="Diagram of evidence planes for organizing research findings" width="800" height="450">
+<h2>A</h2><section class="severity"><h3>High — ARTEX naming</h3><p>Vendor and victim naming is not attribution. Independence groups count once.</p>
+<h3>Medium — Alternatives</h3><p>Demonstrated claims need at least two alternatives checked.</p></section>
+<h2>C</h2><section class="severity"><h3>High — China payment firms</h3><p>MPS warning via secondary reporting; primary not retrieved, no ARTEX naming by MPS/Reuters. Freeze.</p>
+<h3>Low — Caixin counts</h3><p>Count and loss figures conflict. Quarantine repeats.</p></section>
+<h2>I</h2><section class="severity"><h3>High — Ivanti</h3><p>Still suspended in latest checks, ARTEX claim without published technical evidence. Freeze.</p>
+<h3>Medium — Independence</h3><p>Mirrors are not corroboration.</p></section>
+<h2>N</h2><section class="severity"><h3>Critical — NemesIIS</h3><p>CVE-2026-142748 is a vulnerability, separate from ARTEX the framework.</p>
+<h3>Medium — Niigata</h3><p>25,027 accounts possibly affected, no exfiltration trace, no ARTEX naming.</p></section>
+<h2>O</h2><section class="severity"><h3>High — Orlando Health</h3><p>Census 100% maintained, Epic go-live prospective at last direct check, still no patient-data statement.</p></section>
+<h2>S</h2><section class="severity"><h3>Medium — SekuriPy sensor</h3><p>21,880 NemesIIS requests, captures do not connect ARTEX to NemesIIS.</p>
+<h3>Medium — Singapore advisory</h3><p>SPF/CSA named ARTEX particularly, no per-victim assignment.</p></section>
+<p><a href="./">Full research report</a></p></main>
+<footer><p>Credit: Aadi Shankar. Verdict null where evidence is insufficient.</p></footer>
+</body></html>
