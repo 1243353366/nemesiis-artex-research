@@ -27,7 +27,7 @@ main,.wrapper{background:rgba(255,255,255,.82);border-radius:1.25rem;padding:1.5
 .skip-buttons a,.skip-buttons button{font:inherit;font-weight:700;background:#102a43;color:#fff;border:2px solid #f0c674;padding:.7rem 1rem;border-radius:999px;cursor:pointer;text-decoration:none;transition:transform .25s ease,background .25s ease}
 .skip-buttons a:hover,.skip-buttons button:hover{transform:translateY(-2px);background:#075985}
 .severity{border-left:.5rem solid #7ee787;padding-left:1rem}
-</style></head><body>
+img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:800px!important;height:auto!important}.image-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1rem!important}@media(max-width:700px){.image-grid{grid-template-columns:1fr!important}}</style></head><body>
 <a class="skip-link" href="#main-content">Skip to Main Content</a>
 <header><nav class="main-nav" aria-label="Research pages"><a href="gallery.html">1. Gallery</a><a href="mantis.html">2. Mantis</a><a href="research.html">3. Research</a><a href="./">Home</a></nav>
 <div class="skip-buttons"><a href="#main-content">Skip to main content</a><a href="research.html">Skip page: Research</a><button type="button" onclick="document.getElementById('main-content').focus()">Focus main content</button></div>
@@ -46,6 +46,6 @@ main,.wrapper{background:rgba(255,255,255,.82);border-radius:1.25rem;padding:1.5
 <p>No Mantis code copied or run here. Clean-room simulation only; real ARTEX result UNTESTED.</p></main>
 <footer><p>Credit: Aadi Shankar. Verdict null where evidence is insufficient.</p></footer>
 <script>
-function readAloud(){var m=document.querySelector('main');if(!m||!window.speechSynthesis){alert('Read-aloud is not available in this browser.');return;}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(m.innerText);u.rate=1;speechSynthesis.speak(u);}
+function readAloud(){var m=document.querySelector('main')||document.body;if(!window.speechSynthesis){alert('Read-aloud is not available in this browser.');return;}speechSynthesis.cancel();speechSynthesis.resume();var text=m.innerText.replace(/\s+/g,' ').trim();var chunks=text.match(/.{1,180}(\s|$)/g)||[text.slice(0,180)];chunks.forEach(function(c){var u=new SpeechSynthesisUtterance(c.trim());u.lang='en-US';speechSynthesis.speak(u);});}
 function stopReading(){if(window.speechSynthesis)speechSynthesis.cancel();}
 </script></body></html>

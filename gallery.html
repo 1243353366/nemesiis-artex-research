@@ -25,7 +25,7 @@ a{color:#075985}a:hover{color:#7c2d12}
 main,.wrapper{background:rgba(255,255,255,.82);border-radius:1.25rem;padding:1.5rem;box-shadow:0 18px 50px rgba(16,42,67,.12)}
 @media(prefers-color-scheme:dark){body{background:radial-gradient(circle at 15% 10%,rgba(126,231,135,.16),transparent 32rem),radial-gradient(circle at 85% 20%,rgba(240,198,116,.12),transparent 28rem),linear-gradient(160deg,#0b1220,#101827 55%,#0d1b2a);color:#e6edf3}h1,h2,h3{color:#f0f6fc}a{color:#7ee787}main,.wrapper{background:rgba(13,17,23,.86)}}
 @media(prefers-reduced-motion:no-preference){body{animation:bg-drift 24s ease-in-out infinite alternate}@keyframes bg-drift{from{background-position:0 0,100% 0,0 0}to{background-position:4rem 2rem,calc(100% - 4rem) 3rem,0 0}}}
-.skip-buttons{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.skip-buttons a{font-weight:700;background:#102a43;color:#fff;border:2px solid #f0c674;padding:.7rem 1rem;border-radius:999px;text-decoration:none}</style>
+.skip-buttons{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.skip-buttons a{font-weight:700;background:#102a43;color:#fff;border:2px solid #f0c674;padding:.7rem 1rem;border-radius:999px;text-decoration:none}img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:800px!important;height:auto!important}.image-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1rem!important}@media(max-width:700px){.image-grid{grid-template-columns:1fr!important}}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to Main Content</a>
@@ -47,7 +47,7 @@ main,.wrapper{background:rgba(255,255,255,.82);border-radius:1.25rem;padding:1.5
 </section>
 </main>
 <script>
-function readAloud(){var m=document.querySelector('main');if(!m||!window.speechSynthesis){alert('Read-aloud is not available in this browser.');return;}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(m.innerText);u.rate=1;speechSynthesis.speak(u);}
+function readAloud(){var m=document.querySelector('main')||document.body;if(!window.speechSynthesis){alert('Read-aloud is not available in this browser.');return;}speechSynthesis.cancel();speechSynthesis.resume();var text=m.innerText.replace(/\s+/g,' ').trim();var chunks=text.match(/.{1,180}(\s|$)/g)||[text.slice(0,180)];chunks.forEach(function(c){var u=new SpeechSynthesisUtterance(c.trim());u.lang='en-US';speechSynthesis.speak(u);});}
 function stopReading(){if(window.speechSynthesis)speechSynthesis.cancel();}
 </script></body>
 </html>
