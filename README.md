@@ -21,6 +21,8 @@ Date: 2026-12-19
 ---
 
 ## Contents
+
+<details><summary>Contents categories: incident, evidence, provenance, dated updates (105 entries)</summary>
 - [Contents](#contents)
 - [NemesIIS / ARTEX — defensive research report](#nemesiis--artex--defensive-research-report)
 - [Verified incident core](#verified-incident-core)
@@ -126,6 +128,8 @@ Date: 2026-12-19
 - [Dual crawler Dec 30](#dual-crawler-dec-30-3-state-referee-verdict-null)
 - [Dual crawler Dec 31](#dual-crawler-dec-31-3-state-referee-verdict-null)
 - [Mirror](#mirror)
+</details>
+
 ## NemesIIS / ARTEX — defensive research report
 
 Static only. Nothing run, no staging/victim infrastructure accessed. Research published here at the author's direction; Python tools and honeypot-tarpit app included.
