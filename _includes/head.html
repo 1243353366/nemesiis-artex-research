@@ -60,7 +60,7 @@ body,body *:not(a):not(button){color:#17202a!important}
 .site-header,.site-footer{background:rgba(255,255,255,.92)!important}
 a{color:#064e7a!important}.skip-buttons button,.skip-link{color:#fff!important}
 @media(prefers-color-scheme:dark){body,body *:not(a):not(button){color:#e6edf3!important}.site-header,.site-footer{background:rgba(13,17,23,.92)!important}a{color:#7ee787!important}}
-img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:800px!important;height:auto!important}.image-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1rem!important}@media(max-width:700px){.image-grid{grid-template-columns:1fr!important}}</style>
+img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:800px!important;height:auto!important}.image-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:1rem!important}@media(max-width:700px){.image-grid{grid-template-columns:1fr!important}}.main-nav a{display:inline-flex;align-items:center;gap:.4rem}.main-nav img.link-icon{width:24px!important;height:24px!important;max-width:24px!important;border:2px solid #fff7ed;padding:2px;border-radius:8px;background:#fff7ed}</style>
 <script>document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('main');if(m&&!m.id)m.id='main-content';var a=document.createElement('a');a.className='skip-link';a.href='#main-content';a.textContent='Skip to Main Content';document.body.insertBefore(a,document.body.firstChild);});document.addEventListener('DOMContentLoaded',function(){var l=document.querySelector('label[for="nav-trigger"]');if(l&&!l.textContent.trim())l.setAttribute('aria-label','Toggle navigation');});
 </script>
 <script>
@@ -78,4 +78,4 @@ table a,li a,p a{color:#064e7a!important}
 table,table *,th,td,tr{background:#fff!important;color:#17202a!important}
 table a{color:#064e7a!important}
 @media(prefers-color-scheme:dark){table,table *,th,td,tr{background:#0d1117!important;color:#e6edf3!important}table a{color:#7ee787!important}}
-</style></head>
+</style><script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('nav a,.main-nav a').forEach(function(a,i){if(a.querySelector('img'))return;var names=['gallery','mantis','research','home','ai','shadow'];var img=document.createElement('img');img.className='link-icon';img.src='assets/icon-'+names[i%names.length]+'.svg';img.alt='';a.insertBefore(img,a.firstChild);});});</script></head>
