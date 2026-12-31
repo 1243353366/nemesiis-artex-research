@@ -68,4 +68,9 @@ function readAloud(){var m=document.querySelector('main');if(!m||!window.speechS
 function stopReading(){if(window.speechSynthesis)speechSynthesis.cancel();}
 document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.className='skip-buttons';d.innerHTML='<button type="button" onclick="readAloud()">AI read this page aloud</button><button type="button" onclick="stopReading()">Stop reading</button>';var m=document.querySelector('main');if(m)m.parentNode.insertBefore(d,m);});
 </script>
-</head>
+<style>
+code,pre,.highlight{background:#fff!important;color:#17202a!important}
+a{background:transparent!important}
+table a,li a,p a{color:#064e7a!important}
+@media(prefers-color-scheme:dark){code,pre,.highlight{background:#0d1117!important;color:#e6edf3!important}table a,li a,p a{color:#7ee787!important}}
+</style></head>
