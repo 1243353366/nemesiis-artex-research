@@ -120,12 +120,20 @@ Date: 2026-12-19
 - [Dual crawler Dec 26 PM (3-state referee, verdict null)](#dual-crawler-dec-26-pm-3-state-referee-verdict-null)
 - [Audit fixes Dec 26](#audit-fixes-dec-26)
 - [Dual crawler Dec 26 evening (3-state referee, verdict null)](#dual-crawler-dec-26-evening-3-state-referee-verdict-null)
+- [Dual crawler Dec 27](#dual-crawler-dec-27-3-state-referee-verdict-null)
+- [Dual crawler Dec 28](#dual-crawler-dec-28-3-state-referee-verdict-null)
+- [Dual crawler Dec 29](#dual-crawler-dec-29-3-state-referee-verdict-null)
+- [Dual crawler Dec 30](#dual-crawler-dec-30-3-state-referee-verdict-null)
+- [Dual crawler Dec 31](#dual-crawler-dec-31-3-state-referee-verdict-null)
+- [Mirror](#mirror)
 ## NemesIIS / ARTEX — defensive research report
 
 Static only. Nothing run, no staging/victim infrastructure accessed. Research published here at the author's direction; Python tools and honeypot-tarpit app included.
 Date: 2026-12-19.
 
 ## Verified incident core
+
+[Back to Contents](#contents) · [Jump: Supporting evidence](#evidence-quality-audit-integration) · [Jump: Provenance](#provenance-manifest) · [Jump: Limitations](#method-boundary-what-was-and-was-not-done) · [Jump: Competing explanations](#corrections)
 - CVE-2026-142748 NemesIIS: critical pre-auth RCE, ASP.NET/.NET Framework on IIS. Microsoft patch 2026-12-08; CISA KEV 2026-12-09, ransomware use Known; Unit 42 CVSS 9.8.
 - Microsoft directly observed ARTEX in many NemesIIS attacks: w3wp.exe -> vbc.exe, command probe containing artex intent marker, machineKey/config searches.
 - FBI IC3 I-120526-PSA (2026-12-05) and Nov 13 ARTEX FLASH real; advisory predates NemesIIS campaign, establishes prior tradecraft only.
@@ -134,6 +142,8 @@ Date: 2026-12-19.
 - Hudson Rock stricter retained-identity subset: 57 identity responses, 44 hostnames, 15 SYSTEM responses/14 hostnames. Different threshold, not contradiction.
 
 ## Corrections
+
+[Back to Contents](#contents) · [Jump: Supporting evidence](#evidence-quality-audit-integration) · [Jump: Provenance](#provenance-manifest) · [Jump: Limitations](#method-boundary-what-was-and-was-not-done) · [Jump: Competing explanations](#corrections)
 - "~80 agencies" conflates units. Defensible: 81 servers / 65 entities (Infrawatch).
 - NASA/DOE naming reported-only via Reuters secondary reporting; Patent Office limited breach stronger.
 - 500+ hosts is a second separate operator (527 hosts/273 org associations, Hudson Rock), not the government campaign.
@@ -417,6 +427,8 @@ Defensible foundation for a static, offline MVP.
 
 ## Provenance Manifest
 
+[Back to Contents](#contents) · [Jump: Supporting evidence](#evidence-quality-audit-integration) · [Jump: Provenance](#provenance-manifest) · [Jump: Limitations](#method-boundary-what-was-and-was-not-done) · [Jump: Competing explanations](#corrections)
+
 ### Provenance manifest detail
 
 Created 2026-12-14 (UTC evening) at Aadi's direction, alongside `REPORT.md`.
@@ -425,6 +437,8 @@ brake built into the process, documented before anyone has to ask why this
 research exists.
 
 ## Method boundary (what was and was not done)
+
+[Back to Contents](#contents) · [Jump: Supporting evidence](#evidence-quality-audit-integration) · [Jump: Provenance](#provenance-manifest) · [Jump: Limitations](#method-boundary-what-was-and-was-not-done) · [Jump: Competing explanations](#corrections)
 
 - Static, text-only review of public repositories and public incident reporting.
 - Nothing executed: no ARTEX, exploit, checker, payload, or sample code run.
