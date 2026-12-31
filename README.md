@@ -11,8 +11,8 @@ Date: 2026-12-19
 <nav class="main-nav" aria-label="Research pages"><a href="./">Research</a><a href="gallery.html">Image gallery</a><a href="AI_ON_AI_DEFENSE.html">AI-on-AI defense</a><a href="shadow-graph.html">Shadow graph</a></nav>
 
 <div class="image-grid">
-<img src="assets/evidence-planes.svg?v=f37269b" alt="Diagram of evidence planes: primary, secondary, and hypothesized">
-<img src="assets/verdict-null.svg?v=f37269b" alt="Diagram stating verdict null when evidence is insufficient">
+<img src="assets/evidence-planes.svg" alt="Diagram of evidence planes: primary, secondary, and hypothesized">
+<img src="assets/verdict-null.svg" alt="Diagram stating verdict null when evidence is insufficient">
 </div>
 
 
@@ -1987,7 +1987,7 @@ Keep (agree + Grade B/C primary, Empirically Demonstrated on its plane):
   compromised servers saw an ASP.NET machineKey theft attempt, so
   patching without key rotation does not close access. The shared
   NEMESIIS-END marker identifies the public exploit tool, not a
-  single actor; modified copies add NEMESIIS-<hex>-BEGIN,
+  single actor; modified copies add NEMESIIS-&lt;hex&gt;-BEGIN,
   NEMESIIS-DL:OK and __NEMESIIS_DONE__ markers absent from the
   original project. ARTEX plane: scripts printing ARTEX-P5- status
   markers, avkiller_2d.zip then FleetAgent V8 (v8agent.exe saved as
