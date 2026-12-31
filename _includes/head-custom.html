@@ -34,8 +34,14 @@ code,pre{background:#102a43!important;color:#f0f6fc!important}pre code{backgroun
 .highlight,.highlight *{background:#102a43!important;color:#f0f6fc!important}
 table{color:#17202a}th,td{border-color:#52606d!important}
 @media(prefers-color-scheme:dark){table{color:#e6edf3}}
+
+body,body *:not(a):not(button){color:#17202a!important}
+.site-header,.site-footer{background:rgba(255,255,255,.92)!important}
+a{color:#064e7a!important}.skip-buttons button,.skip-link{color:#fff!important}
+@media(prefers-color-scheme:dark){body,body *:not(a):not(button){color:#e6edf3!important}.site-header,.site-footer{background:rgba(13,17,23,.92)!important}a{color:#7ee787!important}}
 </style>
-<script>document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('main');if(m&&!m.id)m.id='main-content';var a=document.createElement('a');a.className='skip-link';a.href='#main-content';a.textContent='Skip to Main Content';document.body.insertBefore(a,document.body.firstChild);});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){var m=document.querySelector('main');if(m&&!m.id)m.id='main-content';var a=document.createElement('a');a.className='skip-link';a.href='#main-content';a.textContent='Skip to Main Content';document.body.insertBefore(a,document.body.firstChild);});document.addEventListener('DOMContentLoaded',function(){var l=document.querySelector('label[for="nav-trigger"]');if(l&&!l.textContent.trim())l.setAttribute('aria-label','Toggle navigation');});
+</script>
 <script>
 function readAloud(){var m=document.querySelector('main');if(!m||!window.speechSynthesis){alert('Read-aloud is not available in this browser.');return;}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(m.innerText);u.rate=1;speechSynthesis.speak(u);}
 function stopReading(){if(window.speechSynthesis)speechSynthesis.cancel();}
