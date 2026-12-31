@@ -10,6 +10,8 @@ Date: 2026-12-19
 
 <nav class="main-nav" aria-label="Research pages"><a href="./">Research</a><a href="gallery.html">Image gallery</a><a href="AI_ON_AI_DEFENSE.html">AI-on-AI defense</a><a href="shadow-graph.html">Shadow graph</a></nav>
 
+<nav class="main-nav" aria-label="Jump to section"><a href="gallery.html"><img class="link-icon" src="assets/icon-gallery.svg" alt="">Gallery</a><a href="mantis.html"><img class="link-icon" src="assets/icon-mantis.svg" alt="">Mantis</a><a href="research.html"><img class="link-icon" src="assets/icon-research.svg" alt="">Research</a><a href="#contents">Jump: Contents</a><a href="#verified-incident-core">Jump: Incident core</a><a href="#corrections">Jump: Corrections</a><a href="#defensive-keepers">Jump: Keepers</a></nav>
+
 <div class="image-grid">
 <img src="assets/evidence-planes.svg" alt="Diagram of evidence planes: primary, secondary, and hypothesized">
 <img src="assets/verdict-null.svg" alt="Diagram stating verdict null when evidence is insufficient">
