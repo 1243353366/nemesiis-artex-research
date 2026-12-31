@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research image gallery — NemesIIS / ARTEX</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;background:#f6f8fa;color:#1f2328}figure{text-align:center}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:100;background:#0b0f14;color:#fff;padding:.75rem 1rem;border-radius:0 0 .75rem .75rem;transition:top .25s ease}
+.skip-link:focus{top:0;outline:3px solid #f0c674;outline-offset:2px}
+.site-nav .trigger,nav.main-nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;background:#0b0f14;padding:.75rem 1rem;border-radius:.75rem}
+.site-nav a,nav.main-nav a{color:#e6edf3;text-decoration:none;font-weight:600;letter-spacing:.02em;transition:color .25s ease,transform .25s ease}
+.site-nav a:hover,nav.main-nav a:hover{color:#f0c674;transform:translateY(-2px)}
+img{box-sizing:border-box;border:3px solid #30363d;padding:.5rem;border-radius:1rem;max-width:100%;height:auto;background:#0b0f14;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+img:hover{transform:scale(1.02) rotate(-.5deg);border-color:#f0c674;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.image-flex{display:flex;flex-wrap:wrap;gap:1rem}
+.image-flex figure{flex:1 1 260px;margin:0}
+.image-flex figure:nth-child(even) img{border-radius:3rem .75rem 3rem .75rem}
+.image-flex figure:nth-child(odd) img{border-radius:.75rem 3rem .75rem 3rem}
+@media(max-width:700px){.image-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to Main Content</a>
+<header><nav class="main-nav" aria-label="Research pages"><a href="./">Research</a><a href="gallery.html" aria-current="page">Image gallery</a><a href="AI_ON_AI_DEFENSE.html">AI-on-AI defense</a><a href="shadow-graph.html">Shadow graph</a></nav></header>
+<main id="main-content">
+<h1>Research image gallery</h1>
+<p>Evidence planes, verdict null, independence groups, passive tarpits, provenance, and the local-only shadow graph. Credit: Aadi Shankar.</p>
+<section class="image-flex" aria-label="Research diagrams">
+<figure><img src="assets/evidence-planes.svg" alt="Diagram: Evidence planes, primary · secondary · hypothesized" width="800" height="450"><figcaption>Evidence planes</figcaption></figure>
+<figure><img src="assets/verdict-null.svg" alt="Diagram: Verdict null, insufficient evidence stays null" width="800" height="450"><figcaption>Verdict null</figcaption></figure>
+<figure><img src="assets/independence.svg" alt="Diagram: Independence groups, one origin counts once" width="800" height="450"><figcaption>Independence groups</figcaption></figure>
+<figure><img src="assets/tarpit.svg" alt="Diagram: Passive tarpit, bounded · own perimeter" width="800" height="450"><figcaption>Passive tarpit</figcaption></figure>
+<figure><img src="assets/provenance.svg" alt="Diagram: Provenance, hash · time · alternatives" width="800" height="450"><figcaption>Provenance</figcaption></figure>
+<figure><img src="assets/shadow-graph.svg" alt="Diagram: Shadow graph, local only · counts only" width="800" height="450"><figcaption>Shadow graph</figcaption></figure>
+</section>
+<section class="image-grid" aria-label="Featured diagrams">
+<img src="assets/evidence-planes.svg" alt="Featured diagram of evidence planes" width="800" height="450">
+<img src="assets/provenance.svg" alt="Featured diagram of provenance with hash, time, and alternatives" width="800" height="450">
+</section>
+</main>
+</body>
+</html>

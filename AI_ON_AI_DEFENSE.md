@@ -1,5 +1,7 @@
 # AI-on-AI defense briefing (verdict null)
 
+<img src="assets/tarpit.svg" alt="Diagram of a bounded passive tarpit on your own perimeter">
+
 Labels: demonstrated = empirical lab/peer-reviewed; operational = real-world
 incident report; hypothesized = extrapolation to ARTEX, no direct field test.
 Static research only. No untrusted code executed, no counterstrike/hack-back,

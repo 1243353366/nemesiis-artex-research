@@ -1,6 +1,20 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Own-device shadow ecosystem (local)</title>
 <style>
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:100;background:#0b0f14;color:#fff;padding:.75rem 1rem;border-radius:0 0 .75rem .75rem;transition:top .25s ease}
+.skip-link:focus{top:0;outline:3px solid #f0c674;outline-offset:2px}
+.site-nav .trigger,nav.main-nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;background:#0b0f14;padding:.75rem 1rem;border-radius:.75rem}
+.site-nav a,nav.main-nav a{color:#e6edf3;text-decoration:none;font-weight:600;letter-spacing:.02em;transition:color .25s ease,transform .25s ease}
+.site-nav a:hover,nav.main-nav a:hover{color:#f0c674;transform:translateY(-2px)}
+img{box-sizing:border-box;border:3px solid #30363d;padding:.5rem;border-radius:1rem;max-width:100%;height:auto;background:#0b0f14;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+img:hover{transform:scale(1.02) rotate(-.5deg);border-color:#f0c674;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.image-flex{display:flex;flex-wrap:wrap;gap:1rem}
+.image-flex figure{flex:1 1 260px;margin:0}
+.image-flex figure:nth-child(even) img{border-radius:3rem .75rem 3rem .75rem}
+.image-flex figure:nth-child(odd) img{border-radius:.75rem 3rem .75rem 3rem}
+@media(max-width:700px){.image-grid{grid-template-columns:1fr}}
+
 body{font-family:system-ui,sans-serif;margin:2rem;background:#0b0f14;color:#e6edf3}
 button{font:inherit;padding:.6rem 1rem;border-radius:.6rem;cursor:pointer}
 #g{display:none;margin-top:1rem}#g.show{display:block}
@@ -11,8 +25,8 @@ line{stroke:#5b7a99;stroke-width:2;stroke-dasharray:6 6;animation:flow 2s linear
 .pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:400px 220px}
 @keyframes pulse{50%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body>
-<h1>Own-device shadow ecosystem</h1>
+</style></head><body><a class="skip-link" href="#main-content">Skip to Main Content</a><nav class="main-nav" aria-label="Research pages"><a href="./">Research</a><a href="gallery.html">Image gallery</a><a href="AI_ON_AI_DEFENSE.html">AI-on-AI defense</a></nav><main id="main-content">
+<img src="assets/shadow-graph.svg" alt="Diagram of a local-only shadow graph using counts only" width="800" height="450"><h1>Own-device shadow ecosystem</h1>
 <p>Local illustration only. Categories and seams, no contacts, numbers, messages, screenshots, or recordings embedded. Counts stay on your device until you choose otherwise.</p>
 <button id="b" aria-expanded="false" aria-controls="g">Show shadow ecosystem</button>
 <div id="g" role="img" aria-label="Graph: you at the center, connected to cell towers, Wi-Fi BSSID and Bluetooth, motion and grip, VoIP routing seams, and local calls, texts, screenshots and recordings as counts only.">
@@ -30,4 +44,4 @@ line{stroke:#5b7a99;stroke-width:2;stroke-dasharray:6 6;animation:flow 2s linear
 <script>
 const b=document.getElementById('b'),g=document.getElementById('g');
 b.onclick=()=>{const s=g.classList.toggle('show');b.setAttribute('aria-expanded',s);b.textContent=s?'Hide shadow ecosystem':'Show shadow ecosystem';};
-</script><button onclick="document.body.classList.toggle('paused')">Pause animation</button><style>.paused *{animation-play-state:paused!important}.pulse{transform-box:fill-box;transform-origin:center}</style></body></html>
+</script><button onclick="document.body.classList.toggle('paused')">Pause animation</button><style>.paused *{animation-play-state:paused!important}.pulse{transform-box:fill-box;transform-origin:center}</style></main></body></html>

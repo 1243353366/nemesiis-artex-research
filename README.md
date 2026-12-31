@@ -8,6 +8,13 @@
 Author: Aadi Shankar
 Date: 2026-12-19
 
+<nav class="main-nav" aria-label="Research pages"><a href="./">Research</a><a href="gallery.html">Image gallery</a><a href="AI_ON_AI_DEFENSE.html">AI-on-AI defense</a><a href="shadow-graph.html">Shadow graph</a></nav>
+
+<div class="image-grid">
+<img src="assets/evidence-planes.svg" alt="Diagram of evidence planes: primary, secondary, and hypothesized">
+<img src="assets/verdict-null.svg" alt="Diagram stating verdict null when evidence is insufficient">
+</div>
+
 
 ---
 
@@ -2501,6 +2508,54 @@ Quarantine (both Grade D/E, lead-only):
   Non-English: repeats only. GitHub ARTEX/NemesIIS-name
   repositories and releases: names/metadata only, nothing
   downloaded or run; assume decoys.
+
+## Dual crawler Dec 31 (3-state referee, verdict null)
+
+Keep (agree + Grade A/B/C):
+- Orlando Health victim update Dec 30, victim page read
+  directly Dec 31 (orlandohealth.com/updates, not via
+  trackers this run): census reconciliation at 100% across
+  the organization and maintained in real time; Epic
+  go-live to begin Thursday Dec 31 with go-live teams
+  monitoring (page still prospective at fetch, completion
+  not established); payroll committed as scheduled Monday
+  Jan 4; 502 surgeries and 140 endoscopy procedures
+  completed the prior day. Still no statement in the
+  sections read on patient-data access or initial access;
+  ARTEX naming remains the victim's.
+- Fork dev-plane security design, titles/body Dec 31:
+  mkilijanek/ARTEX #840 offline detection-reference lookup
+  for the finding-bound detector and #839 reporting
+  reference availability separately from verified telemetry
+  coverage. Design only, post-v0.9.0m, default off, blocked
+  on Security-Detections-MCP hardening gate; references
+  not to reach planner/worker/target execution and not
+  marked validated. Dev plane only, not shipped.
+
+Freeze (disagree or primary not retrieved):
+- China payment firms: Cailianshe Dec 31 via secondary
+  reporting a dense wave of cybersecurity risk alerts to
+  payment institutions across north, east and south China
+  explicitly flagging AI risk, one cross-border institution
+  confirming recent attacks with no losses so far. Primary
+  notices not retrieved; no ARTEX naming in that report;
+  the 360 ARTEX-platform claim stays secondary and the
+  Caixin count/loss conflicts stand. Alert-wave status
+  changed, attribution freeze stands.
+- Ivanti still suspended at Dec 30 check, no restoration
+  date; Singapore CSA/SPF Dec 27 advisory unchanged.
+
+Quarantine (both Grade D/E, lead-only):
+- StopARTEX Dec 31 synthesis and IOC counts (48 behaviors;
+  5,928 addresses week to Dec 29, 8,585 total): provenance
+  and counting methodology not established in sources
+  retrieved, counts not promoted, mirrors not corroboration.
+- Dec 31 mirrors/recaps/syntheses; ReversingLabs NukeRAT
+  Dec 23 recirculated Dec 30-31, not new; Etherscan Dec 29
+  resolved notice pre-dates watermark.
+- Telegram/paste/anon: no new lead. oss-security: none
+  found. Full-disclosure/seclists: old only. CT/DNS/BGP/
+  Wayback: no new trace. Routine fork titles skipped.
 
 ## Mirror
 Canonical: https://1243353366.github.io/nemesiis-artex-research/ Fork mirror: https://github.com/1243353366/project_mantis (research copy redirects here).
