@@ -127,6 +127,7 @@ Date: 2026-12-19
 - [Dual crawler Dec 29](#dual-crawler-dec-29-3-state-referee-verdict-null)
 - [Dual crawler Dec 30](#dual-crawler-dec-30-3-state-referee-verdict-null)
 - [Dual crawler Dec 31](#dual-crawler-dec-31-3-state-referee-verdict-null)
+- [Dual crawler Jan 1](#dual-crawler-jan-1-3-state-referee-verdict-null)
 - [Mirror](#mirror)
 </details>
 
@@ -2573,6 +2574,64 @@ Quarantine (both Grade D/E, lead-only):
 - Dec 31 mirrors/recaps/syntheses; ReversingLabs NukeRAT
   Dec 23 recirculated Dec 30-31, not new; Etherscan Dec 29
   resolved notice pre-dates watermark.
+- Telegram/paste/anon: no new lead. oss-security: none
+  found. Full-disclosure/seclists: old only. CT/DNS/BGP/
+  Wayback: no new trace. Routine fork titles skipped.
+
+## Dual crawler Jan 1 (3-state referee, verdict null)
+
+Keep (agree + Grade A/B/C):
+- Orlando Health victim primary Dec 31, direct page read
+  Jan 1 (orlandohealth.com press release, not trackers):
+  planned Epic restoration successfully completed as
+  scheduled Dec 31 across Florida and Alabama facilities,
+  superseding the Dec 31 prospective go-live; phased
+  reconnection of additional systems continuing; all
+  hospitals/facilities remained open. Still no statement
+  in the release on patient-data access or initial access;
+  ARTEX naming remains the victim's, release says only
+  AI-enabled cyberattack.
+- ARTEX 0.7.3 advisory batch, gap catch (release Dec 30,
+  CVE assignment Dec 31 00:39 UTC, both pre-watermark and
+  absent from this README until now; surfaced in Jan 1
+  reporting): BaaRai release notes resolve 69 published
+  advisories; shared-browser flaws GHSA-gm49-hfpg-94jq
+  (CVE-2026-162819) and GHSA-pvm4-cqq9-43gf
+  (CVE-2026-162826), project High 8.2/8.0 vs VulnCheck
+  9.3, affected 0.7.2 and earlier, opt-in shared browser
+  required. Secondary reports read the advisories, CVE
+  records and 0.7.2/0.7.3 diff; primary advisories not
+  directly retrieved this run. Target page reaching panel
+  code execution is boundary failure, dev/operator plane,
+  not victim attribution.
+- OffSeq Mirage honeypot sensor primary, last seen
+  2027-01-01 12:10 UTC: 97,413 CVE-2026-142748
+  exploitation attempts from 546 distinct source IPs in
+  last 30 days, first observed Dec 10. Own counting
+  plane only: decoy hits, not compromises, not summed
+  with Huntress/Check Point/SekuriPy counts; top network
+  concentration noted in source. Captures do not connect
+  ARTEX to NemesIIS.
+
+Freeze (disagree or primary not retrieved):
+- China payment firms: MIIT/NVDB Dec 31 second risk
+  notice via secondary reporting, AI tools exploiting
+  high-risk flaws and weakly authenticated APIs to forge
+  payment instructions via bank-enterprise links, after
+  MPS Dec 29 warning. Primary notice not retrieved; no
+  ARTEX naming; Caixin count/loss conflicts and 360
+  secondary claim stand. Alert status changed,
+  attribution freeze stands.
+- Ivanti still suspended at Dec 31 check, no restoration
+  date, unchanged. Singapore CSA/SPF Dec 27 advisory
+  unchanged.
+
+Quarantine (both Grade D/E, lead-only):
+- Jan 1 mirrors/recaps/monthly syntheses; StopARTEX
+  recirculated in non-English reporting, provenance
+  still not established; Vortex leak-site claim against
+  Orlando Health unconfirmed and not tied to ARTEX in
+  sources retrieved, names only, no access.
 - Telegram/paste/anon: no new lead. oss-security: none
   found. Full-disclosure/seclists: old only. CT/DNS/BGP/
   Wayback: no new trace. Routine fork titles skipped.
